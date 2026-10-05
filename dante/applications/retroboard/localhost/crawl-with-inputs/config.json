@@ -2,7 +2,7 @@
   "url" : "http://localhost:4000",
   "basicAuthUrl" : null,
   "browserConfig" : {
-    "browserType" : "CHROME",
+    "browserType" : "CHROME_HEADLESS",
     "numberOfBrowsers" : 1,
     "browserBuilder" : { },
     "remoteHubUrl" : null,

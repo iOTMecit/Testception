@@ -1,0 +1,215 @@
+{
+  "scenario_reason": "Testing various user flows in the DimeShift application.",
+  "scenarios": [
+    {
+      "scenario_name": "Demo Signup",
+      "scenario_reason": "Testing the demo signup process.",
+      "start_state": "index.html",
+      "actions": [
+        {
+          "state_name": "state2.html",
+          "selected_id": "g0_el_14",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        }
+      ]
+    },
+    {
+      "scenario_name": "Register New User",
+      "scenario_reason": "Testing the registration process for a new user.",
+      "start_state": "index.html",
+      "actions": [
+        {
+          "state_name": "state5.html",
+          "selected_id": "g12_el_30",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "NewUser"
+        },
+        {
+          "state_name": "state5.html",
+          "selected_id": "g12_el_28",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "newuser@example.com"
+        },
+        {
+          "state_name": "state5.html",
+          "selected_id": "g12_el_29",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "Password123"
+        },
+        {
+          "state_name": "state5.html",
+          "selected_id": "g12_el_30",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        }
+      ]
+    },
+    {
+      "scenario_name": "Login Existing User",
+      "scenario_reason": "Testing the login process for an existing user.",
+      "start_state": "index.html",
+      "actions": [
+        {
+          "state_name": "state6.html",
+          "selected_id": "g18_el_27",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "ExistingUser"
+        },
+        {
+          "state_name": "state6.html",
+          "selected_id": "g18_el_28",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "password"
+        },
+        {
+          "state_name": "state6.html",
+          "selected_id": "g18_el_29",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        }
+      ]
+    },
+    {
+      "scenario_name": "Add Wallet",
+      "scenario_reason": "Testing the process of adding a new wallet after login.",
+      "start_state": "index.html",
+      "actions": [
+        {
+          "state_name": "state13.html",
+          "selected_id": "g2_el_15",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        },
+        {
+          "state_name": "state15.html",
+          "selected_id": "g3_el_16",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "My Wallet"
+        },
+        {
+          "state_name": "state15.html",
+          "selected_id": "g3_el_19",
+          "robust_xpath": "",
+          "action": "select",
+          "input_value": "United Arab Emirates Dirham"
+        },
+        {
+          "state_name": "state15.html",
+          "selected_id": "g3_el_20",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "1000"
+        },
+        {
+          "state_name": "state15.html",
+          "selected_id": "g3_el_15",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        }
+      ]
+    },
+    {
+      "scenario_name": "Add Transaction",
+      "scenario_reason": "Testing the process of adding a transaction to a wallet.",
+      "start_state": "index.html",
+      "actions": [
+        {
+          "state_name": "state49.html",
+          "selected_id": "g11_el_20",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "Grocery Shopping"
+        },
+        {
+          "state_name": "state49.html",
+          "selected_id": "g11_el_21",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "50"
+        },
+        {
+          "state_name": "state49.html",
+          "selected_id": "g11_el_22",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        }
+      ]
+    },
+    {
+      "scenario_name": "Set Goal",
+      "scenario_reason": "Testing the process of setting a financial goal.",
+      "start_state": "index.html",
+      "actions": [
+        {
+          "state_name": "state52.html",
+          "selected_id": "g15_el_16",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "Save for Vacation"
+        },
+        {
+          "state_name": "state52.html",
+          "selected_id": "g15_el_21",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "2000"
+        },
+        {
+          "state_name": "state52.html",
+          "selected_id": "g15_el_15",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        }
+      ]
+    },
+    {
+      "scenario_name": "Negative Validation on Registration",
+      "scenario_reason": "Testing the validation messages during registration with invalid data.",
+      "start_state": "index.html",
+      "actions": [
+        {
+          "state_name": "state5.html",
+          "selected_id": "g12_el_27",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": ""
+        },
+        {
+          "state_name": "state5.html",
+          "selected_id": "g12_el_28",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": ""
+        },
+        {
+          "state_name": "state5.html",
+          "selected_id": "g12_el_29",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": ""
+        },
+        {
+          "state_name": "state5.html",
+          "selected_id": "g12_el_30",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        }
+      ]
+    }
+  ]
+}

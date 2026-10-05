@@ -1,0 +1,249 @@
+{
+  "metric": "source_map_mapped_application_line_coverage",
+  "primaryMetric": true,
+  "scriptUrl": "http://localhost:4000/js/application.js",
+  "mappedSourceFiles": 39,
+  "mappedLines": 1989,
+  "coveredLines": 1139,
+  "coveragePercent": 57.264957,
+  "generatedApplicationKnownBytes": 92851,
+  "generatedApplicationCoveredBytes": 52080,
+  "generatedApplicationByteCoveragePercent": 56.089864,
+  "lineCoverageSemantics": "A mapped original line is covered when at least one generated source-map segment for that line intersects a covered V8 detailed range. The denominator contains application-owned original lines represented by known generated ranges.",
+  "files": [
+    {
+      "source": "web/static/js/actions/boards.js",
+      "mappedLines": 50,
+      "coveredLines": 43,
+      "coveragePercent": 86.0
+    },
+    {
+      "source": "web/static/js/actions/current_board.js",
+      "mappedLines": 131,
+      "coveredLines": 66,
+      "coveragePercent": 50.381679
+    },
+    {
+      "source": "web/static/js/actions/current_card.js",
+      "mappedLines": 58,
+      "coveredLines": 13,
+      "coveragePercent": 22.413793
+    },
+    {
+      "source": "web/static/js/actions/header.js",
+      "mappedLines": 25,
+      "coveredLines": 14,
+      "coveragePercent": 56.0
+    },
+    {
+      "source": "web/static/js/actions/lists.js",
+      "mappedLines": 21,
+      "coveredLines": 6,
+      "coveragePercent": 28.571429
+    },
+    {
+      "source": "web/static/js/actions/registrations.js",
+      "mappedLines": 24,
+      "coveredLines": 7,
+      "coveragePercent": 29.166667
+    },
+    {
+      "source": "web/static/js/actions/sessions.js",
+      "mappedLines": 76,
+      "coveredLines": 63,
+      "coveragePercent": 82.894737
+    },
+    {
+      "source": "web/static/js/application.js",
+      "mappedLines": 11,
+      "coveredLines": 11,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "web/static/js/components/boards/card.js",
+      "mappedLines": 13,
+      "coveredLines": 10,
+      "coveragePercent": 76.923077
+    },
+    {
+      "source": "web/static/js/components/boards/form.js",
+      "mappedLines": 32,
+      "coveredLines": 32,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "web/static/js/components/boards/members.js",
+      "mappedLines": 71,
+      "coveredLines": 71,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "web/static/js/components/cards/card.js",
+      "mappedLines": 83,
+      "coveredLines": 17,
+      "coveragePercent": 20.481928
+    },
+    {
+      "source": "web/static/js/components/cards/form.js",
+      "mappedLines": 42,
+      "coveredLines": 5,
+      "coveragePercent": 11.904762
+    },
+    {
+      "source": "web/static/js/components/cards/members_selector.js",
+      "mappedLines": 48,
+      "coveredLines": 7,
+      "coveragePercent": 14.583333
+    },
+    {
+      "source": "web/static/js/components/cards/modal.js",
+      "mappedLines": 216,
+      "coveredLines": 11,
+      "coveragePercent": 5.092593
+    },
+    {
+      "source": "web/static/js/components/cards/tags_selector.js",
+      "mappedLines": 56,
+      "coveredLines": 7,
+      "coveragePercent": 12.5
+    },
+    {
+      "source": "web/static/js/components/lists/card.js",
+      "mappedLines": 135,
+      "coveredLines": 19,
+      "coveragePercent": 14.074074
+    },
+    {
+      "source": "web/static/js/components/lists/form.js",
+      "mappedLines": 44,
+      "coveredLines": 28,
+      "coveragePercent": 63.636364
+    },
+    {
+      "source": "web/static/js/constants/index.js",
+      "mappedLines": 40,
+      "coveredLines": 40,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "web/static/js/constants/item_types.js",
+      "mappedLines": 3,
+      "coveredLines": 3,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "web/static/js/containers/authenticated.js",
+      "mappedLines": 25,
+      "coveredLines": 25,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "web/static/js/containers/root.js",
+      "mappedLines": 19,
+      "coveredLines": 19,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "web/static/js/layouts/header.js",
+      "mappedLines": 106,
+      "coveredLines": 87,
+      "coveragePercent": 82.075472
+    },
+    {
+      "source": "web/static/js/layouts/main.js",
+      "mappedLines": 10,
+      "coveredLines": 10,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "web/static/js/reducers/boards.js",
+      "mappedLines": 31,
+      "coveredLines": 31,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "web/static/js/reducers/current_board.js",
+      "mappedLines": 50,
+      "coveredLines": 50,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "web/static/js/reducers/current_card.js",
+      "mappedLines": 31,
+      "coveredLines": 31,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "web/static/js/reducers/header.js",
+      "mappedLines": 10,
+      "coveredLines": 10,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "web/static/js/reducers/index.js",
+      "mappedLines": 16,
+      "coveredLines": 16,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "web/static/js/reducers/registration.js",
+      "mappedLines": 10,
+      "coveredLines": 10,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "web/static/js/reducers/session.js",
+      "mappedLines": 17,
+      "coveredLines": 17,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "web/static/js/routes/index.js",
+      "mappedLines": 31,
+      "coveredLines": 31,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "web/static/js/store/index.js",
+      "mappedLines": 13,
+      "coveredLines": 13,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "web/static/js/utils/index.js",
+      "mappedLines": 57,
+      "coveredLines": 50,
+      "coveragePercent": 87.719298
+    },
+    {
+      "source": "web/static/js/views/boards/show.js",
+      "mappedLines": 159,
+      "coveredLines": 91,
+      "coveragePercent": 57.232704
+    },
+    {
+      "source": "web/static/js/views/cards/show.js",
+      "mappedLines": 41,
+      "coveredLines": 8,
+      "coveragePercent": 19.512195
+    },
+    {
+      "source": "web/static/js/views/home/index.js",
+      "mappedLines": 83,
+      "coveredLines": 77,
+      "coveragePercent": 92.771084
+    },
+    {
+      "source": "web/static/js/views/registrations/new.js",
+      "mappedLines": 49,
+      "coveredLines": 38,
+      "coveragePercent": 77.55102
+    },
+    {
+      "source": "web/static/js/views/sessions/new.js",
+      "mappedLines": 52,
+      "coveredLines": 52,
+      "coveragePercent": 100.0
+    }
+  ]
+}

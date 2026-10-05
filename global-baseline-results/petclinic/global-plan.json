@@ -46,7 +46,7 @@
           "selected_id": "g13_el_14",
           "robust_xpath": "",
           "action": "input",
-          "input_value": "5551234567"
+          "input_value": "555-1234"
         },
         {
           "state_name": "state29.html",
@@ -71,49 +71,42 @@
         },
         {
           "state_name": "state30.html",
-          "selected_id": "g14_el_11",
-          "robust_xpath": "",
-          "action": "click",
-          "input_value": ""
-        },
-        {
-          "state_name": "state32.html",
-          "selected_id": "g16_el_10",
+          "selected_id": "g13_el_10",
           "robust_xpath": "",
           "action": "input",
           "input_value": "Jane"
         },
         {
-          "state_name": "state32.html",
-          "selected_id": "g16_el_11",
+          "state_name": "state30.html",
+          "selected_id": "g13_el_11",
           "robust_xpath": "",
           "action": "input",
           "input_value": "Smith"
         },
         {
-          "state_name": "state32.html",
-          "selected_id": "g16_el_12",
+          "state_name": "state30.html",
+          "selected_id": "g13_el_12",
           "robust_xpath": "",
           "action": "input",
           "input_value": "456 Elm St"
         },
         {
-          "state_name": "state32.html",
-          "selected_id": "g16_el_13",
+          "state_name": "state30.html",
+          "selected_id": "g13_el_13",
           "robust_xpath": "",
           "action": "input",
           "input_value": "Shelbyville"
         },
         {
-          "state_name": "state32.html",
-          "selected_id": "g16_el_14",
+          "state_name": "state30.html",
+          "selected_id": "g13_el_14",
           "robust_xpath": "",
           "action": "input",
-          "input_value": "5559876543"
+          "input_value": "555-5678"
         },
         {
-          "state_name": "state32.html",
-          "selected_id": "g16_el_16",
+          "state_name": "state30.html",
+          "selected_id": "g13_el_16",
           "robust_xpath": "",
           "action": "click",
           "input_value": ""
@@ -122,7 +115,7 @@
     },
     {
       "scenario_name": "Add New Pet",
-      "scenario_reason": "Happy path for adding a new pet for an owner.",
+      "scenario_reason": "Happy path for adding a new pet to an owner.",
       "start_state": "index.html",
       "actions": [
         {
@@ -134,7 +127,7 @@
         },
         {
           "state_name": "state30.html",
-          "selected_id": "g14_el_12",
+          "selected_id": "g15_el_12",
           "robust_xpath": "",
           "action": "click",
           "input_value": ""
@@ -144,200 +137,25 @@
           "selected_id": "g17_el_10",
           "robust_xpath": "",
           "action": "input",
-          "input_value": "Rover"
+          "input_value": "Fido"
         },
         {
           "state_name": "state34.html",
           "selected_id": "g17_el_11",
           "robust_xpath": "",
           "action": "input",
-          "input_value": "Buddy"
-        },
-        {
-          "state_name": "state34.html",
-          "selected_id": "g17_el_12",
-          "robust_xpath": "",
-          "action": "input",
-          "input_value": "2026/04/08"
+          "input_value": "2023-01-01"
         },
         {
           "state_name": "state34.html",
           "selected_id": "g17_el_17",
           "robust_xpath": "",
           "action": "select",
-          "input_value": "BootstrapType28357"
+          "input_value": "BootstrapType21702"
         },
         {
           "state_name": "state34.html",
           "selected_id": "g17_el_19",
-          "robust_xpath": "",
-          "action": "click",
-          "input_value": ""
-        }
-      ]
-    },
-    {
-      "scenario_name": "Edit Pet",
-      "scenario_reason": "Happy path for editing an existing pet.",
-      "start_state": "index.html",
-      "actions": [
-        {
-          "state_name": "state28.html",
-          "selected_id": "g12_el_4",
-          "robust_xpath": "",
-          "action": "click",
-          "input_value": ""
-        },
-        {
-          "state_name": "state30.html",
-          "selected_id": "g14_el_11",
-          "robust_xpath": "",
-          "action": "click",
-          "input_value": ""
-        },
-        {
-          "state_name": "state36.html",
-          "selected_id": "g19_el_10",
-          "robust_xpath": "",
-          "action": "input",
-          "input_value": "RoverUpdated"
-        },
-        {
-          "state_name": "state36.html",
-          "selected_id": "g19_el_12",
-          "robust_xpath": "",
-          "action": "input",
-          "input_value": "2026/04/08"
-        },
-        {
-          "state_name": "state36.html",
-          "selected_id": "g19_el_20",
-          "robust_xpath": "",
-          "action": "click",
-          "input_value": ""
-        }
-      ]
-    },
-    {
-      "scenario_name": "Add Visit",
-      "scenario_reason": "Happy path for adding a visit for a pet.",
-      "start_state": "index.html",
-      "actions": [
-        {
-          "state_name": "state28.html",
-          "selected_id": "g12_el_4",
-          "robust_xpath": "",
-          "action": "click",
-          "input_value": ""
-        },
-        {
-          "state_name": "state30.html",
-          "selected_id": "g14_el_12",
-          "robust_xpath": "",
-          "action": "click",
-          "input_value": ""
-        },
-        {
-          "state_name": "state38.html",
-          "selected_id": "g20_el_10",
-          "robust_xpath": "",
-          "action": "input",
-          "input_value": "2026/07/24"
-        },
-        {
-          "state_name": "state38.html",
-          "selected_id": "g20_el_15",
-          "robust_xpath": "",
-          "action": "input",
-          "input_value": "Routine check-up"
-        },
-        {
-          "state_name": "state38.html",
-          "selected_id": "g20_el_17",
-          "robust_xpath": "",
-          "action": "click",
-          "input_value": ""
-        }
-      ]
-    },
-    {
-      "scenario_name": "Edit Visit",
-      "scenario_reason": "Happy path for editing an existing visit.",
-      "start_state": "index.html",
-      "actions": [
-        {
-          "state_name": "state28.html",
-          "selected_id": "g12_el_4",
-          "robust_xpath": "",
-          "action": "click",
-          "input_value": ""
-        },
-        {
-          "state_name": "state30.html",
-          "selected_id": "g14_el_12",
-          "robust_xpath": "",
-          "action": "click",
-          "input_value": ""
-        },
-        {
-          "state_name": "state39.html",
-          "selected_id": "g21_el_12",
-          "robust_xpath": "",
-          "action": "click",
-          "input_value": ""
-        },
-        {
-          "state_name": "state40.html",
-          "selected_id": "g23_el_10",
-          "robust_xpath": "",
-          "action": "input",
-          "input_value": "2026/07/10"
-        },
-        {
-          "state_name": "state40.html",
-          "selected_id": "g23_el_15",
-          "robust_xpath": "",
-          "action": "input",
-          "input_value": "Updated examination notes"
-        },
-        {
-          "state_name": "state40.html",
-          "selected_id": "g23_el_17",
-          "robust_xpath": "",
-          "action": "click",
-          "input_value": ""
-        }
-      ]
-    },
-    {
-      "scenario_name": "Delete Visit",
-      "scenario_reason": "Happy path for deleting a visit.",
-      "start_state": "index.html",
-      "actions": [
-        {
-          "state_name": "state28.html",
-          "selected_id": "g12_el_4",
-          "robust_xpath": "",
-          "action": "click",
-          "input_value": ""
-        },
-        {
-          "state_name": "state30.html",
-          "selected_id": "g14_el_12",
-          "robust_xpath": "",
-          "action": "click",
-          "input_value": ""
-        },
-        {
-          "state_name": "state39.html",
-          "selected_id": "g21_el_15",
-          "robust_xpath": "",
-          "action": "click",
-          "input_value": ""
-        },
-        {
-          "state_name": "state42.html",
-          "selected_id": "g24_el_14",
           "robust_xpath": "",
           "action": "click",
           "input_value": ""
@@ -351,7 +169,7 @@
       "actions": [
         {
           "state_name": "state6.html",
-          "selected_id": "g28_el_7",
+          "selected_id": "g33_el_4",
           "robust_xpath": "",
           "action": "click",
           "input_value": ""
@@ -382,7 +200,7 @@
           "selected_id": "g26_el_12",
           "robust_xpath": "",
           "action": "select",
-          "input_value": "BootstrapSpecialty28357"
+          "input_value": "BootstrapSpecialty21702"
         },
         {
           "state_name": "state45.html",
@@ -400,35 +218,245 @@
       "actions": [
         {
           "state_name": "state6.html",
-          "selected_id": "g28_el_7",
+          "selected_id": "g33_el_4",
           "robust_xpath": "",
           "action": "click",
           "input_value": ""
         },
         {
           "state_name": "state44.html",
-          "selected_id": "g25_el_11",
+          "selected_id": "g26_el_10",
           "robust_xpath": "",
           "action": "click",
           "input_value": ""
         },
         {
           "state_name": "state46.html",
-          "selected_id": "g27_el_10",
+          "selected_id": "g26_el_10",
           "robust_xpath": "",
           "action": "input",
-          "input_value": "Dr. Smith Updated"
+          "input_value": "Dr. Jane"
         },
         {
           "state_name": "state46.html",
-          "selected_id": "g27_el_11",
+          "selected_id": "g26_el_11",
           "robust_xpath": "",
           "action": "input",
-          "input_value": "Johnson Updated"
+          "input_value": "Doe"
         },
         {
           "state_name": "state46.html",
-          "selected_id": "g27_el_13",
+          "selected_id": "g26_el_12",
+          "robust_xpath": "",
+          "action": "select",
+          "input_value": "BootstrapSpecialty21702"
+        },
+        {
+          "state_name": "state46.html",
+          "selected_id": "g26_el_14",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        }
+      ]
+    },
+    {
+      "scenario_name": "Add New Pet Type",
+      "scenario_reason": "Happy path for adding a new pet type.",
+      "start_state": "index.html",
+      "actions": [
+        {
+          "state_name": "state8.html",
+          "selected_id": "g38_el_4",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        },
+        {
+          "state_name": "state11.html",
+          "selected_id": "g2_el_10",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "Dog"
+        },
+        {
+          "state_name": "state11.html",
+          "selected_id": "g2_el_14",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        }
+      ]
+    },
+    {
+      "scenario_name": "Edit Pet Type",
+      "scenario_reason": "Happy path for editing an existing pet type.",
+      "start_state": "index.html",
+      "actions": [
+        {
+          "state_name": "state8.html",
+          "selected_id": "g38_el_4",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        },
+        {
+          "state_name": "state50.html",
+          "selected_id": "g29_el_11",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "Cat"
+        },
+        {
+          "state_name": "state50.html",
+          "selected_id": "g29_el_14",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        }
+      ]
+    },
+    {
+      "scenario_name": "Add New Specialty",
+      "scenario_reason": "Happy path for adding a new specialty.",
+      "start_state": "index.html",
+      "actions": [
+        {
+          "state_name": "state21.html",
+          "selected_id": "g7_el_4",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        },
+        {
+          "state_name": "state10.html",
+          "selected_id": "g1_el_10",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "Surgery"
+        },
+        {
+          "state_name": "state10.html",
+          "selected_id": "g1_el_14",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        }
+      ]
+    },
+    {
+      "scenario_name": "Edit Specialty",
+      "scenario_reason": "Happy path for editing an existing specialty.",
+      "start_state": "index.html",
+      "actions": [
+        {
+          "state_name": "state21.html",
+          "selected_id": "g7_el_4",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        },
+        {
+          "state_name": "state14.html",
+          "selected_id": "g3_el_10",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "Dentistry"
+        },
+        {
+          "state_name": "state14.html",
+          "selected_id": "g3_el_11",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        }
+      ]
+    },
+    {
+      "scenario_name": "Add Visit",
+      "scenario_reason": "Happy path for adding a visit for a pet.",
+      "start_state": "index.html",
+      "actions": [
+        {
+          "state_name": "state28.html",
+          "selected_id": "g12_el_4",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        },
+        {
+          "state_name": "state30.html",
+          "selected_id": "g15_el_12",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        },
+        {
+          "state_name": "state38.html",
+          "selected_id": "g20_el_10",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "2026-07-24"
+        },
+        {
+          "state_name": "state38.html",
+          "selected_id": "g20_el_15",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "Routine checkup"
+        },
+        {
+          "state_name": "state38.html",
+          "selected_id": "g20_el_17",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        }
+      ]
+    },
+    {
+      "scenario_name": "Edit Visit",
+      "scenario_reason": "Happy path for editing an existing visit.",
+      "start_state": "index.html",
+      "actions": [
+        {
+          "state_name": "state28.html",
+          "selected_id": "g12_el_4",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        },
+        {
+          "state_name": "state30.html",
+          "selected_id": "g15_el_12",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        },
+        {
+          "state_name": "state39.html",
+          "selected_id": "g21_el_12",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        },
+        {
+          "state_name": "state40.html",
+          "selected_id": "g23_el_10",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "2026-07-10"
+        },
+        {
+          "state_name": "state40.html",
+          "selected_id": "g23_el_15",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "Follow-up examination"
+        },
+        {
+          "state_name": "state40.html",
+          "selected_id": "g23_el_17",
           "robust_xpath": "",
           "action": "click",
           "input_value": ""
@@ -450,62 +478,6 @@
         {
           "state_name": "state29.html",
           "selected_id": "g13_el_16",
-          "robust_xpath": "",
-          "action": "click",
-          "input_value": ""
-        }
-      ]
-    },
-    {
-      "scenario_name": "Negative Validation Add Pet",
-      "scenario_reason": "Negative validation for adding a pet without required fields.",
-      "start_state": "index.html",
-      "actions": [
-        {
-          "state_name": "state28.html",
-          "selected_id": "g12_el_4",
-          "robust_xpath": "",
-          "action": "click",
-          "input_value": ""
-        },
-        {
-          "state_name": "state30.html",
-          "selected_id": "g14_el_12",
-          "robust_xpath": "",
-          "action": "click",
-          "input_value": ""
-        },
-        {
-          "state_name": "state34.html",
-          "selected_id": "g17_el_19",
-          "robust_xpath": "",
-          "action": "click",
-          "input_value": ""
-        }
-      ]
-    },
-    {
-      "scenario_name": "Negative Validation Add Visit",
-      "scenario_reason": "Negative validation for adding a visit without required fields.",
-      "start_state": "index.html",
-      "actions": [
-        {
-          "state_name": "state28.html",
-          "selected_id": "g12_el_4",
-          "robust_xpath": "",
-          "action": "click",
-          "input_value": ""
-        },
-        {
-          "state_name": "state30.html",
-          "selected_id": "g14_el_12",
-          "robust_xpath": "",
-          "action": "click",
-          "input_value": ""
-        },
-        {
-          "state_name": "state38.html",
-          "selected_id": "g20_el_17",
           "robust_xpath": "",
           "action": "click",
           "input_value": ""

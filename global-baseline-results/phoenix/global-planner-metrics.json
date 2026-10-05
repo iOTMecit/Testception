@@ -1,0 +1,41 @@
+{
+  "planner": "single_global_context_baseline_v2",
+  "application": "phoenix",
+  "model": "openrouter/openai/gpt-4o-mini",
+  "temperature": 0.2,
+  "state_count": 35,
+  "edge_count": 43,
+  "actionable_element_count": 398,
+  "start_state": "index.html",
+  "prompt_chars": 120505,
+  "prompt_bytes_utf8": 120505,
+  "max_scenarios": null,
+  "max_output_tokens": 12000,
+  "deterministic_fallback_enabled": false,
+  "shortest_path_repair_enabled": false,
+  "initial_entry_prefix_materialization_enabled": true,
+  "later_state_jump_repair_enabled": false,
+  "executable_prefix_salvage_enabled": true,
+  "planning_llm_calls_target": 1,
+  "plan_source": "fresh_global_llm",
+  "llm_calls_attempted": 1,
+  "llm_calls_completed": 1,
+  "elapsed_seconds": 11.135510506999935,
+  "input_tokens": 37782,
+  "llm_call_performed_this_run": true,
+  "status": "SUCCESS",
+  "raw_scenario_count": 8,
+  "valid_scenario_count_before_generator": 2,
+  "complete_valid_scenario_count": 1,
+  "truncated_valid_scenario_count": 1,
+  "rejected_scenario_count": 6,
+  "rejection_reasons": {
+    "INVALID_START_STATE": 6
+  },
+  "truncation_reasons": {
+    "DOM_ONLY_CLICK_UNKNOWN_TARGET": 1
+  },
+  "entry_prefix_edges_inserted_total": 0,
+  "generated_java_test_count_after_generator_reduction": 2,
+  "generated_java_file": "/home/mecit/workspace/Testception-github/dante/applications/phoenix/testsuite-phoenix-global/src/main/java/tests/GeneratedTestSuiteChecked.java"
+}

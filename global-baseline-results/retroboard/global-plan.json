@@ -1,0 +1,131 @@
+{
+  "scenario_reason": "Complete test suite for Retroboard application covering user interactions and CRUD operations.",
+  "scenarios": [
+    {
+      "scenario_name": "User Registration and Session Creation",
+      "scenario_reason": "Test user registration and session creation process.",
+      "start_state": "index.html",
+      "actions": [
+        {
+          "state_name": "index.html",
+          "selected_id": "g0_el_2",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "QA Test Event"
+        },
+        {
+          "state_name": "index.html",
+          "selected_id": "g0_el_3",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        }
+      ]
+    },
+    {
+      "scenario_name": "Create New Session",
+      "scenario_reason": "Test creating a new session after user registration.",
+      "start_state": "index.html",
+      "actions": [
+        {
+          "state_name": "state18.html",
+          "selected_id": "g4_el_2",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        }
+      ]
+    },
+    {
+      "scenario_name": "Add Notes to Retrospective Board",
+      "scenario_reason": "Test adding notes to the retrospective board.",
+      "start_state": "state3.html",
+      "actions": [
+        {
+          "state_name": "state3.html",
+          "selected_id": "g11_el_2",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "Note 1"
+        },
+        {
+          "state_name": "state3.html",
+          "selected_id": "g11_el_2",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "Note 2"
+        },
+        {
+          "state_name": "state3.html",
+          "selected_id": "g11_el_2",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "Note 3"
+        },
+        {
+          "state_name": "state3.html",
+          "selected_id": "g11_el_2",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        }
+      ]
+    },
+    {
+      "scenario_name": "Edit Note on Retrospective Board",
+      "scenario_reason": "Test editing an existing note on the board.",
+      "start_state": "state3.html",
+      "actions": [
+        {
+          "state_name": "state3.html",
+          "selected_id": "g11_el_2",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "Edited Note"
+        }
+      ]
+    },
+    {
+      "scenario_name": "Delete Note from Retrospective Board",
+      "scenario_reason": "Test deleting a note from the board.",
+      "start_state": "state3.html",
+      "actions": [
+        {
+          "state_name": "state3.html",
+          "selected_id": "g11_el_7",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        }
+      ]
+    },
+    {
+      "scenario_name": "Negative Validation on Session Creation",
+      "scenario_reason": "Test negative validation by attempting to create a session without required fields.",
+      "start_state": "state3.html",
+      "actions": [
+        {
+          "state_name": "state3.html",
+          "selected_id": "g11_el_2",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        }
+      ]
+    },
+    {
+      "scenario_name": "Logout from Application",
+      "scenario_reason": "Test logging out from the application.",
+      "start_state": "state9.html",
+      "actions": [
+        {
+          "state_name": "state9.html",
+          "selected_id": "g17_el_6",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        }
+      ]
+    }
+  ]
+}

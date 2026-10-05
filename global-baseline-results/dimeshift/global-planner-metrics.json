@@ -1,0 +1,42 @@
+{
+  "planner": "single_global_context_baseline_v2",
+  "application": "dimeshift",
+  "model": "openrouter/openai/gpt-4o-mini",
+  "temperature": 0.2,
+  "state_count": 43,
+  "edge_count": 46,
+  "actionable_element_count": 1478,
+  "start_state": "index.html",
+  "prompt_chars": 377886,
+  "prompt_bytes_utf8": 377925,
+  "max_scenarios": null,
+  "max_output_tokens": 12000,
+  "deterministic_fallback_enabled": false,
+  "shortest_path_repair_enabled": false,
+  "initial_entry_prefix_materialization_enabled": true,
+  "later_state_jump_repair_enabled": false,
+  "executable_prefix_salvage_enabled": true,
+  "planning_llm_calls_target": 1,
+  "plan_source": "fresh_global_llm",
+  "llm_calls_attempted": 1,
+  "llm_calls_completed": 1,
+  "elapsed_seconds": 16.933657208,
+  "input_tokens": 106468,
+  "llm_call_performed_this_run": true,
+  "status": "SUCCESS",
+  "raw_scenario_count": 7,
+  "valid_scenario_count_before_generator": 4,
+  "complete_valid_scenario_count": 2,
+  "truncated_valid_scenario_count": 2,
+  "rejected_scenario_count": 3,
+  "rejection_reasons": {
+    "FIRST_ACTION_STATE_ID_MISMATCH": 1,
+    "UNREACHABLE_ENTRY_STATE": 2
+  },
+  "truncation_reasons": {
+    "DOM_ONLY_CLICK_UNKNOWN_TARGET": 2
+  },
+  "entry_prefix_edges_inserted_total": 5,
+  "generated_java_test_count_after_generator_reduction": 4,
+  "generated_java_file": "/home/mecit/workspace/Testception-github/dante/applications/dimeshift/testsuite-dimeshift-global/src/main/java/tests/GeneratedTestSuiteFired.java"
+}

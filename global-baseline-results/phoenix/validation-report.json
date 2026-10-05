@@ -1,0 +1,121 @@
+{
+  "raw_scenario_count": 8,
+  "budgeted_scenario_count": 8,
+  "valid_scenario_count": 2,
+  "complete_valid_scenario_count": 1,
+  "truncated_valid_scenario_count": 1,
+  "rejected_scenario_count": 6,
+  "rejection_reasons": {
+    "INVALID_START_STATE": 6
+  },
+  "truncation_reasons": {
+    "DOM_ONLY_CLICK_UNKNOWN_TARGET": 1
+  },
+  "entry_prefix_edges_inserted_total": 0,
+  "scenarios": [
+    {
+      "scenario_index": 0,
+      "scenario_name": "Public Account Creation Flow",
+      "declared_start_state": "index.html",
+      "valid": true,
+      "truncated": true,
+      "reason": "TRUNCATED_DOM_ONLY_CLICK_UNKNOWN_TARGET",
+      "validated_actions": 1,
+      "llm_actions_executed": 1,
+      "entry_prefix_edges_inserted": 0,
+      "entry_state": "index.html",
+      "final_known_state": "index.html"
+    },
+    {
+      "scenario_index": 1,
+      "scenario_name": "Authenticated Login Flow",
+      "declared_start_state": "index.html",
+      "valid": true,
+      "truncated": false,
+      "reason": "VALID",
+      "validated_actions": 2,
+      "llm_actions_executed": 2,
+      "entry_prefix_edges_inserted": 0,
+      "entry_state": "index.html",
+      "final_known_state": "state2.html"
+    },
+    {
+      "scenario_index": 2,
+      "scenario_name": "Create New Board Flow",
+      "declared_start_state": "state2.html",
+      "valid": false,
+      "truncated": false,
+      "reason": "INVALID_START_STATE",
+      "validated_actions": 0,
+      "llm_actions_executed": 0,
+      "entry_prefix_edges_inserted": 0,
+      "entry_state": "",
+      "final_known_state": "index.html"
+    },
+    {
+      "scenario_index": 3,
+      "scenario_name": "Add New List Flow",
+      "declared_start_state": "state4.html",
+      "valid": false,
+      "truncated": false,
+      "reason": "INVALID_START_STATE",
+      "validated_actions": 0,
+      "llm_actions_executed": 0,
+      "entry_prefix_edges_inserted": 0,
+      "entry_state": "",
+      "final_known_state": "index.html"
+    },
+    {
+      "scenario_index": 4,
+      "scenario_name": "Add New Card Flow",
+      "declared_start_state": "state6.html",
+      "valid": false,
+      "truncated": false,
+      "reason": "INVALID_START_STATE",
+      "validated_actions": 0,
+      "llm_actions_executed": 0,
+      "entry_prefix_edges_inserted": 0,
+      "entry_state": "",
+      "final_known_state": "index.html"
+    },
+    {
+      "scenario_index": 5,
+      "scenario_name": "Edit Card Flow",
+      "declared_start_state": "state9.html",
+      "valid": false,
+      "truncated": false,
+      "reason": "INVALID_START_STATE",
+      "validated_actions": 0,
+      "llm_actions_executed": 0,
+      "entry_prefix_edges_inserted": 0,
+      "entry_state": "",
+      "final_known_state": "index.html"
+    },
+    {
+      "scenario_index": 6,
+      "scenario_name": "Delete Card Flow",
+      "declared_start_state": "state10.html",
+      "valid": false,
+      "truncated": false,
+      "reason": "INVALID_START_STATE",
+      "validated_actions": 0,
+      "llm_actions_executed": 0,
+      "entry_prefix_edges_inserted": 0,
+      "entry_state": "",
+      "final_known_state": "index.html"
+    },
+    {
+      "scenario_index": 7,
+      "scenario_name": "Negative Validation Flow",
+      "declared_start_state": "state2.html",
+      "valid": false,
+      "truncated": false,
+      "reason": "INVALID_START_STATE",
+      "validated_actions": 0,
+      "llm_actions_executed": 0,
+      "entry_prefix_edges_inserted": 0,
+      "entry_state": "",
+      "final_known_state": "index.html"
+    }
+  ]
+}

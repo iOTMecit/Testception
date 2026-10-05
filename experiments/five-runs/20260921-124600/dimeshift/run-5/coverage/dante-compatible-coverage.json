@@ -1,0 +1,732 @@
+{
+  "metric": "dante_compatible_legacy_multiscript_byte_coverage",
+  "coveragePercent": 35.0484,
+  "aggregation": "arithmetic mean of per-script covered/total fractions; each fraction rounded to 4 decimals before averaging",
+  "coverageType": "bytes",
+  "successfulTestsInUnion": 479,
+  "scriptCount": 56,
+  "aggregateCoveredCharacterUnits": 54135,
+  "aggregateTotalCharacterUnits": 159342,
+  "rawRangesSeen": 214456,
+  "acceptedRangeOccurrences": 72967,
+  "rejectedRanges": 132342,
+  "wholeFileRangesExcluded": 25760,
+  "scriptNamesToExclude": [
+    "jsmart",
+    "backbone",
+    "js",
+    "bootstrap.clickonmouseover",
+    "i18n",
+    "underscore-min",
+    "bootstrap-tour",
+    "button",
+    "collapse",
+    "dropdown",
+    "modal",
+    "popover",
+    "tooltip",
+    "analytics"
+  ],
+  "knownThirdPartyFilter": [
+    "google",
+    "facebook",
+    "twitter"
+  ],
+  "nestedFunctionSemantics": "corrected DANTE historical heuristic; negative-start replacements are forbidden",
+  "perScript": [
+    {
+      "url": "http://localhost:3000/scripts/app.js",
+      "coveredCharacterUnits": 4187,
+      "totalCharacterUnits": 4862,
+      "roundedCoverageFraction": 0.8612,
+      "coveragePercent": 86.12
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/abstract/dialog.js",
+      "coveredCharacterUnits": 1987,
+      "totalCharacterUnits": 2185,
+      "roundedCoverageFraction": 0.9094,
+      "coveragePercent": 90.94
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/abstract/page.js",
+      "coveredCharacterUnits": 2449,
+      "totalCharacterUnits": 4169,
+      "roundedCoverageFraction": 0.5874,
+      "coveragePercent": 58.74
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/collections/plans.js",
+      "coveredCharacterUnits": 276,
+      "totalCharacterUnits": 439,
+      "roundedCoverageFraction": 0.6287,
+      "coveragePercent": 62.87
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/collections/transactions.js",
+      "coveredCharacterUnits": 3776,
+      "totalCharacterUnits": 6282,
+      "roundedCoverageFraction": 0.6011,
+      "coveragePercent": 60.11
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/collections/users.js",
+      "coveredCharacterUnits": 0,
+      "totalCharacterUnits": 162,
+      "roundedCoverageFraction": 0.0,
+      "coveragePercent": 0.0
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/collections/wallets.js",
+      "coveredCharacterUnits": 425,
+      "totalCharacterUnits": 585,
+      "roundedCoverageFraction": 0.7265,
+      "coveragePercent": 72.65
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/collections/wallets_accesses.js",
+      "coveredCharacterUnits": 241,
+      "totalCharacterUnits": 404,
+      "roundedCoverageFraction": 0.5965,
+      "coveragePercent": 59.65
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/exchange.js",
+      "coveredCharacterUnits": 469,
+      "totalCharacterUnits": 1321,
+      "roundedCoverageFraction": 0.355,
+      "coveragePercent": 35.5
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/helper.js",
+      "coveredCharacterUnits": 643,
+      "totalCharacterUnits": 911,
+      "roundedCoverageFraction": 0.7058,
+      "coveragePercent": 70.58
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/local_storage.js",
+      "coveredCharacterUnits": 640,
+      "totalCharacterUnits": 1108,
+      "roundedCoverageFraction": 0.5776,
+      "coveragePercent": 57.76
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/log.js",
+      "coveredCharacterUnits": 813,
+      "totalCharacterUnits": 1356,
+      "roundedCoverageFraction": 0.5996,
+      "coveragePercent": 59.96
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/models/plan.js",
+      "coveredCharacterUnits": 0,
+      "totalCharacterUnits": 6874,
+      "roundedCoverageFraction": 0.0,
+      "coveragePercent": 0.0
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/models/transaction.js",
+      "coveredCharacterUnits": 0,
+      "totalCharacterUnits": 738,
+      "roundedCoverageFraction": 0.0,
+      "coveragePercent": 0.0
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/models/user.js",
+      "coveredCharacterUnits": 3091,
+      "totalCharacterUnits": 9663,
+      "roundedCoverageFraction": 0.3199,
+      "coveragePercent": 31.99
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/models/wallet.js",
+      "coveredCharacterUnits": 889,
+      "totalCharacterUnits": 5035,
+      "roundedCoverageFraction": 0.1766,
+      "coveragePercent": 17.66
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/models/wallets_access.js",
+      "coveredCharacterUnits": 0,
+      "totalCharacterUnits": 710,
+      "roundedCoverageFraction": 0.0,
+      "coveragePercent": 0.0
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/router.js",
+      "coveredCharacterUnits": 1991,
+      "totalCharacterUnits": 3121,
+      "roundedCoverageFraction": 0.6379,
+      "coveragePercent": 63.79
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/settings.js",
+      "coveredCharacterUnits": 718,
+      "totalCharacterUnits": 6469,
+      "roundedCoverageFraction": 0.111,
+      "coveragePercent": 11.1
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/template_manager.js",
+      "coveredCharacterUnits": 2310,
+      "totalCharacterUnits": 10610,
+      "roundedCoverageFraction": 0.2177,
+      "coveragePercent": 21.77
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/view_stack.js",
+      "coveredCharacterUnits": 1276,
+      "totalCharacterUnits": 1508,
+      "roundedCoverageFraction": 0.8462,
+      "coveragePercent": 84.62
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/charts/balance.js",
+      "coveredCharacterUnits": 4537,
+      "totalCharacterUnits": 9756,
+      "roundedCoverageFraction": 0.465,
+      "coveragePercent": 46.5
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/add_profit.js",
+      "coveredCharacterUnits": 0,
+      "totalCharacterUnits": 607,
+      "roundedCoverageFraction": 0.0,
+      "coveragePercent": 0.0
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/add_wallet.js",
+      "coveredCharacterUnits": 914,
+      "totalCharacterUnits": 1185,
+      "roundedCoverageFraction": 0.7713,
+      "coveragePercent": 77.13
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/change_language.js",
+      "coveredCharacterUnits": 0,
+      "totalCharacterUnits": 1008,
+      "roundedCoverageFraction": 0.0,
+      "coveragePercent": 0.0
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/edit_wallet.js",
+      "coveredCharacterUnits": 205,
+      "totalCharacterUnits": 1102,
+      "roundedCoverageFraction": 0.186,
+      "coveragePercent": 18.6
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/fill_profile.js",
+      "coveredCharacterUnits": 31,
+      "totalCharacterUnits": 1296,
+      "roundedCoverageFraction": 0.0239,
+      "coveragePercent": 2.39
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/hide_wallet.js",
+      "coveredCharacterUnits": 205,
+      "totalCharacterUnits": 583,
+      "roundedCoverageFraction": 0.3516,
+      "coveragePercent": 35.16
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/logout.js",
+      "coveredCharacterUnits": 0,
+      "totalCharacterUnits": 321,
+      "roundedCoverageFraction": 0.0,
+      "coveragePercent": 0.0
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/registration.js",
+      "coveredCharacterUnits": 593,
+      "totalCharacterUnits": 1334,
+      "roundedCoverageFraction": 0.4445,
+      "coveragePercent": 44.45
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/remove_access.js",
+      "coveredCharacterUnits": 0,
+      "totalCharacterUnits": 953,
+      "roundedCoverageFraction": 0.0,
+      "coveragePercent": 0.0
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/remove_plan.js",
+      "coveredCharacterUnits": 0,
+      "totalCharacterUnits": 688,
+      "roundedCoverageFraction": 0.0,
+      "coveragePercent": 0.0
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/remove_transaction.js",
+      "coveredCharacterUnits": 0,
+      "totalCharacterUnits": 1196,
+      "roundedCoverageFraction": 0.0,
+      "coveragePercent": 0.0
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/restore.js",
+      "coveredCharacterUnits": 591,
+      "totalCharacterUnits": 1196,
+      "roundedCoverageFraction": 0.4941,
+      "coveragePercent": 49.41
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/set_total_to.js",
+      "coveredCharacterUnits": 0,
+      "totalCharacterUnits": 616,
+      "roundedCoverageFraction": 0.0,
+      "coveragePercent": 0.0
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/signin.js",
+      "coveredCharacterUnits": 31,
+      "totalCharacterUnits": 1716,
+      "roundedCoverageFraction": 0.0181,
+      "coveragePercent": 1.81
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/transaction_details.js",
+      "coveredCharacterUnits": 0,
+      "totalCharacterUnits": 902,
+      "roundedCoverageFraction": 0.0,
+      "coveragePercent": 0.0
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/wallet_accesses.js",
+      "coveredCharacterUnits": 931,
+      "totalCharacterUnits": 2216,
+      "roundedCoverageFraction": 0.4201,
+      "coveragePercent": 42.01
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/header.js",
+      "coveredCharacterUnits": 766,
+      "totalCharacterUnits": 867,
+      "roundedCoverageFraction": 0.8835,
+      "coveragePercent": 88.35
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/pages/404.js",
+      "coveredCharacterUnits": 0,
+      "totalCharacterUnits": 229,
+      "roundedCoverageFraction": 0.0,
+      "coveragePercent": 0.0
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/pages/import_xls.js",
+      "coveredCharacterUnits": 0,
+      "totalCharacterUnits": 12488,
+      "roundedCoverageFraction": 0.0,
+      "coveragePercent": 0.0
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/pages/index.js",
+      "coveredCharacterUnits": 2285,
+      "totalCharacterUnits": 2741,
+      "roundedCoverageFraction": 0.8336,
+      "coveragePercent": 83.36
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/pages/plan.js",
+      "coveredCharacterUnits": 0,
+      "totalCharacterUnits": 3712,
+      "roundedCoverageFraction": 0.0,
+      "coveragePercent": 0.0
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/pages/plans.js",
+      "coveredCharacterUnits": 2759,
+      "totalCharacterUnits": 12951,
+      "roundedCoverageFraction": 0.213,
+      "coveragePercent": 21.3
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/pages/profile.js",
+      "coveredCharacterUnits": 900,
+      "totalCharacterUnits": 1685,
+      "roundedCoverageFraction": 0.5341,
+      "coveragePercent": 53.41
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/pages/update_password.js",
+      "coveredCharacterUnits": 0,
+      "totalCharacterUnits": 2663,
+      "roundedCoverageFraction": 0.0,
+      "coveragePercent": 0.0
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/pages/wallet.js",
+      "coveredCharacterUnits": 2299,
+      "totalCharacterUnits": 4844,
+      "roundedCoverageFraction": 0.4746,
+      "coveragePercent": 47.46
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/pages/wallets.js",
+      "coveredCharacterUnits": 2375,
+      "totalCharacterUnits": 3561,
+      "roundedCoverageFraction": 0.6669,
+      "coveragePercent": 66.69
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/parts/profile_change_password.js",
+      "coveredCharacterUnits": 216,
+      "totalCharacterUnits": 2164,
+      "roundedCoverageFraction": 0.0998,
+      "coveragePercent": 9.98
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/parts/profile_remove_account.js",
+      "coveredCharacterUnits": 214,
+      "totalCharacterUnits": 1712,
+      "roundedCoverageFraction": 0.125,
+      "coveragePercent": 12.5
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/parts/transactions.js",
+      "coveredCharacterUnits": 899,
+      "totalCharacterUnits": 2109,
+      "roundedCoverageFraction": 0.4263,
+      "coveragePercent": 42.63
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/parts/wallet_plans.js",
+      "coveredCharacterUnits": 1794,
+      "totalCharacterUnits": 2079,
+      "roundedCoverageFraction": 0.8629,
+      "coveragePercent": 86.29
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/tours/wallet.js",
+      "coveredCharacterUnits": 369,
+      "totalCharacterUnits": 2755,
+      "roundedCoverageFraction": 0.1339,
+      "coveragePercent": 13.39
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/tours/wallets.js",
+      "coveredCharacterUnits": 514,
+      "totalCharacterUnits": 1640,
+      "roundedCoverageFraction": 0.3134,
+      "coveragePercent": 31.34
+    },
+    {
+      "url": "http://localhost:3000/scripts/functions.js",
+      "coveredCharacterUnits": 4496,
+      "totalCharacterUnits": 5910,
+      "roundedCoverageFraction": 0.7607,
+      "coveragePercent": 76.07
+    },
+    {
+      "url": "http://localhost:3000/scripts/setup.js",
+      "coveredCharacterUnits": 30,
+      "totalCharacterUnits": 45,
+      "roundedCoverageFraction": 0.6667,
+      "coveragePercent": 66.67
+    }
+  ],
+  "filterDiagnostics": [
+    {
+      "url": "http://localhost:3000/resources/js.js",
+      "decision": "exclude:js"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/abstract/dialog.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/abstract/page.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/collections/plans.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/collections/transactions.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/collections/users.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/collections/wallets.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/collections/wallets_accesses.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/exchange.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/helper.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/i18n.js",
+      "decision": "exclude:i18n"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/local_storage.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/log.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/models/plan.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/models/transaction.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/models/user.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/models/wallet.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/models/wallets_access.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/router.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/settings.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/template_manager.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/view_stack.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/charts/balance.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/add_profit.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/add_wallet.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/change_language.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/edit_wallet.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/fill_profile.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/hide_wallet.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/logout.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/registration.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/remove_access.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/remove_plan.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/remove_transaction.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/restore.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/set_total_to.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/signin.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/transaction_details.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/wallet_accesses.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/header.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/pages/404.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/pages/import_xls.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/pages/index.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/pages/plan.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/pages/plans.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/pages/profile.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/pages/update_password.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/pages/wallet.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/pages/wallets.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/parts/profile_change_password.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/parts/profile_remove_account.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/parts/transactions.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/parts/wallet_plans.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/tours/wallet.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/tours/wallets.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/functions.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/scripts/setup.js",
+      "decision": "accepted"
+    },
+    {
+      "url": "http://localhost:3000/vendors/backbone.paginator/lib/backbone.paginator.min.js",
+      "decision": "minified"
+    },
+    {
+      "url": "http://localhost:3000/vendors/backbone/backbone.js",
+      "decision": "exclude:backbone"
+    },
+    {
+      "url": "http://localhost:3000/vendors/bootstrap-clickonmouseover/bootstrap.clickonmouseover.js",
+      "decision": "exclude:bootstrap.clickonmouseover"
+    },
+    {
+      "url": "http://localhost:3000/vendors/bootstrap-tour/build/js/bootstrap-tour.js",
+      "decision": "exclude:bootstrap-tour"
+    },
+    {
+      "url": "http://localhost:3000/vendors/bootstrap/js/button.js",
+      "decision": "exclude:button"
+    },
+    {
+      "url": "http://localhost:3000/vendors/bootstrap/js/collapse.js",
+      "decision": "exclude:collapse"
+    },
+    {
+      "url": "http://localhost:3000/vendors/bootstrap/js/dropdown.js",
+      "decision": "exclude:dropdown"
+    },
+    {
+      "url": "http://localhost:3000/vendors/bootstrap/js/modal.js",
+      "decision": "exclude:modal"
+    },
+    {
+      "url": "http://localhost:3000/vendors/bootstrap/js/popover.js",
+      "decision": "exclude:popover"
+    },
+    {
+      "url": "http://localhost:3000/vendors/bootstrap/js/tooltip.js",
+      "decision": "exclude:tooltip"
+    },
+    {
+      "url": "http://localhost:3000/vendors/eonasdan-bootstrap-datetimepicker/build/js/bootstrap-datetimepicker.min.js",
+      "decision": "minified"
+    },
+    {
+      "url": "http://localhost:3000/vendors/jquery/jquery.min.js",
+      "decision": "minified"
+    },
+    {
+      "url": "http://localhost:3000/vendors/jsmart/jsmart.js",
+      "decision": "exclude:jsmart"
+    },
+    {
+      "url": "http://localhost:3000/vendors/magnific-popup/dist/jquery.magnific-popup.min.js",
+      "decision": "minified"
+    },
+    {
+      "url": "http://localhost:3000/vendors/moment/min/moment.min.js",
+      "decision": "minified"
+    },
+    {
+      "url": "http://localhost:3000/vendors/mprogress/build/js/mprogress.min.js",
+      "decision": "minified"
+    },
+    {
+      "url": "http://localhost:3000/vendors/underscore/underscore-min.js",
+      "decision": "exclude:underscore-min"
+    }
+  ]
+}

@@ -23,6 +23,14 @@ import coverage.Selenium4JsCoverage;
 public class GeneratedTestSuiteFiredTest {
 
 	private static WebDriver driver;
+	private static final String APP_URL =
+		System.getenv().getOrDefault(
+			"TESTCEPTION_APP_URL",
+			System.getenv().getOrDefault(
+				"TESTCEPTION_WAIT_URL",
+				"http://localhost:3000/"
+			)
+		);
 	private static Selenium4JsCoverage jsCoverage;
 	private static boolean driverBroken = false;
 	private static int testsStarted = 0;
@@ -54,11 +62,51 @@ public class GeneratedTestSuiteFiredTest {
 		}
 
 		options.addArguments("--remote-allow-origins=*");
-		WebDriver newDriver = new ChromeDriver(options);
-		newDriver.manage().window().maximize();
-		return newDriver;
-	}
 
+		/*
+		 * Do not call manage().window().maximize() after Chrome startup.
+		 * Chrome 114 occasionally loses the initial window before that
+		 * command is processed and returns "no such window".
+		 */
+		options.addArguments("--window-size=1920,1080");
+
+		RuntimeException lastError = null;
+
+		for (int attempt = 1; attempt <= 3; attempt++) {
+			try {
+				return new ChromeDriver(options);
+			} catch (RuntimeException e) {
+				lastError = e;
+
+				System.out.println(
+					"SELENIUM4_BROWSER_CREATE_RETRY | attempt="
+					+ attempt
+					+ "/3 | "
+					+ e.getClass().getSimpleName()
+					+ " | "
+					+ String.valueOf(e.getMessage())
+				);
+
+				if (attempt < 3) {
+					try {
+						Thread.sleep(750L);
+					} catch (InterruptedException interrupted) {
+						Thread.currentThread().interrupt();
+						throw new RuntimeException(
+							"Interrupted while retrying ChromeDriver creation",
+							interrupted
+						);
+					}
+				}
+			}
+		}
+
+		throw lastError != null
+			? lastError
+			: new IllegalStateException(
+				"ChromeDriver creation failed"
+			);
+	}
 	private static boolean isFatalDriverError(Throwable error) {
 		Throwable current = error;
 		while (current != null) {
@@ -99,37 +147,106 @@ public class GeneratedTestSuiteFiredTest {
 		);
 
 		boolean oldDriverBroken = driverBroken;
+		WebDriver oldDriver = driver;
 
 		if (!oldDriverBroken && jsCoverage != null) {
-			jsCoverage.prepareForBrowserRecycle();
-		}
-
-		WebDriver oldDriver = driver;
-		driver = null;
-
-		if (oldDriver != null && !oldDriverBroken) {
 			try {
-				oldDriver.quit();
-			} catch (Exception e) {
+				jsCoverage.prepareForBrowserRecycle();
+			} catch (RuntimeException prepareError) {
+				oldDriverBroken = true;
+				driverBroken = true;
 				System.out.println(
-					"SELENIUM4_OLD_DRIVER_QUIT_WARNING | " + e
+					"SELENIUM4_OLD_COVERAGE_PREPARE_WARNING | "
+					+ prepareError.getClass().getSimpleName()
+					+ " | "
+					+ String.valueOf(prepareError.getMessage())
 				);
 			}
-		} else if (oldDriverBroken) {
-			System.out.println(
-				"SELENIUM4_OLD_DRIVER_QUIT_SKIPPED | reason=DRIVER_UNRESPONSIVE"
-			);
 		}
 
-		driver = createChromeDriver();
+		/*
+		 * TESTCEPTION_BROWSER_REBIND_RETRY_V1
+		 * Treat Chrome creation + HasCdp validation + coverage rebind
+		 * as one atomic replacement transaction.
+		 */
+		WebDriver replacementDriver = null;
+		RuntimeException lastReplacementError = null;
 
-		if (!(driver instanceof HasCdp)) {
+		for (int attempt = 1; attempt <= 3; attempt++) {
+			WebDriver candidate = null;
+			try {
+				candidate = createChromeDriver();
+
+				if (!(candidate instanceof HasCdp)) {
+					throw new IllegalStateException(
+						"Fresh Chrome driver does not implement HasCdp"
+					);
+				}
+
+				jsCoverage.rebindToNewDriver((HasCdp) candidate);
+				replacementDriver = candidate;
+				lastReplacementError = null;
+				break;
+			} catch (RuntimeException replacementError) {
+				lastReplacementError = replacementError;
+
+				System.out.println(
+					"SELENIUM4_BROWSER_REBIND_RETRY | attempt="
+					+ attempt
+					+ " | "
+					+ replacementError.getClass().getSimpleName()
+					+ " | "
+					+ String.valueOf(replacementError.getMessage())
+				);
+
+				if (candidate != null) {
+					try {
+						candidate.quit();
+					} catch (Exception ignored) {
+					}
+				}
+
+				if (attempt < 3) {
+					try {
+						Thread.sleep(750L);
+					} catch (InterruptedException interrupted) {
+						Thread.currentThread().interrupt();
+						throw new RuntimeException(
+							"Interrupted while retrying browser coverage rebind",
+							interrupted
+						);
+					}
+				}
+			}
+		}
+
+		if (replacementDriver == null) {
+			if (lastReplacementError != null) {
+				throw lastReplacementError;
+			}
 			throw new IllegalStateException(
-				"Fresh Chrome driver does not implement HasCdp"
+				"Unable to create and bind replacement Chrome driver"
 			);
 		}
 
-		jsCoverage.rebindToNewDriver((HasCdp) driver);
+		if (oldDriver != null && oldDriver != replacementDriver) {
+			if (!oldDriverBroken) {
+				try {
+					oldDriver.quit();
+				} catch (Exception e) {
+					System.out.println(
+						"SELENIUM4_OLD_DRIVER_QUIT_WARNING | " + e
+					);
+				}
+			} else {
+				System.out.println(
+					"SELENIUM4_OLD_DRIVER_QUIT_SKIPPED | "
+					+ "reason=DRIVER_UNRESPONSIVE"
+				);
+			}
+		}
+
+		driver = replacementDriver;
 		driverBroken = false;
 
 		System.out.println(
@@ -520,7 +637,6 @@ public class GeneratedTestSuiteFiredTest {
 		System.out.println(
 			"SELENIUM4_BROWSER_RECYCLE_EVERY=" + BROWSER_RECYCLE_EVERY
 		);
-		driver.manage().window().maximize();
 		driver.get("http://localhost:3000/");
 	}
 
@@ -575,7 +691,7 @@ public class GeneratedTestSuiteFiredTest {
 
 	@Test()
 	public void test002() throws Exception {
-		System.out.println("SCENARIO_REASON: Happy path for adding a new pet for an owner.");
+		System.out.println("SCENARIO_REASON: Happy path for adding a new pet to an owner.");
 		driver.get("http://localhost:3000/");
 		Thread.sleep(250);
 		try {
@@ -597,19 +713,14 @@ public class GeneratedTestSuiteFiredTest {
 
 	@Test()
 	public void test003() throws Exception {
-		System.out.println("SCENARIO_REASON: Happy path for editing an existing pet.");
+		System.out.println("SCENARIO_REASON: Happy path for adding a new veterinarian.");
 		driver.get("http://localhost:3000/");
 		Thread.sleep(250);
 		try {
-			System.out.println("STEP: CLICK | Owners | global_entry_prefix:click:/html[1]/body[1]/app-root[1]/div[1]/nav[1]/div[1]/ul[1]/li[2]/a[1]:owners");
-			safeClick("/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/A[1]");
+			System.out.println("STEP: CLICK | Veterinarians | global_entry_prefix:click:/html[1]/body[1]/app-root[1]/div[1]/nav[1]/div[1]/ul[1]/li[3]/a[1]:veterinarians");
+			safeClick("/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/A[1]");
 			Thread.sleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/A[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | All | global_entry_prefix:click:/html[1]/body[1]/app-root[1]/div[1]/nav[1]/div[1]/ul[1]/li[2]/ul[1]/li[1]/a[1]:all");
-			safeClick("/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[1]/A[1]");
-			Thread.sleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[1]/A[1] | " + e); markDriverBroken(e); }
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/A[1] | " + e); markDriverBroken(e); }
 		try {
 			System.out.println("STEP: CLICK | Add New | global:click:/html[1]/body[1]/app-root[1]/div[1]/nav[1]/div[1]/ul[1]/li[2]/ul[1]/li[2]/a[1]:");
 			safeClick("/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1]");
@@ -619,6 +730,91 @@ public class GeneratedTestSuiteFiredTest {
 
 	@Test()
 	public void test004() throws Exception {
+		System.out.println("SCENARIO_REASON: Happy path for editing an existing veterinarian.");
+		driver.get("http://localhost:3000/");
+		Thread.sleep(250);
+		try {
+			System.out.println("STEP: CLICK | Veterinarians | global_entry_prefix:click:/html[1]/body[1]/app-root[1]/div[1]/nav[1]/div[1]/ul[1]/li[3]/a[1]:veterinarians");
+			safeClick("/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/A[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Add New | global:click:/html[1]/body[1]/app-root[1]/div[1]/nav[1]/div[1]/ul[1]/li[2]/ul[1]/li[2]/a[1]:");
+			safeClick("/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1] | " + e); markDriverBroken(e); }
+	}
+
+	@Test()
+	public void test005() throws Exception {
+		System.out.println("SCENARIO_REASON: Happy path for adding a new pet type.");
+		driver.get("http://localhost:3000/");
+		Thread.sleep(250);
+		try {
+			System.out.println("STEP: CLICK | Pet Types | global_entry_prefix:click:/html[1]/body[1]/app-root[1]/div[1]/nav[1]/div[1]/ul[1]/li[4]/a[1]:pet types");
+			safeClick("/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[4]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[4]/A[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Add New | global:click:/html[1]/body[1]/app-root[1]/div[1]/nav[1]/div[1]/ul[1]/li[2]/ul[1]/li[2]/a[1]:");
+			safeClick("/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1] | " + e); markDriverBroken(e); }
+	}
+
+	@Test()
+	public void test006() throws Exception {
+		System.out.println("SCENARIO_REASON: Happy path for editing an existing pet type.");
+		driver.get("http://localhost:3000/");
+		Thread.sleep(250);
+		try {
+			System.out.println("STEP: CLICK | Pet Types | global_entry_prefix:click:/html[1]/body[1]/app-root[1]/div[1]/nav[1]/div[1]/ul[1]/li[4]/a[1]:pet types");
+			safeClick("/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[4]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[4]/A[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Add New | global:click:/html[1]/body[1]/app-root[1]/div[1]/nav[1]/div[1]/ul[1]/li[2]/ul[1]/li[2]/a[1]:");
+			safeClick("/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1] | " + e); markDriverBroken(e); }
+	}
+
+	@Test()
+	public void test007() throws Exception {
+		System.out.println("SCENARIO_REASON: Happy path for adding a new specialty.");
+		driver.get("http://localhost:3000/");
+		Thread.sleep(250);
+		try {
+			System.out.println("STEP: CLICK | Specialties | global_entry_prefix:click:/html[1]/body[1]/app-root[1]/div[1]/nav[1]/div[1]/ul[1]/li[5]/a[1]:specialties");
+			safeClick("/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[5]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[5]/A[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Add New | global:click:/html[1]/body[1]/app-root[1]/div[1]/nav[1]/div[1]/ul[1]/li[2]/ul[1]/li[2]/a[1]:");
+			safeClick("/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1] | " + e); markDriverBroken(e); }
+	}
+
+	@Test()
+	public void test008() throws Exception {
+		System.out.println("SCENARIO_REASON: Happy path for editing an existing specialty.");
+		driver.get("http://localhost:3000/");
+		Thread.sleep(250);
+		try {
+			System.out.println("STEP: CLICK | Specialties | global_entry_prefix:click:/html[1]/body[1]/app-root[1]/div[1]/nav[1]/div[1]/ul[1]/li[5]/a[1]:specialties");
+			safeClick("/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[5]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[5]/A[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Add New | global:click:/html[1]/body[1]/app-root[1]/div[1]/nav[1]/div[1]/ul[1]/li[2]/ul[1]/li[2]/a[1]:");
+			safeClick("/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1] | " + e); markDriverBroken(e); }
+	}
+
+	@Test()
+	public void test009() throws Exception {
 		System.out.println("SCENARIO_REASON: Happy path for adding a visit for a pet.");
 		driver.get("http://localhost:3000/");
 		Thread.sleep(250);
@@ -640,7 +836,7 @@ public class GeneratedTestSuiteFiredTest {
 	}
 
 	@Test()
-	public void test005() throws Exception {
+	public void test010() throws Exception {
 		System.out.println("SCENARIO_REASON: Happy path for editing an existing visit.");
 		driver.get("http://localhost:3000/");
 		Thread.sleep(250);
@@ -662,108 +858,8 @@ public class GeneratedTestSuiteFiredTest {
 	}
 
 	@Test()
-	public void test006() throws Exception {
-		System.out.println("SCENARIO_REASON: Happy path for deleting a visit.");
-		driver.get("http://localhost:3000/");
-		Thread.sleep(250);
-		try {
-			System.out.println("STEP: CLICK | Owners | global_entry_prefix:click:/html[1]/body[1]/app-root[1]/div[1]/nav[1]/div[1]/ul[1]/li[2]/a[1]:owners");
-			safeClick("/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/A[1]");
-			Thread.sleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/A[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | All | global_entry_prefix:click:/html[1]/body[1]/app-root[1]/div[1]/nav[1]/div[1]/ul[1]/li[2]/ul[1]/li[1]/a[1]:all");
-			safeClick("/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[1]/A[1]");
-			Thread.sleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[1]/A[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Add New | global:click:/html[1]/body[1]/app-root[1]/div[1]/nav[1]/div[1]/ul[1]/li[2]/ul[1]/li[2]/a[1]:");
-			safeClick("/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1]");
-			Thread.sleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1] | " + e); markDriverBroken(e); }
-	}
-
-	@Test()
-	public void test007() throws Exception {
-		System.out.println("SCENARIO_REASON: Happy path for adding a new veterinarian.");
-		driver.get("http://localhost:3000/");
-		Thread.sleep(250);
-		try {
-			System.out.println("STEP: CLICK | Veterinarians | global_entry_prefix:click:/html[1]/body[1]/app-root[1]/div[1]/nav[1]/div[1]/ul[1]/li[3]/a[1]:veterinarians");
-			safeClick("/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/A[1]");
-			Thread.sleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/A[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Add New | global:click:/html[1]/body[1]/app-root[1]/div[1]/nav[1]/div[1]/ul[1]/li[3]/ul[1]/li[2]/a[1]:");
-			safeClick("/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[2]/A[1]");
-			Thread.sleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[2]/A[1] | " + e); markDriverBroken(e); }
-	}
-
-	@Test()
-	public void test008() throws Exception {
-		System.out.println("SCENARIO_REASON: Happy path for editing an existing veterinarian.");
-		driver.get("http://localhost:3000/");
-		Thread.sleep(250);
-		try {
-			System.out.println("STEP: CLICK | Veterinarians | global_entry_prefix:click:/html[1]/body[1]/app-root[1]/div[1]/nav[1]/div[1]/ul[1]/li[3]/a[1]:veterinarians");
-			safeClick("/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/A[1]");
-			Thread.sleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/A[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Add New | global:click:/html[1]/body[1]/app-root[1]/div[1]/nav[1]/div[1]/ul[1]/li[3]/ul[1]/li[2]/a[1]:");
-			safeClick("/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[2]/A[1]");
-			Thread.sleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[2]/A[1] | " + e); markDriverBroken(e); }
-	}
-
-	@Test()
-	public void test009() throws Exception {
-		System.out.println("SCENARIO_REASON: Negative validation for adding an owner without required fields.");
-		driver.get("http://localhost:3000/");
-		Thread.sleep(250);
-		try {
-			System.out.println("STEP: CLICK | Owners | global_entry_prefix:click:/html[1]/body[1]/app-root[1]/div[1]/nav[1]/div[1]/ul[1]/li[2]/a[1]:owners");
-			safeClick("/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/A[1]");
-			Thread.sleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/A[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | All | global_entry_prefix:click:/html[1]/body[1]/app-root[1]/div[1]/nav[1]/div[1]/ul[1]/li[2]/ul[1]/li[1]/a[1]:all");
-			safeClick("/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[1]/A[1]");
-			Thread.sleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[1]/A[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Add New | global:click:/html[1]/body[1]/app-root[1]/div[1]/nav[1]/div[1]/ul[1]/li[2]/ul[1]/li[2]/a[1]:");
-			safeClick("/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1]");
-			Thread.sleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1] | " + e); markDriverBroken(e); }
-	}
-
-	@Test()
-	public void test010() throws Exception {
-		System.out.println("SCENARIO_REASON: Negative validation for adding a pet without required fields.");
-		driver.get("http://localhost:3000/");
-		Thread.sleep(250);
-		try {
-			System.out.println("STEP: CLICK | Owners | global_entry_prefix:click:/html[1]/body[1]/app-root[1]/div[1]/nav[1]/div[1]/ul[1]/li[2]/a[1]:owners");
-			safeClick("/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/A[1]");
-			Thread.sleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/A[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | All | global_entry_prefix:click:/html[1]/body[1]/app-root[1]/div[1]/nav[1]/div[1]/ul[1]/li[2]/ul[1]/li[1]/a[1]:all");
-			safeClick("/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[1]/A[1]");
-			Thread.sleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[1]/A[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Add New | global:click:/html[1]/body[1]/app-root[1]/div[1]/nav[1]/div[1]/ul[1]/li[2]/ul[1]/li[2]/a[1]:");
-			safeClick("/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1]");
-			Thread.sleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1] | " + e); markDriverBroken(e); }
-	}
-
-	@Test()
 	public void test011() throws Exception {
-		System.out.println("SCENARIO_REASON: Negative validation for adding a visit without required fields.");
+		System.out.println("SCENARIO_REASON: Negative validation for adding an owner without required fields.");
 		driver.get("http://localhost:3000/");
 		Thread.sleep(250);
 		try {

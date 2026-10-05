@@ -1,0 +1,654 @@
+GLOBAL_PROJECT_CONTEXT
+APPLICATION: phoenix
+START_STATE: index.html
+
+You are the SINGLE global planner baseline.
+You see ALL saved states, ALL DOM actions and ALL recorded transitions at once.
+Create the complete project-level test suite in ONE response.
+
+STRICT GRAPH RULES:
+- Every scenario MUST declare start_state=START_STATE.
+- You MAY choose the first semantic action from any saved state that is reachable from START_STATE. The harness materializes ONLY that initial recorded navigation prefix.
+- After the first selected state, NEVER teleport between states. Every later state change must be caused by your own preceding recorded click.
+- input/select keep the current state.
+- A DOM-only click with no recorded transition is allowed. Its target is unknown to the crawl graph, so the executable scenario will terminate at that click.
+- Later invalid state jumps are NOT repaired. The already valid executable prefix is kept as a truncated scenario.
+- Use only provided GLOBAL_ID values.
+- Prefer meaningful business CRUD/form/search/filter flows over static links.
+- For happy-path forms, fill required-looking fields before the final commit.
+- One negative validation flow is useful; do not repeat it endlessly.
+
+SCENARIO_BUDGET: no artificial fixed count; return as many distinct high-value executable scenarios as needed.
+
+APP_HINTS:
+- Phoenix is a board/list/card management app.
+- The application has both public account creation flow and authenticated board/card flows.
+- Test the public Create new account / Sign up flow at least once before focusing only on authenticated board flows.
+- For Create new account, click Sign Up, fill First name, Last name, Email, Password, Confirm password, then click Sign up.
+- Login is configured as a precondition for authenticated business flows with john@phoenix-trello.com / 12345678.
+- After authenticated login, prioritize Boards, New Board, board name form, Create Board, opening boards, lists, cards, card details, edit, delete, move, and modal dialogs.
+- On the My Boards page, New Board and Board Name are high-value. Fill Board Name before clicking Create Board.
+- Sign out and icon/profile actions are lower priority than board/list/card CRUD.
+- For happy-path forms, submit must be the final action after all required-looking fields are filled.
+- Do not treat the Phoenix header/logo/navbar/footer/profile links as commit buttons.
+
+FULL_GRAPH_AND_DOM_CONTEXT
+==========================
+
+=== STATE index.html ===
+FORM_SUMMARY: {"fields":[{"global_id":"g0_el_1","tag":"input","type":"password","label":"","placeholder":"Password","options":[]}],"submit_like_controls":[{"global_id":"g0_el_3","tag":"a","text":"Create new account"}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":0,"text":"Sign in","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]","target_state":"state2.html","target_dom_available":true,"input_values":[{"xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]","action":"input","input_value":"QA Test Event","identification_type":"xpath","identifier":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]"},{"xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]","action":"input","input_value":"Alice","identification_type":"xpath","identifier":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"}]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g0_el_1","tag":"input","type":"password","text":"12345678","label":"","placeholder":"Password","id":"user_password","name":"","aria":"","xpath":"//INPUT[@id = 'user_password']","recorded_targets":[]}
+- {"GLOBAL_ID":"g0_el_2","tag":"button","type":"submit","text":"Sign in","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Sign in')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g0_el_3","tag":"a","type":"","text":"Create new account","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Create new account')]","recorded_targets":[]}
+
+=== STATE state10.html ===
+FORM_SUMMARY: {"fields":[{"global_id":"g1_el_12","tag":"textarea","type":"","label":"","placeholder":"Write a comment...","options":[]}],"submit_like_controls":[{"global_id":"g1_el_4","tag":"a","text":"Add"},{"global_id":"g1_el_5","tag":"a","text":"Add a new card..."},{"global_id":"g1_el_13","tag":"button","text":"Save comment"}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":9,"text":"Edit","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","target_state":"state11.html","target_dom_available":true,"input_values":[{"xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]","action":"input","input_value":"QA Test Event","identification_type":"xpath","identifier":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"}]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g1_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g1_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g1_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g1_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g1_el_4","tag":"a","type":"","text":"Add","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g1_el_5","tag":"a","type":"","text":"Add a new card...","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Add a new card...')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g1_el_6","tag":"div","type":"","text":"RLM Card 2 Description Edit Add comment Save comment Add Members Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g1_el_7","tag":"div","type":"","text":"RLM Card 2 Description Edit Add comment Save comment Add Members Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g1_el_8","tag":"a","type":"","text":"Close","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g1_el_9","tag":"a","type":"","text":"Delete","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[2]","recorded_targets":[]}
+- {"GLOBAL_ID":"g1_el_10","tag":"div","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/DIV[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g1_el_11","tag":"a","type":"","text":"Edit","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Edit')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g1_el_12","tag":"textarea","type":"","text":"Write a comment...","label":"","placeholder":"Write a comment...","id":"","name":"","aria":"","xpath":"//TEXTAREA[@placeholder = 'Write a comment...']","recorded_targets":[]}
+- {"GLOBAL_ID":"g1_el_13","tag":"button","type":"submit","text":"Save comment","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Save comment')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g1_el_14","tag":"a","type":"","text":"Members","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Members')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g1_el_15","tag":"a","type":"","text":"Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Tags')]","recorded_targets":[]}
+
+=== STATE state101.html ===
+FORM_SUMMARY: {"fields":[],"submit_like_controls":[{"global_id":"g2_el_4","tag":"a","text":"Add new board..."}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":40,"text":"Add new board...","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[148]/DIV[1]/A[1]","target_state":"state99.html","target_dom_available":true,"input_values":[]}
+- {"edge_index":41,"text":"Add new board...","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[149]/DIV[1]/A[1]","target_state":"state107.html","target_dom_available":true,"input_values":[]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g2_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g2_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g2_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g2_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g2_el_4","tag":"a","type":"","text":"Add new board...","label":"","placeholder":"","id":"add_new_board","name":"","aria":"","xpath":"//A[@id = 'add_new_board']","recorded_targets":[]}
+
+=== STATE state107.html ===
+FORM_SUMMARY: {"fields":[{"global_id":"g3_el_4","tag":"input","type":"text","label":"","placeholder":"Board name","options":[]}],"submit_like_controls":[{"global_id":"g3_el_5","tag":"button","text":"Create board"}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":42,"text":"Create board","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[149]/DIV[1]/FORM[1]/BUTTON[1]","target_state":"state4.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = 'board_name']","action":"input","input_value":"QA Test Event","identification_type":"id","identifier":"board_name"}]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g3_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g3_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g3_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g3_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g3_el_4","tag":"input","type":"text","text":"Board name","label":"","placeholder":"Board name","id":"board_name","name":"","aria":"","xpath":"//INPUT[@id = 'board_name']","recorded_targets":[]}
+- {"GLOBAL_ID":"g3_el_5","tag":"button","type":"submit","text":"Create board","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Create board')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g3_el_6","tag":"a","type":"","text":"cancel","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'cancel')]","recorded_targets":[]}
+
+=== STATE state109.html ===
+FORM_SUMMARY: {"fields":[],"submit_like_controls":[{"global_id":"g4_el_4","tag":"a","text":"Add new board..."}]}
+RECORDED_TRANSITIONS:
+- NONE
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g4_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g4_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g4_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g4_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g4_el_4","tag":"a","type":"","text":"Add new board...","label":"","placeholder":"","id":"add_new_board","name":"","aria":"","xpath":"//A[@id = 'add_new_board']","recorded_targets":[]}
+
+=== STATE state11.html ===
+FORM_SUMMARY: {"fields":[{"global_id":"g5_el_10","tag":"input","type":"text","label":"","placeholder":"Title","options":[]},{"global_id":"g5_el_11","tag":"textarea","type":"text","label":"","placeholder":"Description","options":[]},{"global_id":"g5_el_14","tag":"textarea","type":"","label":"","placeholder":"Write a comment...","options":[]}],"submit_like_controls":[{"global_id":"g5_el_4","tag":"a","text":"Add"},{"global_id":"g5_el_5","tag":"a","text":"Add a new card..."},{"global_id":"g5_el_12","tag":"button","text":"Save card"},{"global_id":"g5_el_15","tag":"button","text":"Save comment"}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":10,"text":"Members","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/A[1]","target_state":"state12.html","target_dom_available":true,"input_values":[{"xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]","action":"input","input_value":"QA Test Event","identification_type":"xpath","identifier":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"},{"xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]","action":"input","input_value":"Alice","identification_type":"xpath","identifier":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"},{"xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]","action":"input","input_value":"Bob","identification_type":"xpath","identifier":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"}]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g5_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g5_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g5_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g5_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g5_el_4","tag":"a","type":"","text":"Add","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g5_el_5","tag":"a","type":"","text":"Add a new card...","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Add a new card...')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g5_el_6","tag":"div","type":"","text":"Save card or cancel Add comment Save comment Add Members Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g5_el_7","tag":"div","type":"","text":"Save card or cancel Add comment Save comment Add Members Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g5_el_8","tag":"a","type":"","text":"Close","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g5_el_9","tag":"a","type":"","text":"Delete","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[2]","recorded_targets":[]}
+- {"GLOBAL_ID":"g5_el_10","tag":"input","type":"text","text":"RLM Card 2","label":"","placeholder":"Title","id":"","name":"","aria":"","xpath":"//INPUT[@placeholder = 'Title']","recorded_targets":[]}
+- {"GLOBAL_ID":"g5_el_11","tag":"textarea","type":"text","text":"Description","label":"","placeholder":"Description","id":"","name":"","aria":"","xpath":"//TEXTAREA[@placeholder = 'Description']","recorded_targets":[]}
+- {"GLOBAL_ID":"g5_el_12","tag":"button","type":"submit","text":"Save card","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Save card')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g5_el_13","tag":"a","type":"","text":"cancel","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'cancel')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g5_el_14","tag":"textarea","type":"","text":"Write a comment...","label":"","placeholder":"Write a comment...","id":"","name":"","aria":"","xpath":"//TEXTAREA[@placeholder = 'Write a comment...']","recorded_targets":[]}
+- {"GLOBAL_ID":"g5_el_15","tag":"button","type":"submit","text":"Save comment","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Save comment')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g5_el_16","tag":"a","type":"","text":"Members","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Members')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g5_el_17","tag":"a","type":"","text":"Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Tags')]","recorded_targets":[]}
+
+=== STATE state115.html ===
+FORM_SUMMARY: {"fields":[{"global_id":"g6_el_4","tag":"input","type":"text","label":"","placeholder":"Board name","options":[]}],"submit_like_controls":[{"global_id":"g6_el_5","tag":"button","text":"Create board"}]}
+RECORDED_TRANSITIONS:
+- NONE
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g6_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g6_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g6_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g6_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g6_el_4","tag":"input","type":"text","text":"Board name","label":"","placeholder":"Board name","id":"board_name","name":"","aria":"","xpath":"//INPUT[@id = 'board_name']","recorded_targets":[]}
+- {"GLOBAL_ID":"g6_el_5","tag":"button","type":"submit","text":"Create board","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Create board')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g6_el_6","tag":"a","type":"","text":"cancel","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'cancel')]","recorded_targets":[]}
+
+=== STATE state12.html ===
+FORM_SUMMARY: {"fields":[{"global_id":"g7_el_10","tag":"input","type":"text","label":"","placeholder":"Title","options":[]},{"global_id":"g7_el_11","tag":"textarea","type":"text","label":"","placeholder":"Description","options":[]},{"global_id":"g7_el_14","tag":"textarea","type":"","label":"","placeholder":"Write a comment...","options":[]}],"submit_like_controls":[{"global_id":"g7_el_4","tag":"a","text":"Add"},{"global_id":"g7_el_5","tag":"a","text":"Add a new card..."},{"global_id":"g7_el_12","tag":"button","text":"Save card"},{"global_id":"g7_el_15","tag":"button","text":"Save comment"}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":11,"text":"John Doe","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]","target_state":"state13.html","target_dom_available":true,"input_values":[{"xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]","action":"input","input_value":"QA Test Event","identification_type":"xpath","identifier":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"},{"xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]","action":"input","input_value":"Alice","identification_type":"xpath","identifier":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"},{"xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]","action":"input","input_value":"Bob","identification_type":"xpath","identifier":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"}]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g7_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g7_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g7_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/NAV[2]/UL[1]/LI[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g7_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g7_el_4","tag":"a","type":"","text":"Add","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g7_el_5","tag":"a","type":"","text":"Add a new card...","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Add a new card...')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g7_el_6","tag":"div","type":"","text":"Save card or cancel Add comment Save comment Add Members Members John Doe Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g7_el_7","tag":"div","type":"","text":"Save card or cancel Add comment Save comment Add Members Members John Doe Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g7_el_8","tag":"a","type":"","text":"Close","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g7_el_9","tag":"a","type":"","text":"Delete","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[2]","recorded_targets":[]}
+- {"GLOBAL_ID":"g7_el_10","tag":"input","type":"text","text":"RLM Card 2","label":"","placeholder":"Title","id":"","name":"","aria":"","xpath":"//INPUT[@placeholder = 'Title']","recorded_targets":[]}
+- {"GLOBAL_ID":"g7_el_11","tag":"textarea","type":"text","text":"Description","label":"","placeholder":"Description","id":"","name":"","aria":"","xpath":"//TEXTAREA[@placeholder = 'Description']","recorded_targets":[]}
+- {"GLOBAL_ID":"g7_el_12","tag":"button","type":"submit","text":"Save card","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Save card')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g7_el_13","tag":"a","type":"","text":"cancel","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'cancel')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g7_el_14","tag":"textarea","type":"","text":"Write a comment...","label":"","placeholder":"Write a comment...","id":"","name":"","aria":"","xpath":"//TEXTAREA[@placeholder = 'Write a comment...']","recorded_targets":[]}
+- {"GLOBAL_ID":"g7_el_15","tag":"button","type":"submit","text":"Save comment","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Save comment')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g7_el_16","tag":"a","type":"","text":"Members","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Members')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g7_el_17","tag":"div","type":"","text":"Members John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//DIV[contains(normalize-space(.), 'Members John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g7_el_18","tag":"a","type":"","text":"Close","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g7_el_19","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]","recorded_targets":["state13.html"]}
+- {"GLOBAL_ID":"g7_el_20","tag":"a","type":"","text":"Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Tags')]","recorded_targets":[]}
+
+=== STATE state13.html ===
+FORM_SUMMARY: {"fields":[{"global_id":"g8_el_12","tag":"textarea","type":"","label":"","placeholder":"Write a comment...","options":[]}],"submit_like_controls":[{"global_id":"g8_el_4","tag":"a","text":"Add"},{"global_id":"g8_el_5","tag":"a","text":"Add a new card..."},{"global_id":"g8_el_13","tag":"button","text":"Save comment"}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":12,"text":"Save comment","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]","target_state":"state14.html","target_dom_available":true,"input_values":[{"xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]","action":"input","input_value":"QA Test Event","identification_type":"xpath","identifier":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"}]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g8_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g8_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g8_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/NAV[2]/UL[1]/LI[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g8_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g8_el_4","tag":"a","type":"","text":"Add","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g8_el_5","tag":"a","type":"","text":"Add a new card...","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Add a new card...')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g8_el_6","tag":"div","type":"","text":"RLM Card 2 Members Description Edit Add comment Save comment Add Members Members John Doe Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g8_el_7","tag":"div","type":"","text":"RLM Card 2 Members Description Edit Add comment Save comment Add Members Members John Doe Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g8_el_8","tag":"a","type":"","text":"Close","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g8_el_9","tag":"a","type":"","text":"Delete","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[2]","recorded_targets":[]}
+- {"GLOBAL_ID":"g8_el_10","tag":"div","type":"","text":"Members","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//DIV[contains(normalize-space(.), 'Members')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g8_el_11","tag":"a","type":"","text":"Edit","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Edit')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g8_el_12","tag":"textarea","type":"","text":"Write a comment...","label":"","placeholder":"Write a comment...","id":"","name":"","aria":"","xpath":"//TEXTAREA[@placeholder = 'Write a comment...']","recorded_targets":[]}
+- {"GLOBAL_ID":"g8_el_13","tag":"button","type":"submit","text":"Save comment","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Save comment')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g8_el_14","tag":"a","type":"","text":"Members","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Members')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g8_el_15","tag":"div","type":"","text":"Members John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//DIV[contains(normalize-space(.), 'Members John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g8_el_16","tag":"a","type":"","text":"Close","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g8_el_17","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g8_el_18","tag":"a","type":"","text":"Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Tags')]","recorded_targets":[]}
+
+=== STATE state14.html ===
+FORM_SUMMARY: {"fields":[{"global_id":"g9_el_12","tag":"textarea","type":"","label":"","placeholder":"Write a comment...","options":[]}],"submit_like_controls":[{"global_id":"g9_el_4","tag":"a","text":"Add"},{"global_id":"g9_el_5","tag":"a","text":"Add a new card..."},{"global_id":"g9_el_13","tag":"button","text":"Save comment"}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":13,"text":"Tags","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/A[2]","target_state":"state15.html","target_dom_available":true,"input_values":[{"xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]","action":"input","input_value":"QA Test Event","identification_type":"xpath","identifier":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"}]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g9_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g9_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g9_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g9_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g9_el_4","tag":"a","type":"","text":"Add","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g9_el_5","tag":"a","type":"","text":"Add a new card...","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Add a new card...')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g9_el_6","tag":"div","type":"","text":"RLM Card 2 Members Description Edit Add comment Save comment Activity John RLM test comment 3 hours ago Add Members Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g9_el_7","tag":"div","type":"","text":"RLM Card 2 Members Description Edit Add comment Save comment Activity John RLM test comment 3 hours ago Add Members Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g9_el_8","tag":"a","type":"","text":"Close","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g9_el_9","tag":"a","type":"","text":"Delete","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[2]","recorded_targets":[]}
+- {"GLOBAL_ID":"g9_el_10","tag":"div","type":"","text":"Members","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//DIV[contains(normalize-space(.), 'Members')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g9_el_11","tag":"a","type":"","text":"Edit","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Edit')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g9_el_12","tag":"textarea","type":"","text":"Write a comment...","label":"","placeholder":"Write a comment...","id":"","name":"","aria":"","xpath":"//TEXTAREA[@placeholder = 'Write a comment...']","recorded_targets":[]}
+- {"GLOBAL_ID":"g9_el_13","tag":"button","type":"submit","text":"Save comment","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Save comment')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g9_el_14","tag":"a","type":"","text":"Members","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Members')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g9_el_15","tag":"a","type":"","text":"Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Tags')]","recorded_targets":[]}
+
+=== STATE state15.html ===
+FORM_SUMMARY: {"fields":[{"global_id":"g10_el_12","tag":"textarea","type":"","label":"","placeholder":"Write a comment...","options":[]}],"submit_like_controls":[{"global_id":"g10_el_4","tag":"a","text":"Add"},{"global_id":"g10_el_5","tag":"a","text":"Add a new card..."},{"global_id":"g10_el_13","tag":"button","text":"Save comment"}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":14,"text":"","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]","target_state":"state16.html","target_dom_available":true,"input_values":[{"xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]","action":"input","input_value":"QA Test Event","identification_type":"xpath","identifier":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"}]}
+- {"edge_index":16,"text":"","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]","target_state":"state18.html","target_dom_available":true,"input_values":[{"xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]","action":"input","input_value":"QA Test Event","identification_type":"xpath","identifier":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"}]}
+- {"edge_index":18,"text":"","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]","target_state":"state20.html","target_dom_available":true,"input_values":[{"xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]","action":"input","input_value":"QA Test Event","identification_type":"xpath","identifier":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"}]}
+- {"edge_index":20,"text":"","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[4]/A[1]","target_state":"state22.html","target_dom_available":true,"input_values":[{"xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]","action":"input","input_value":"QA Test Event","identification_type":"xpath","identifier":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"}]}
+- {"edge_index":22,"text":"","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[5]/A[1]","target_state":"state24.html","target_dom_available":true,"input_values":[{"xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]","action":"input","input_value":"QA Test Event","identification_type":"xpath","identifier":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"}]}
+- {"edge_index":24,"text":"","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[6]/A[1]","target_state":"state26.html","target_dom_available":true,"input_values":[{"xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]","action":"input","input_value":"QA Test Event","identification_type":"xpath","identifier":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"}]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g10_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g10_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g10_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g10_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g10_el_4","tag":"a","type":"","text":"Add","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g10_el_5","tag":"a","type":"","text":"Add a new card...","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Add a new card...')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g10_el_6","tag":"div","type":"","text":"RLM Card 2 Members Description Edit Add comment Save comment Activity John RLM test comment 3 hours ago Add Members Tags Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g10_el_7","tag":"div","type":"","text":"RLM Card 2 Members Description Edit Add comment Save comment Activity John RLM test comment 3 hours ago Add Members Tags Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g10_el_8","tag":"a","type":"","text":"Close","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g10_el_9","tag":"a","type":"","text":"Delete","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[2]","recorded_targets":[]}
+- {"GLOBAL_ID":"g10_el_10","tag":"div","type":"","text":"Members","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//DIV[contains(normalize-space(.), 'Members')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g10_el_11","tag":"a","type":"","text":"Edit","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Edit')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g10_el_12","tag":"textarea","type":"","text":"Write a comment...","label":"","placeholder":"Write a comment...","id":"","name":"","aria":"","xpath":"//TEXTAREA[@placeholder = 'Write a comment...']","recorded_targets":[]}
+- {"GLOBAL_ID":"g10_el_13","tag":"button","type":"submit","text":"Save comment","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Save comment')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g10_el_14","tag":"a","type":"","text":"Members","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Members')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g10_el_15","tag":"a","type":"","text":"Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Tags')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g10_el_16","tag":"div","type":"","text":"Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//DIV[contains(normalize-space(.), 'Tags')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g10_el_17","tag":"a","type":"","text":"Close","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g10_el_18","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]","recorded_targets":["state16.html"]}
+- {"GLOBAL_ID":"g10_el_19","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]","recorded_targets":["state18.html"]}
+- {"GLOBAL_ID":"g10_el_20","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]","recorded_targets":["state20.html"]}
+- {"GLOBAL_ID":"g10_el_21","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[4]/A[1]","recorded_targets":["state22.html"]}
+- {"GLOBAL_ID":"g10_el_22","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[5]/A[1]","recorded_targets":["state24.html"]}
+- {"GLOBAL_ID":"g10_el_23","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[6]/A[1]","recorded_targets":["state26.html"]}
+
+=== STATE state16.html ===
+FORM_SUMMARY: {"fields":[{"global_id":"g11_el_12","tag":"textarea","type":"","label":"","placeholder":"Write a comment...","options":[]}],"submit_like_controls":[{"global_id":"g11_el_4","tag":"a","text":"Add"},{"global_id":"g11_el_5","tag":"a","text":"Add a new card..."},{"global_id":"g11_el_13","tag":"button","text":"Save comment"}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":15,"text":"","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]","target_state":"state15.html","target_dom_available":true,"input_values":[{"xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]","action":"input","input_value":"QA Test Event","identification_type":"xpath","identifier":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"}]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g11_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g11_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g11_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g11_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g11_el_4","tag":"a","type":"","text":"Add","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g11_el_5","tag":"a","type":"","text":"Add a new card...","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Add a new card...')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g11_el_6","tag":"div","type":"","text":"RLM Card 2 Members Tags Description Edit Add comment Save comment Activity John RLM test comment 3 hours ago Add Members Tags Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g11_el_7","tag":"div","type":"","text":"RLM Card 2 Members Tags Description Edit Add comment Save comment Activity John RLM test comment 3 hours ago Add Members Tags Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g11_el_8","tag":"a","type":"","text":"Close","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g11_el_9","tag":"a","type":"","text":"Delete","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[2]","recorded_targets":[]}
+- {"GLOBAL_ID":"g11_el_10","tag":"div","type":"","text":"Members Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//DIV[contains(normalize-space(.), 'Members Tags')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g11_el_11","tag":"a","type":"","text":"Edit","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Edit')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g11_el_12","tag":"textarea","type":"","text":"Write a comment...","label":"","placeholder":"Write a comment...","id":"","name":"","aria":"","xpath":"//TEXTAREA[@placeholder = 'Write a comment...']","recorded_targets":[]}
+- {"GLOBAL_ID":"g11_el_13","tag":"button","type":"submit","text":"Save comment","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Save comment')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g11_el_14","tag":"a","type":"","text":"Members","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Members')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g11_el_15","tag":"a","type":"","text":"Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Tags')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g11_el_16","tag":"div","type":"","text":"Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//DIV[contains(normalize-space(.), 'Tags')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g11_el_17","tag":"a","type":"","text":"Close","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g11_el_18","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]","recorded_targets":["state15.html"]}
+- {"GLOBAL_ID":"g11_el_19","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g11_el_20","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g11_el_21","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[4]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g11_el_22","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[5]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g11_el_23","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[6]/A[1]","recorded_targets":[]}
+
+=== STATE state18.html ===
+FORM_SUMMARY: {"fields":[{"global_id":"g12_el_12","tag":"textarea","type":"","label":"","placeholder":"Write a comment...","options":[]}],"submit_like_controls":[{"global_id":"g12_el_4","tag":"a","text":"Add"},{"global_id":"g12_el_5","tag":"a","text":"Add a new card..."},{"global_id":"g12_el_13","tag":"button","text":"Save comment"}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":17,"text":"","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]","target_state":"state15.html","target_dom_available":true,"input_values":[{"xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]","action":"input","input_value":"QA Test Event","identification_type":"xpath","identifier":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"}]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g12_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g12_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g12_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g12_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g12_el_4","tag":"a","type":"","text":"Add","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g12_el_5","tag":"a","type":"","text":"Add a new card...","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Add a new card...')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g12_el_6","tag":"div","type":"","text":"RLM Card 2 Members Tags Description Edit Add comment Save comment Activity John RLM test comment 3 hours ago Add Members Tags Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g12_el_7","tag":"div","type":"","text":"RLM Card 2 Members Tags Description Edit Add comment Save comment Activity John RLM test comment 3 hours ago Add Members Tags Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g12_el_8","tag":"a","type":"","text":"Close","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g12_el_9","tag":"a","type":"","text":"Delete","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[2]","recorded_targets":[]}
+- {"GLOBAL_ID":"g12_el_10","tag":"div","type":"","text":"Members Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//DIV[contains(normalize-space(.), 'Members Tags')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g12_el_11","tag":"a","type":"","text":"Edit","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Edit')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g12_el_12","tag":"textarea","type":"","text":"Write a comment...","label":"","placeholder":"Write a comment...","id":"","name":"","aria":"","xpath":"//TEXTAREA[@placeholder = 'Write a comment...']","recorded_targets":[]}
+- {"GLOBAL_ID":"g12_el_13","tag":"button","type":"submit","text":"Save comment","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Save comment')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g12_el_14","tag":"a","type":"","text":"Members","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Members')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g12_el_15","tag":"a","type":"","text":"Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Tags')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g12_el_16","tag":"div","type":"","text":"Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//DIV[contains(normalize-space(.), 'Tags')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g12_el_17","tag":"a","type":"","text":"Close","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g12_el_18","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g12_el_19","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]","recorded_targets":["state15.html"]}
+- {"GLOBAL_ID":"g12_el_20","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g12_el_21","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[4]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g12_el_22","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[5]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g12_el_23","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[6]/A[1]","recorded_targets":[]}
+
+=== STATE state2.html ===
+FORM_SUMMARY: {"fields":[],"submit_like_controls":[{"global_id":"g13_el_4","tag":"a","text":"Add new board..."}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":1,"text":"Add new board...","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[143]/DIV[1]/A[1]","target_state":"state3.html","target_dom_available":true,"input_values":[]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g13_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g13_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g13_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g13_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g13_el_4","tag":"a","type":"","text":"Add new board...","label":"","placeholder":"","id":"add_new_board","name":"","aria":"","xpath":"//A[@id = 'add_new_board']","recorded_targets":[]}
+
+=== STATE state20.html ===
+FORM_SUMMARY: {"fields":[{"global_id":"g14_el_12","tag":"textarea","type":"","label":"","placeholder":"Write a comment...","options":[]}],"submit_like_controls":[{"global_id":"g14_el_4","tag":"a","text":"Add"},{"global_id":"g14_el_5","tag":"a","text":"Add a new card..."},{"global_id":"g14_el_13","tag":"button","text":"Save comment"}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":19,"text":"","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]","target_state":"state15.html","target_dom_available":true,"input_values":[{"xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]","action":"input","input_value":"QA Test Event","identification_type":"xpath","identifier":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"}]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g14_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g14_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g14_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g14_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g14_el_4","tag":"a","type":"","text":"Add","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g14_el_5","tag":"a","type":"","text":"Add a new card...","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Add a new card...')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g14_el_6","tag":"div","type":"","text":"RLM Card 2 Members Tags Description Edit Add comment Save comment Activity John RLM test comment 3 hours ago Add Members Tags Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g14_el_7","tag":"div","type":"","text":"RLM Card 2 Members Tags Description Edit Add comment Save comment Activity John RLM test comment 3 hours ago Add Members Tags Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g14_el_8","tag":"a","type":"","text":"Close","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g14_el_9","tag":"a","type":"","text":"Delete","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[2]","recorded_targets":[]}
+- {"GLOBAL_ID":"g14_el_10","tag":"div","type":"","text":"Members Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//DIV[contains(normalize-space(.), 'Members Tags')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g14_el_11","tag":"a","type":"","text":"Edit","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Edit')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g14_el_12","tag":"textarea","type":"","text":"Write a comment...","label":"","placeholder":"Write a comment...","id":"","name":"","aria":"","xpath":"//TEXTAREA[@placeholder = 'Write a comment...']","recorded_targets":[]}
+- {"GLOBAL_ID":"g14_el_13","tag":"button","type":"submit","text":"Save comment","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Save comment')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g14_el_14","tag":"a","type":"","text":"Members","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Members')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g14_el_15","tag":"a","type":"","text":"Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Tags')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g14_el_16","tag":"div","type":"","text":"Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//DIV[contains(normalize-space(.), 'Tags')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g14_el_17","tag":"a","type":"","text":"Close","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g14_el_18","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g14_el_19","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g14_el_20","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]","recorded_targets":["state15.html"]}
+- {"GLOBAL_ID":"g14_el_21","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[4]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g14_el_22","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[5]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g14_el_23","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[6]/A[1]","recorded_targets":[]}
+
+=== STATE state22.html ===
+FORM_SUMMARY: {"fields":[{"global_id":"g15_el_12","tag":"textarea","type":"","label":"","placeholder":"Write a comment...","options":[]}],"submit_like_controls":[{"global_id":"g15_el_4","tag":"a","text":"Add"},{"global_id":"g15_el_5","tag":"a","text":"Add a new card..."},{"global_id":"g15_el_13","tag":"button","text":"Save comment"}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":21,"text":"","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[4]/A[1]","target_state":"state15.html","target_dom_available":true,"input_values":[{"xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]","action":"input","input_value":"QA Test Event","identification_type":"xpath","identifier":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"}]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g15_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g15_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g15_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g15_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g15_el_4","tag":"a","type":"","text":"Add","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g15_el_5","tag":"a","type":"","text":"Add a new card...","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Add a new card...')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g15_el_6","tag":"div","type":"","text":"RLM Card 2 Members Tags Description Edit Add comment Save comment Activity John RLM test comment 3 hours ago Add Members Tags Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g15_el_7","tag":"div","type":"","text":"RLM Card 2 Members Tags Description Edit Add comment Save comment Activity John RLM test comment 3 hours ago Add Members Tags Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g15_el_8","tag":"a","type":"","text":"Close","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g15_el_9","tag":"a","type":"","text":"Delete","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[2]","recorded_targets":[]}
+- {"GLOBAL_ID":"g15_el_10","tag":"div","type":"","text":"Members Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//DIV[contains(normalize-space(.), 'Members Tags')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g15_el_11","tag":"a","type":"","text":"Edit","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Edit')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g15_el_12","tag":"textarea","type":"","text":"Write a comment...","label":"","placeholder":"Write a comment...","id":"","name":"","aria":"","xpath":"//TEXTAREA[@placeholder = 'Write a comment...']","recorded_targets":[]}
+- {"GLOBAL_ID":"g15_el_13","tag":"button","type":"submit","text":"Save comment","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Save comment')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g15_el_14","tag":"a","type":"","text":"Members","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Members')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g15_el_15","tag":"a","type":"","text":"Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Tags')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g15_el_16","tag":"div","type":"","text":"Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//DIV[contains(normalize-space(.), 'Tags')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g15_el_17","tag":"a","type":"","text":"Close","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g15_el_18","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g15_el_19","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g15_el_20","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g15_el_21","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[4]/A[1]","recorded_targets":["state15.html"]}
+- {"GLOBAL_ID":"g15_el_22","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[5]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g15_el_23","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[6]/A[1]","recorded_targets":[]}
+
+=== STATE state24.html ===
+FORM_SUMMARY: {"fields":[{"global_id":"g16_el_12","tag":"textarea","type":"","label":"","placeholder":"Write a comment...","options":[]}],"submit_like_controls":[{"global_id":"g16_el_4","tag":"a","text":"Add"},{"global_id":"g16_el_5","tag":"a","text":"Add a new card..."},{"global_id":"g16_el_13","tag":"button","text":"Save comment"}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":23,"text":"","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[5]/A[1]","target_state":"state15.html","target_dom_available":true,"input_values":[{"xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]","action":"input","input_value":"QA Test Event","identification_type":"xpath","identifier":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"}]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g16_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g16_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g16_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g16_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g16_el_4","tag":"a","type":"","text":"Add","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g16_el_5","tag":"a","type":"","text":"Add a new card...","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Add a new card...')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g16_el_6","tag":"div","type":"","text":"RLM Card 2 Members Tags Description Edit Add comment Save comment Activity John RLM test comment 3 hours ago Add Members Tags Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g16_el_7","tag":"div","type":"","text":"RLM Card 2 Members Tags Description Edit Add comment Save comment Activity John RLM test comment 3 hours ago Add Members Tags Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g16_el_8","tag":"a","type":"","text":"Close","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g16_el_9","tag":"a","type":"","text":"Delete","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[2]","recorded_targets":[]}
+- {"GLOBAL_ID":"g16_el_10","tag":"div","type":"","text":"Members Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//DIV[contains(normalize-space(.), 'Members Tags')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g16_el_11","tag":"a","type":"","text":"Edit","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Edit')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g16_el_12","tag":"textarea","type":"","text":"Write a comment...","label":"","placeholder":"Write a comment...","id":"","name":"","aria":"","xpath":"//TEXTAREA[@placeholder = 'Write a comment...']","recorded_targets":[]}
+- {"GLOBAL_ID":"g16_el_13","tag":"button","type":"submit","text":"Save comment","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Save comment')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g16_el_14","tag":"a","type":"","text":"Members","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Members')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g16_el_15","tag":"a","type":"","text":"Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Tags')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g16_el_16","tag":"div","type":"","text":"Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//DIV[contains(normalize-space(.), 'Tags')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g16_el_17","tag":"a","type":"","text":"Close","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g16_el_18","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g16_el_19","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g16_el_20","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g16_el_21","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[4]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g16_el_22","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[5]/A[1]","recorded_targets":["state15.html"]}
+- {"GLOBAL_ID":"g16_el_23","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[6]/A[1]","recorded_targets":[]}
+
+=== STATE state26.html ===
+FORM_SUMMARY: {"fields":[{"global_id":"g17_el_12","tag":"textarea","type":"","label":"","placeholder":"Write a comment...","options":[]}],"submit_like_controls":[{"global_id":"g17_el_4","tag":"a","text":"Add"},{"global_id":"g17_el_5","tag":"a","text":"Add a new card..."},{"global_id":"g17_el_13","tag":"button","text":"Save comment"}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":25,"text":"","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[6]/A[1]","target_state":"state15.html","target_dom_available":true,"input_values":[{"xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]","action":"input","input_value":"QA Test Event","identification_type":"xpath","identifier":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"}]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g17_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g17_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g17_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g17_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g17_el_4","tag":"a","type":"","text":"Add","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g17_el_5","tag":"a","type":"","text":"Add a new card...","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Add a new card...')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g17_el_6","tag":"div","type":"","text":"RLM Card 2 Members Tags Description Edit Add comment Save comment Activity John RLM test comment 3 hours ago Add Members Tags Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g17_el_7","tag":"div","type":"","text":"RLM Card 2 Members Tags Description Edit Add comment Save comment Activity John RLM test comment 3 hours ago Add Members Tags Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g17_el_8","tag":"a","type":"","text":"Close","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g17_el_9","tag":"a","type":"","text":"Delete","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[2]","recorded_targets":[]}
+- {"GLOBAL_ID":"g17_el_10","tag":"div","type":"","text":"Members Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//DIV[contains(normalize-space(.), 'Members Tags')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g17_el_11","tag":"a","type":"","text":"Edit","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Edit')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g17_el_12","tag":"textarea","type":"","text":"Write a comment...","label":"","placeholder":"Write a comment...","id":"","name":"","aria":"","xpath":"//TEXTAREA[@placeholder = 'Write a comment...']","recorded_targets":[]}
+- {"GLOBAL_ID":"g17_el_13","tag":"button","type":"submit","text":"Save comment","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Save comment')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g17_el_14","tag":"a","type":"","text":"Members","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Members')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g17_el_15","tag":"a","type":"","text":"Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Tags')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g17_el_16","tag":"div","type":"","text":"Tags","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//DIV[contains(normalize-space(.), 'Tags')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g17_el_17","tag":"a","type":"","text":"Close","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g17_el_18","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g17_el_19","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g17_el_20","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g17_el_21","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[4]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g17_el_22","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[5]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g17_el_23","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[6]/A[1]","recorded_targets":["state15.html"]}
+
+=== STATE state28.html ===
+FORM_SUMMARY: {"fields":[],"submit_like_controls":[{"global_id":"g18_el_4","tag":"a","text":"Add new board..."}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":26,"text":"Add new board...","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[144]/DIV[1]/A[1]","target_state":"state67.html","target_dom_available":true,"input_values":[]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g18_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g18_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g18_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g18_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g18_el_4","tag":"a","type":"","text":"Add new board...","label":"","placeholder":"","id":"add_new_board","name":"","aria":"","xpath":"//A[@id = 'add_new_board']","recorded_targets":[]}
+
+=== STATE state3.html ===
+FORM_SUMMARY: {"fields":[{"global_id":"g19_el_4","tag":"input","type":"text","label":"","placeholder":"Board name","options":[]}],"submit_like_controls":[{"global_id":"g19_el_5","tag":"button","text":"Create board"}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":2,"text":"Create board","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[143]/DIV[1]/FORM[1]/BUTTON[1]","target_state":"state4.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = 'board_name']","action":"input","input_value":"QA Test Event","identification_type":"id","identifier":"board_name"}]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g19_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g19_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g19_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g19_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g19_el_4","tag":"input","type":"text","text":"Board name","label":"","placeholder":"Board name","id":"board_name","name":"","aria":"","xpath":"//INPUT[@id = 'board_name']","recorded_targets":[]}
+- {"GLOBAL_ID":"g19_el_5","tag":"button","type":"submit","text":"Create board","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Create board')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g19_el_6","tag":"a","type":"","text":"cancel","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'cancel')]","recorded_targets":[]}
+
+=== STATE state4.html ===
+FORM_SUMMARY: {"fields":[],"submit_like_controls":[{"global_id":"g20_el_4","tag":"a","text":"Add"}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":3,"text":"","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]","target_state":"state5.html","target_dom_available":true,"input_values":[]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g20_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g20_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g20_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g20_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g20_el_4","tag":"a","type":"","text":"Add","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]","recorded_targets":["state5.html"]}
+
+=== STATE state5.html ===
+FORM_SUMMARY: {"fields":[{"global_id":"g21_el_5","tag":"input","type":"email","label":"","placeholder":"Member email","options":[]}],"submit_like_controls":[{"global_id":"g21_el_4","tag":"a","text":"Add"},{"global_id":"g21_el_6","tag":"button","text":"Add member"}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":4,"text":"Add new list...","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]","target_state":"state6.html","target_dom_available":true,"input_values":[{"xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]","action":"input","input_value":"QA Test Event","identification_type":"xpath","identifier":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"}]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g21_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g21_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g21_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g21_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g21_el_4","tag":"a","type":"","text":"Add","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g21_el_5","tag":"input","type":"email","text":"Member email","label":"","placeholder":"Member email","id":"crawljax_member_email","name":"","aria":"","xpath":"//INPUT[@id = 'crawljax_member_email']","recorded_targets":[]}
+- {"GLOBAL_ID":"g21_el_6","tag":"button","type":"submit","text":"Add member","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Add member')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g21_el_7","tag":"a","type":"","text":"cancel","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'cancel')]","recorded_targets":[]}
+
+=== STATE state6.html ===
+FORM_SUMMARY: {"fields":[{"global_id":"g22_el_5","tag":"input","type":"text","label":"","placeholder":"Add a new list...","options":[]}],"submit_like_controls":[{"global_id":"g22_el_4","tag":"a","text":"Add"},{"global_id":"g22_el_5","tag":"input","text":"Add a new list..."},{"global_id":"g22_el_6","tag":"button","text":"Save list"}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":5,"text":"Save list","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/BUTTON[1]","target_state":"state7.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = 'list_name']","action":"input","input_value":"QA Test Event","identification_type":"id","identifier":"list_name"}]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g22_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g22_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g22_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g22_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g22_el_4","tag":"a","type":"","text":"Add","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g22_el_5","tag":"input","type":"text","text":"Add a new list...","label":"","placeholder":"Add a new list...","id":"list_name","name":"","aria":"","xpath":"//INPUT[@id = 'list_name']","recorded_targets":[]}
+- {"GLOBAL_ID":"g22_el_6","tag":"button","type":"submit","text":"Save list","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Save list')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g22_el_7","tag":"a","type":"","text":"cancel","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'cancel')]","recorded_targets":[]}
+
+=== STATE state67.html ===
+FORM_SUMMARY: {"fields":[{"global_id":"g23_el_4","tag":"input","type":"text","label":"","placeholder":"Board name","options":[]}],"submit_like_controls":[{"global_id":"g23_el_5","tag":"button","text":"Create board"}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":27,"text":"Create board","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[144]/DIV[1]/FORM[1]/BUTTON[1]","target_state":"state4.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = 'board_name']","action":"input","input_value":"QA Test Event","identification_type":"id","identifier":"board_name"}]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g23_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g23_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g23_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g23_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g23_el_4","tag":"input","type":"text","text":"Board name","label":"","placeholder":"Board name","id":"board_name","name":"","aria":"","xpath":"//INPUT[@id = 'board_name']","recorded_targets":[]}
+- {"GLOBAL_ID":"g23_el_5","tag":"button","type":"submit","text":"Create board","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Create board')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g23_el_6","tag":"a","type":"","text":"cancel","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'cancel')]","recorded_targets":[]}
+
+=== STATE state69.html ===
+FORM_SUMMARY: {"fields":[],"submit_like_controls":[{"global_id":"g24_el_4","tag":"a","text":"Add new board..."}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":28,"text":"Add new board...","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[144]/DIV[1]/A[1]","target_state":"state67.html","target_dom_available":true,"input_values":[]}
+- {"edge_index":29,"text":"Add new board...","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[145]/DIV[1]/A[1]","target_state":"state75.html","target_dom_available":true,"input_values":[]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g24_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g24_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g24_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g24_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g24_el_4","tag":"a","type":"","text":"Add new board...","label":"","placeholder":"","id":"add_new_board","name":"","aria":"","xpath":"//A[@id = 'add_new_board']","recorded_targets":[]}
+
+=== STATE state7.html ===
+FORM_SUMMARY: {"fields":[],"submit_like_controls":[{"global_id":"g25_el_4","tag":"a","text":"Add"},{"global_id":"g25_el_5","tag":"a","text":"Add a new card..."}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":6,"text":"Add a new card...","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/A[1]","target_state":"state8.html","target_dom_available":true,"input_values":[]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g25_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g25_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g25_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g25_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g25_el_4","tag":"a","type":"","text":"Add","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g25_el_5","tag":"a","type":"","text":"Add a new card...","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Add a new card...')]","recorded_targets":[]}
+
+=== STATE state75.html ===
+FORM_SUMMARY: {"fields":[{"global_id":"g26_el_4","tag":"input","type":"text","label":"","placeholder":"Board name","options":[]}],"submit_like_controls":[{"global_id":"g26_el_5","tag":"button","text":"Create board"}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":30,"text":"Create board","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[145]/DIV[1]/FORM[1]/BUTTON[1]","target_state":"state4.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = 'board_name']","action":"input","input_value":"QA Test Event","identification_type":"id","identifier":"board_name"}]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g26_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g26_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g26_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g26_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g26_el_4","tag":"input","type":"text","text":"Board name","label":"","placeholder":"Board name","id":"board_name","name":"","aria":"","xpath":"//INPUT[@id = 'board_name']","recorded_targets":[]}
+- {"GLOBAL_ID":"g26_el_5","tag":"button","type":"submit","text":"Create board","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Create board')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g26_el_6","tag":"a","type":"","text":"cancel","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'cancel')]","recorded_targets":[]}
+
+=== STATE state77.html ===
+FORM_SUMMARY: {"fields":[],"submit_like_controls":[{"global_id":"g27_el_4","tag":"a","text":"Add new board..."}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":31,"text":"Add new board...","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[145]/DIV[1]/A[1]","target_state":"state75.html","target_dom_available":true,"input_values":[]}
+- {"edge_index":32,"text":"Add new board...","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[146]/DIV[1]/A[1]","target_state":"state83.html","target_dom_available":true,"input_values":[]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g27_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g27_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g27_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g27_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g27_el_4","tag":"a","type":"","text":"Add new board...","label":"","placeholder":"","id":"add_new_board","name":"","aria":"","xpath":"//A[@id = 'add_new_board']","recorded_targets":[]}
+
+=== STATE state8.html ===
+FORM_SUMMARY: {"fields":[{"global_id":"g28_el_5","tag":"textarea","type":"text","label":"","placeholder":"","options":[]}],"submit_like_controls":[{"global_id":"g28_el_4","tag":"a","text":"Add"},{"global_id":"g28_el_6","tag":"button","text":"Add"}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":7,"text":"Add","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/BUTTON[1]","target_state":"state9.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = 'card_name']","action":"input","input_value":"QA Test Event","identification_type":"id","identifier":"card_name"}]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g28_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g28_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g28_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g28_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g28_el_4","tag":"a","type":"","text":"Add","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g28_el_5","tag":"textarea","type":"text","text":"","label":"","placeholder":"","id":"card_name","name":"","aria":"","xpath":"//TEXTAREA[@id = 'card_name']","recorded_targets":[]}
+- {"GLOBAL_ID":"g28_el_6","tag":"button","type":"submit","text":"Add","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Add')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g28_el_7","tag":"a","type":"","text":"cancel","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'cancel')]","recorded_targets":[]}
+
+=== STATE state83.html ===
+FORM_SUMMARY: {"fields":[{"global_id":"g29_el_4","tag":"input","type":"text","label":"","placeholder":"Board name","options":[]}],"submit_like_controls":[{"global_id":"g29_el_5","tag":"button","text":"Create board"}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":33,"text":"Create board","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[146]/DIV[1]/FORM[1]/BUTTON[1]","target_state":"state4.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = 'board_name']","action":"input","input_value":"QA Test Event","identification_type":"id","identifier":"board_name"}]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g29_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g29_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g29_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g29_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g29_el_4","tag":"input","type":"text","text":"Board name","label":"","placeholder":"Board name","id":"board_name","name":"","aria":"","xpath":"//INPUT[@id = 'board_name']","recorded_targets":[]}
+- {"GLOBAL_ID":"g29_el_5","tag":"button","type":"submit","text":"Create board","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Create board')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g29_el_6","tag":"a","type":"","text":"cancel","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'cancel')]","recorded_targets":[]}
+
+=== STATE state85.html ===
+FORM_SUMMARY: {"fields":[],"submit_like_controls":[{"global_id":"g30_el_4","tag":"a","text":"Add new board..."}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":34,"text":"Add new board...","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[146]/DIV[1]/A[1]","target_state":"state83.html","target_dom_available":true,"input_values":[]}
+- {"edge_index":35,"text":"Add new board...","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[147]/DIV[1]/A[1]","target_state":"state91.html","target_dom_available":true,"input_values":[]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g30_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g30_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g30_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g30_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g30_el_4","tag":"a","type":"","text":"Add new board...","label":"","placeholder":"","id":"add_new_board","name":"","aria":"","xpath":"//A[@id = 'add_new_board']","recorded_targets":[]}
+
+=== STATE state9.html ===
+FORM_SUMMARY: {"fields":[],"submit_like_controls":[{"global_id":"g31_el_4","tag":"a","text":"Add"},{"global_id":"g31_el_5","tag":"a","text":"Add a new card..."}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":8,"text":"RLM List 3RLM Card 2Add a new card...","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]","target_state":"state10.html","target_dom_available":true,"input_values":[]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g31_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g31_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g31_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g31_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g31_el_4","tag":"a","type":"","text":"Add","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g31_el_5","tag":"a","type":"","text":"Add a new card...","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Add a new card...')]","recorded_targets":[]}
+
+=== STATE state91.html ===
+FORM_SUMMARY: {"fields":[{"global_id":"g32_el_4","tag":"input","type":"text","label":"","placeholder":"Board name","options":[]}],"submit_like_controls":[{"global_id":"g32_el_5","tag":"button","text":"Create board"}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":36,"text":"Create board","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[147]/DIV[1]/FORM[1]/BUTTON[1]","target_state":"state4.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = 'board_name']","action":"input","input_value":"QA Test Event","identification_type":"id","identifier":"board_name"}]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g32_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g32_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g32_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g32_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g32_el_4","tag":"input","type":"text","text":"Board name","label":"","placeholder":"Board name","id":"board_name","name":"","aria":"","xpath":"//INPUT[@id = 'board_name']","recorded_targets":[]}
+- {"GLOBAL_ID":"g32_el_5","tag":"button","type":"submit","text":"Create board","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Create board')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g32_el_6","tag":"a","type":"","text":"cancel","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'cancel')]","recorded_targets":[]}
+
+=== STATE state93.html ===
+FORM_SUMMARY: {"fields":[],"submit_like_controls":[{"global_id":"g33_el_4","tag":"a","text":"Add new board..."}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":37,"text":"Add new board...","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[147]/DIV[1]/A[1]","target_state":"state91.html","target_dom_available":true,"input_values":[]}
+- {"edge_index":38,"text":"Add new board...","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[148]/DIV[1]/A[1]","target_state":"state99.html","target_dom_available":true,"input_values":[]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g33_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g33_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g33_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g33_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g33_el_4","tag":"a","type":"","text":"Add new board...","label":"","placeholder":"","id":"add_new_board","name":"","aria":"","xpath":"//A[@id = 'add_new_board']","recorded_targets":[]}
+
+=== STATE state99.html ===
+FORM_SUMMARY: {"fields":[{"global_id":"g34_el_4","tag":"input","type":"text","label":"","placeholder":"Board name","options":[]}],"submit_like_controls":[{"global_id":"g34_el_5","tag":"button","text":"Create board"}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":39,"text":"Create board","click_xpath":"xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[148]/DIV[1]/FORM[1]/BUTTON[1]","target_state":"state4.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = 'board_name']","action":"input","input_value":"QA Test Event","identification_type":"id","identifier":"board_name"}]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g34_el_0","tag":"a","type":"","text":"Boards","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Boards')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g34_el_1","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g34_el_2","tag":"a","type":"","text":"John Doe","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'John Doe')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g34_el_3","tag":"a","type":"","text":"Sign out","label":"","placeholder":"","id":"crawler-sign-out","name":"","aria":"","xpath":"//A[@id = 'crawler-sign-out']","recorded_targets":[]}
+- {"GLOBAL_ID":"g34_el_4","tag":"input","type":"text","text":"Board name","label":"","placeholder":"Board name","id":"board_name","name":"","aria":"","xpath":"//INPUT[@id = 'board_name']","recorded_targets":[]}
+- {"GLOBAL_ID":"g34_el_5","tag":"button","type":"submit","text":"Create board","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Create board')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g34_el_6","tag":"a","type":"","text":"cancel","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'cancel')]","recorded_targets":[]}

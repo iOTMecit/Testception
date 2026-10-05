@@ -1,0 +1,2 @@
+Model	Status	Generated Tests	DANTE-compatible (%)	Modern Application (%)	Raw Bundle (%)	Time (min)	LLM calls	Prompt tokens	Completion tokens	Tokens/call	Cost ($)	Decision-cycle latency (s)	Failed LLM calls	STEP_SKIPPED	LLM Time	Execution Time
+GPT-4o-mini	COVERAGE_FAILED	233	NA	NA	NA	22.08	562	2341806	78203	4306.07	0.35007750	1.941	0	1328	00:22:05	NA

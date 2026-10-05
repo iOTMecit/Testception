@@ -2,7 +2,7 @@
   "url" : "http://localhost:4200",
   "basicAuthUrl" : null,
   "browserConfig" : {
-    "browserType" : "CHROME",
+    "browserType" : "CHROME_HEADLESS",
     "numberOfBrowsers" : 1,
     "browserBuilder" : { },
     "remoteHubUrl" : null,
@@ -583,40 +583,6 @@
     "formFillMode" : "RANDOM",
     "inputSpecification" : {
       "formInputs" : {
-        "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]" : {
-          "type" : "TEXT",
-          "identification" : {
-            "how" : "xpath",
-            "value" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]",
-            "webDriverBy" : { },
-            "webDriverByString" : "By.xpath(\"/HTML[1]/BODY/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]\")"
-          },
-          "inputValues" : [ {
-            "value" : "Trip to Paris",
-            "checked" : true
-          } ],
-          "eventable" : null
-        },
-        "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[4]/DIV[1]/INPUT[1]" : {
-          "type" : "TEXT",
-          "identification" : {
-            "how" : "xpath",
-            "value" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[4]/DIV[1]/INPUT[1]",
-            "webDriverBy" : { },
-            "webDriverByString" : "By.xpath(\"/HTML[1]/BODY/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[4]/DIV[1]/INPUT[1]\")"
-          },
-          "inputValues" : [ {
-            "value" : "2019-04-08",
-            "checked" : true
-          }, {
-            "value" : "2019-05-08",
-            "checked" : true
-          }, {
-            "value" : "2019-04-09",
-            "checked" : true
-          } ],
-          "eventable" : null
-        },
         "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/DIV[1]/INPUT[1]" : {
           "type" : "TEXT",
           "identification" : {
@@ -633,6 +599,51 @@
             "checked" : true
           }, {
             "value" : "200",
+            "checked" : true
+          } ],
+          "eventable" : null
+        },
+        "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]" : {
+          "type" : "TEXT",
+          "identification" : {
+            "how" : "xpath",
+            "value" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]",
+            "webDriverBy" : { },
+            "webDriverByString" : "By.xpath(\"/HTML[1]/BODY/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]\")"
+          },
+          "inputValues" : [ {
+            "value" : "Trip to Paris",
+            "checked" : true
+          } ],
+          "eventable" : null
+        },
+        "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[4]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/INPUT[1]" : {
+          "type" : "TEXT",
+          "identification" : {
+            "how" : "xpath",
+            "value" : "/HTML[1]/BODY[1]/DIV[1]/DIV[4]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/INPUT[1]",
+            "webDriverBy" : { },
+            "webDriverByString" : "By.xpath(\"/HTML[1]/BODY/DIV[1]/DIV[4]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/INPUT[1]\")"
+          },
+          "inputValues" : [ {
+            "value" : "12 20 shopping",
+            "checked" : true
+          }, {
+            "value" : "03/24 40 Museum Tickets",
+            "checked" : true
+          } ],
+          "eventable" : null
+        },
+        "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SELECT[1]" : {
+          "type" : "SELECT",
+          "identification" : {
+            "how" : "xpath",
+            "value" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SELECT[1]",
+            "webDriverBy" : { },
+            "webDriverByString" : "By.xpath(\"/HTML[1]/BODY/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SELECT[1]\")"
+          },
+          "inputValues" : [ {
+            "value" : "Euro (EUR)",
             "checked" : true
           } ],
           "eventable" : null
@@ -657,20 +668,6 @@
           } ],
           "eventable" : null
         },
-        "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SELECT[1]" : {
-          "type" : "SELECT",
-          "identification" : {
-            "how" : "xpath",
-            "value" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SELECT[1]",
-            "webDriverBy" : { },
-            "webDriverByString" : "By.xpath(\"/HTML[1]/BODY/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SELECT[1]\")"
-          },
-          "inputValues" : [ {
-            "value" : "Euro (EUR)",
-            "checked" : true
-          } ],
-          "eventable" : null
-        },
         "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/UL[1]/LI[2]/DIV[1]/DIV[1]/INPUT[1]" : {
           "type" : "TEXT",
           "identification" : {
@@ -685,19 +682,22 @@
           } ],
           "eventable" : null
         },
-        "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[4]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/INPUT[1]" : {
+        "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[4]/DIV[1]/INPUT[1]" : {
           "type" : "TEXT",
           "identification" : {
             "how" : "xpath",
-            "value" : "/HTML[1]/BODY[1]/DIV[1]/DIV[4]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/INPUT[1]",
+            "value" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[4]/DIV[1]/INPUT[1]",
             "webDriverBy" : { },
-            "webDriverByString" : "By.xpath(\"/HTML[1]/BODY/DIV[1]/DIV[4]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/INPUT[1]\")"
+            "webDriverByString" : "By.xpath(\"/HTML[1]/BODY/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[4]/DIV[1]/INPUT[1]\")"
           },
           "inputValues" : [ {
-            "value" : "12 20 shopping",
+            "value" : "2019-04-08",
             "checked" : true
           }, {
-            "value" : "03/24 40 Museum Tickets",
+            "value" : "2019-05-08",
+            "checked" : true
+          }, {
+            "value" : "2019-04-09",
             "checked" : true
           } ],
           "eventable" : null

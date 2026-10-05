@@ -260,74 +260,108 @@ coverage_watcher = """	private static WebDriver driver;
 		if (!oldDriverBroken && jsCoverage != null) {
 			try {
 				jsCoverage.prepareForBrowserRecycle();
-			} catch (RuntimeException e) {
+			} catch (RuntimeException prepareError) {
 				oldDriverBroken = true;
 				driverBroken = true;
-
 				System.out.println(
-					"SELENIUM4_RECYCLE_PREPARE_WARNING | "
-					+ e.getClass().getSimpleName()
+					"SELENIUM4_OLD_COVERAGE_PREPARE_WARNING | "
+					+ prepareError.getClass().getSimpleName()
 					+ " | "
-					+ String.valueOf(e.getMessage())
+					+ String.valueOf(prepareError.getMessage())
 				);
 			}
 		}
 
 		/*
-		 * Important:
-		 * Create the replacement before touching the static driver.
-		 * A transient Chrome startup failure must not leave driver=null.
+		 * TESTCEPTION_BROWSER_REBIND_RETRY_V1
+		 * Treat Chrome creation + HasCdp validation + coverage rebind
+		 * as one atomic replacement transaction.
 		 */
-		WebDriver replacementDriver = createChromeDriver();
+		WebDriver replacementDriver = null;
+		RuntimeException lastReplacementError = null;
 
-		if (!(replacementDriver instanceof HasCdp)) {
+		for (int attempt = 1; attempt <= 3; attempt++) {
+			WebDriver candidate = null;
 			try {
-				replacementDriver.quit();
-			} catch (Exception ignored) {
-			}
+				candidate = createChromeDriver();
 
+				if (!(candidate instanceof HasCdp)) {
+					throw new IllegalStateException(
+						"Fresh Chrome driver does not implement HasCdp"
+					);
+				}
+
+				jsCoverage.rebindToNewDriver((HasCdp) candidate);
+				replacementDriver = candidate;
+				lastReplacementError = null;
+				break;
+			} catch (RuntimeException replacementError) {
+				lastReplacementError = replacementError;
+
+				System.out.println(
+					"SELENIUM4_BROWSER_REBIND_RETRY | attempt="
+					+ attempt
+					+ " | "
+					+ replacementError.getClass().getSimpleName()
+					+ " | "
+					+ String.valueOf(replacementError.getMessage())
+				);
+
+				if (candidate != null) {
+					try {
+						candidate.quit();
+					} catch (Exception ignored) {
+					}
+				}
+
+				if (attempt < 3) {
+					try {
+						Thread.sleep(750L);
+					} catch (InterruptedException interrupted) {
+						Thread.currentThread().interrupt();
+						throw new RuntimeException(
+							"Interrupted while retrying browser coverage rebind",
+							interrupted
+						);
+					}
+				}
+			}
+		}
+
+		if (replacementDriver == null) {
+			if (lastReplacementError != null) {
+				throw lastReplacementError;
+			}
 			throw new IllegalStateException(
-				"Fresh Chrome driver does not implement HasCdp"
+				"Unable to create and bind replacement Chrome driver"
 			);
 		}
 
-		if (oldDriver != null && !oldDriverBroken) {
-			try {
-				oldDriver.quit();
-			} catch (Exception e) {
+		if (oldDriver != null && oldDriver != replacementDriver) {
+			if (!oldDriverBroken) {
+				try {
+					oldDriver.quit();
+				} catch (Exception e) {
+					System.out.println(
+						"SELENIUM4_OLD_DRIVER_QUIT_WARNING | " + e
+					);
+				}
+			} else {
 				System.out.println(
-					"SELENIUM4_OLD_DRIVER_QUIT_WARNING | " + e
+					"SELENIUM4_OLD_DRIVER_QUIT_SKIPPED | "
+					+ "reason=DRIVER_UNRESPONSIVE"
 				);
 			}
-		} else if (oldDriverBroken) {
-			System.out.println(
-				"SELENIUM4_OLD_DRIVER_QUIT_SKIPPED | "
-				+ "reason=DRIVER_UNRESPONSIVE"
-			);
 		}
 
-		try {
-			jsCoverage.rebindToNewDriver(
-				(HasCdp) replacementDriver
-			);
-
-			driver = replacementDriver;
-			driverBroken = false;
-
-		} catch (RuntimeException e) {
-			try {
-				replacementDriver.quit();
-			} catch (Exception ignored) {
-			}
-
-			driverBroken = true;
-			throw e;
-		}
+		driver = replacementDriver;
+		driverBroken = false;
 
 		System.out.println(
 			"SELENIUM4_BROWSER_RECYCLE_DONE | reason=" + reason
 		);
 	}
+
 	private static void ensureDriverAvailableForStep() throws Exception {
 		if (driverBroken) {
 			throw new RuntimeException(

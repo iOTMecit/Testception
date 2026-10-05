@@ -2,7 +2,7 @@
   "url" : "http://localhost:3000",
   "basicAuthUrl" : null,
   "browserConfig" : {
-    "browserType" : "CHROME",
+    "browserType" : "CHROME_HEADLESS",
     "numberOfBrowsers" : 1,
     "browserBuilder" : { },
     "remoteHubUrl" : null,
@@ -400,32 +400,6 @@
           } ],
           "eventable" : null
         },
-        "xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[1]/INPUT[1]" : {
-          "type" : "TEXT",
-          "identification" : {
-            "how" : "xpath",
-            "value" : "/HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[1]/INPUT[1]",
-            "webDriverByString" : "By.xpath(\"/HTML[1]/BODY/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[1]/INPUT[1]\")",
-            "webDriverBy" : { }
-          },
-          "inputValues" : [ {
-            "value" : "Personal",
-            "checked" : true
-          }, {
-            "value" : "Mine",
-            "checked" : true
-          }, {
-            "value" : "Others",
-            "checked" : true
-          }, {
-            "value" : "Yours",
-            "checked" : true
-          }, {
-            "value" : "Lucky you",
-            "checked" : true
-          } ],
-          "eventable" : null
-        },
         "id input_goal_currency" : {
           "type" : "SELECT",
           "identification" : {
@@ -468,20 +442,6 @@
           } ],
           "eventable" : null
         },
-        "xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[3]/INPUT[1]" : {
-          "type" : "PASSWORD",
-          "identification" : {
-            "how" : "xpath",
-            "value" : "/HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[3]/INPUT[1]",
-            "webDriverByString" : "By.xpath(\"/HTML[1]/BODY/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[3]/INPUT[1]\")",
-            "webDriverBy" : { }
-          },
-          "inputValues" : [ {
-            "value" : "foobar123",
-            "checked" : true
-          } ],
-          "eventable" : null
-        },
         "xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[2]/INPUT[1]" : {
           "type" : "PASSWORD",
           "identification" : {
@@ -509,6 +469,46 @@
           },
           "inputValues" : [ {
             "value" : "asd@asd.com",
+            "checked" : true
+          } ],
+          "eventable" : null
+        },
+        "xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[1]/INPUT[1]" : {
+          "type" : "TEXT",
+          "identification" : {
+            "how" : "xpath",
+            "value" : "/HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[1]/INPUT[1]",
+            "webDriverByString" : "By.xpath(\"/HTML[1]/BODY/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[1]/INPUT[1]\")",
+            "webDriverBy" : { }
+          },
+          "inputValues" : [ {
+            "value" : "Personal",
+            "checked" : true
+          }, {
+            "value" : "Mine",
+            "checked" : true
+          }, {
+            "value" : "Others",
+            "checked" : true
+          }, {
+            "value" : "Yours",
+            "checked" : true
+          }, {
+            "value" : "Lucky you",
+            "checked" : true
+          } ],
+          "eventable" : null
+        },
+        "xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[3]/INPUT[1]" : {
+          "type" : "PASSWORD",
+          "identification" : {
+            "how" : "xpath",
+            "value" : "/HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[3]/INPUT[1]",
+            "webDriverByString" : "By.xpath(\"/HTML[1]/BODY/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[3]/INPUT[1]\")",
+            "webDriverBy" : { }
+          },
+          "inputValues" : [ {
+            "value" : "foobar123",
             "checked" : true
           } ],
           "eventable" : null
@@ -555,26 +555,6 @@
           } ],
           "eventable" : null
         },
-        "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]" : {
-          "type" : "TEXT",
-          "identification" : {
-            "how" : "xpath",
-            "value" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]",
-            "webDriverByString" : "By.xpath(\"/HTML[1]/BODY/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]\")",
-            "webDriverBy" : { }
-          },
-          "inputValues" : [ {
-            "value" : "great plan",
-            "checked" : true
-          }, {
-            "value" : "plan name",
-            "checked" : true
-          }, {
-            "value" : "ooooohhh",
-            "checked" : true
-          } ],
-          "eventable" : null
-        },
         "id input_amount" : {
           "type" : "NUMBER",
           "identification" : {
@@ -597,6 +577,26 @@
             "checked" : true
           }, {
             "value" : "100",
+            "checked" : true
+          } ],
+          "eventable" : null
+        },
+        "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]" : {
+          "type" : "TEXT",
+          "identification" : {
+            "how" : "xpath",
+            "value" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]",
+            "webDriverByString" : "By.xpath(\"/HTML[1]/BODY/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]\")",
+            "webDriverBy" : { }
+          },
+          "inputValues" : [ {
+            "value" : "great plan",
+            "checked" : true
+          }, {
+            "value" : "plan name",
+            "checked" : true
+          }, {
+            "value" : "ooooohhh",
             "checked" : true
           } ],
           "eventable" : null

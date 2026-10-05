@@ -55,8 +55,9 @@ ACTIONABLE_DOM:
 === STATE state10.html ===
 FORM_SUMMARY: {"fields":[{"global_id":"g1_el_10","tag":"input","type":"text","label":"","placeholder":"","options":[]}],"submit_like_controls":[{"global_id":"g1_el_4","tag":"a","text":"Add New"},{"global_id":"g1_el_7","tag":"a","text":"Add New"},{"global_id":"g1_el_14","tag":"button","text":"Add"}]}
 RECORDED_TRANSITIONS:
-- {"edge_index":6,"text":"Pet Types","click_xpath":"xpath /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[4]/A[1]","target_state":"state11.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = '0']","action":"input","input_value":"peOPFhyQ","identification_type":"id","identifier":"0"}]}
-- {"edge_index":8,"text":"Edit","click_xpath":"xpath //TABLE[@id = 'specialties']/TBODY[1]/TR[1]/TD[2]/BUTTON[1]","target_state":"state14.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = '0']","action":"input","input_value":"jEnalLdZ","identification_type":"id","identifier":"0"}]}
+- {"edge_index":6,"text":"Pet Types","click_xpath":"xpath /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[4]/A[1]","target_state":"state11.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = '0']","action":"input","input_value":"FfxiCvpJ","identification_type":"id","identifier":"0"}]}
+- {"edge_index":8,"text":"Edit","click_xpath":"xpath //TABLE[@id = 'specialties']/TBODY[1]/TR[1]/TD[2]/BUTTON[1]","target_state":"state14.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = '0']","action":"input","input_value":"xjoexEbf","identification_type":"id","identifier":"0"}]}
+- {"edge_index":43,"text":"Delete","click_xpath":"xpath //TABLE[@id = 'specialties']/TBODY[1]/TR[1]/TD[2]/BUTTON[2]","target_state":"state57.html","target_dom_available":true,"input_values":[]}
 ACTIONABLE_DOM:
 - {"GLOBAL_ID":"g1_el_0","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
 - {"GLOBAL_ID":"g1_el_1","tag":"a","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'home page']","recorded_targets":[]}
@@ -77,7 +78,8 @@ ACTIONABLE_DOM:
 === STATE state11.html ===
 FORM_SUMMARY: {"fields":[{"global_id":"g2_el_10","tag":"input","type":"text","label":"","placeholder":"","options":[]}],"submit_like_controls":[{"global_id":"g2_el_4","tag":"a","text":"Add New"},{"global_id":"g2_el_7","tag":"a","text":"Add New"},{"global_id":"g2_el_14","tag":"button","text":"Add"}]}
 RECORDED_TRANSITIONS:
-- {"edge_index":7,"text":"Specialties","click_xpath":"xpath /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[5]/A[1]","target_state":"state10.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = '0']","action":"input","input_value":"PgwiPHAm","identification_type":"id","identifier":"0"}]}
+- {"edge_index":7,"text":"Specialties","click_xpath":"xpath /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[5]/A[1]","target_state":"state10.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = '0']","action":"input","input_value":"BKxfGxLE","identification_type":"id","identifier":"0"}]}
+- {"edge_index":44,"text":"Edit","click_xpath":"xpath //TABLE[@id = 'pettypes']/TBODY[1]/TR[1]/TD[2]/BUTTON[1]","target_state":"state57.html","target_dom_available":true,"input_values":[]}
 ACTIONABLE_DOM:
 - {"GLOBAL_ID":"g2_el_0","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
 - {"GLOBAL_ID":"g2_el_1","tag":"a","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'home page']","recorded_targets":[]}
@@ -98,7 +100,7 @@ ACTIONABLE_DOM:
 === STATE state14.html ===
 FORM_SUMMARY: {"fields":[{"global_id":"g3_el_10","tag":"input","type":"text","label":"","placeholder":"","options":[]}],"submit_like_controls":[{"global_id":"g3_el_4","tag":"a","text":"Add New"},{"global_id":"g3_el_7","tag":"a","text":"Add New"},{"global_id":"g3_el_11","tag":"button","text":"Update"}]}
 RECORDED_TRANSITIONS:
-- {"edge_index":9,"text":"Update","click_xpath":"xpath //FORM[@id = 'specialty']/DIV[2]/DIV[1]/BUTTON[1]","target_state":"state15.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = 'name']","action":"input","input_value":"PetUpdated28357","identification_type":"id","identifier":"name"}]}
+- {"edge_index":9,"text":"Update","click_xpath":"xpath //FORM[@id = 'specialty']/DIV[2]/DIV[1]/BUTTON[1]","target_state":"state15.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = 'name']","action":"input","input_value":"PetUpdated21702","identification_type":"id","identifier":"name"}]}
 ACTIONABLE_DOM:
 - {"GLOBAL_ID":"g3_el_0","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
 - {"GLOBAL_ID":"g3_el_1","tag":"a","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'home page']","recorded_targets":[]}
@@ -117,7 +119,7 @@ ACTIONABLE_DOM:
 === STATE state15.html ===
 FORM_SUMMARY: {"fields":[{"global_id":"g4_el_10","tag":"input","type":"text","label":"","placeholder":"","options":[]}],"submit_like_controls":[{"global_id":"g4_el_4","tag":"a","text":"Add New"},{"global_id":"g4_el_7","tag":"a","text":"Add New"},{"global_id":"g4_el_14","tag":"button","text":"Add"}]}
 RECORDED_TRANSITIONS:
-- {"edge_index":10,"text":"Delete","click_xpath":"xpath //TABLE[@id = 'specialties']/TBODY[1]/TR[1]/TD[2]/BUTTON[2]","target_state":"state16.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = '0']","action":"input","input_value":"PDPQjkog","identification_type":"id","identifier":"0"}]}
+- {"edge_index":10,"text":"Delete","click_xpath":"xpath //TABLE[@id = 'specialties']/TBODY[1]/TR[1]/TD[2]/BUTTON[2]","target_state":"state16.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = '0']","action":"input","input_value":"kgFuUAec","identification_type":"id","identifier":"0"}]}
 ACTIONABLE_DOM:
 - {"GLOBAL_ID":"g4_el_0","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
 - {"GLOBAL_ID":"g4_el_1","tag":"a","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'home page']","recorded_targets":[]}
@@ -156,7 +158,7 @@ ACTIONABLE_DOM:
 === STATE state17.html ===
 FORM_SUMMARY: {"fields":[{"global_id":"g6_el_10","tag":"input","type":"text","label":"","placeholder":"","options":[]}],"submit_like_controls":[{"global_id":"g6_el_4","tag":"a","text":"Add New"},{"global_id":"g6_el_7","tag":"a","text":"Add New"},{"global_id":"g6_el_11","tag":"button","text":"Save"},{"global_id":"g6_el_13","tag":"button","text":"Add"}]}
 RECORDED_TRANSITIONS:
-- {"edge_index":12,"text":"Add","click_xpath":"xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-SPECIALTY-LIST[1]/DIV[1]/DIV[1]/DIV[2]/BUTTON[2]","target_state":"state16.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = 'name']","action":"input","input_value":"PetUpdated28357","identification_type":"id","identifier":"name"}]}
+- {"edge_index":12,"text":"Add","click_xpath":"xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-SPECIALTY-LIST[1]/DIV[1]/DIV[1]/DIV[2]/BUTTON[2]","target_state":"state16.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = 'name']","action":"input","input_value":"PetUpdated21702","identification_type":"id","identifier":"name"}]}
 ACTIONABLE_DOM:
 - {"GLOBAL_ID":"g6_el_0","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
 - {"GLOBAL_ID":"g6_el_1","tag":"a","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'home page']","recorded_targets":[]}
@@ -194,7 +196,8 @@ ACTIONABLE_DOM:
 === STATE state22.html ===
 FORM_SUMMARY: {"fields":[{"global_id":"g8_el_10","tag":"input","type":"text","label":"","placeholder":"","options":[]}],"submit_like_controls":[{"global_id":"g8_el_4","tag":"a","text":"Add New"},{"global_id":"g8_el_7","tag":"a","text":"Add New"},{"global_id":"g8_el_11","tag":"button","text":"Save"},{"global_id":"g8_el_13","tag":"button","text":"Add"}]}
 RECORDED_TRANSITIONS:
-- {"edge_index":15,"text":"Save","click_xpath":"xpath //FORM[@id = 'specialty']/DIV[2]/DIV[1]/BUTTON[1]","target_state":"state23.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = 'name']","action":"input","input_value":"PetUpdated28357","identification_type":"id","identifier":"name"}]}
+- {"edge_index":15,"text":"Save","click_xpath":"xpath //FORM[@id = 'specialty']/DIV[2]/DIV[1]/BUTTON[1]","target_state":"state23.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = 'name']","action":"input","input_value":"PetUpdated21702","identification_type":"id","identifier":"name"}]}
+- {"edge_index":45,"text":"Add","click_xpath":"xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-SPECIALTY-LIST[1]/DIV[1]/DIV[1]/DIV[2]/BUTTON[2]","target_state":"state21.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = 'name']","action":"input","input_value":"PetUpdated21702","identification_type":"id","identifier":"name"}]}
 ACTIONABLE_DOM:
 - {"GLOBAL_ID":"g8_el_0","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
 - {"GLOBAL_ID":"g8_el_1","tag":"a","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'home page']","recorded_targets":[]}
@@ -214,7 +217,8 @@ ACTIONABLE_DOM:
 === STATE state23.html ===
 FORM_SUMMARY: {"fields":[{"global_id":"g9_el_10","tag":"input","type":"text","label":"","placeholder":"","options":[]}],"submit_like_controls":[{"global_id":"g9_el_4","tag":"a","text":"Add New"},{"global_id":"g9_el_7","tag":"a","text":"Add New"},{"global_id":"g9_el_14","tag":"button","text":"Add"}]}
 RECORDED_TRANSITIONS:
-- {"edge_index":16,"text":"Edit","click_xpath":"xpath //TABLE[@id = 'specialties']/TBODY[1]/TR[1]/TD[2]/BUTTON[1]","target_state":"state24.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = '0']","action":"input","input_value":"yPoLMhFV","identification_type":"id","identifier":"0"}]}
+- {"edge_index":16,"text":"Edit","click_xpath":"xpath //TABLE[@id = 'specialties']/TBODY[1]/TR[1]/TD[2]/BUTTON[1]","target_state":"state24.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = '0']","action":"input","input_value":"jaNLoEIo","identification_type":"id","identifier":"0"}]}
+- {"edge_index":47,"text":"Delete","click_xpath":"xpath //TABLE[@id = 'specialties']/TBODY[1]/TR[1]/TD[2]/BUTTON[2]","target_state":"state21.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = '0']","action":"input","input_value":"YESCbIMk","identification_type":"id","identifier":"0"}]}
 ACTIONABLE_DOM:
 - {"GLOBAL_ID":"g9_el_0","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
 - {"GLOBAL_ID":"g9_el_1","tag":"a","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'home page']","recorded_targets":[]}
@@ -235,7 +239,7 @@ ACTIONABLE_DOM:
 === STATE state24.html ===
 FORM_SUMMARY: {"fields":[{"global_id":"g10_el_10","tag":"input","type":"text","label":"","placeholder":"","options":[]}],"submit_like_controls":[{"global_id":"g10_el_4","tag":"a","text":"Add New"},{"global_id":"g10_el_7","tag":"a","text":"Add New"},{"global_id":"g10_el_11","tag":"button","text":"Update"}]}
 RECORDED_TRANSITIONS:
-- {"edge_index":17,"text":"Update","click_xpath":"xpath //FORM[@id = 'specialty']/DIV[2]/DIV[1]/BUTTON[1]","target_state":"state25.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = 'name']","action":"input","input_value":"PetUpdated28357","identification_type":"id","identifier":"name"}]}
+- {"edge_index":17,"text":"Update","click_xpath":"xpath //FORM[@id = 'specialty']/DIV[2]/DIV[1]/BUTTON[1]","target_state":"state25.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = 'name']","action":"input","input_value":"PetUpdated21702","identification_type":"id","identifier":"name"}]}
 ACTIONABLE_DOM:
 - {"GLOBAL_ID":"g10_el_0","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
 - {"GLOBAL_ID":"g10_el_1","tag":"a","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'home page']","recorded_targets":[]}
@@ -254,7 +258,7 @@ ACTIONABLE_DOM:
 === STATE state25.html ===
 FORM_SUMMARY: {"fields":[{"global_id":"g11_el_10","tag":"input","type":"text","label":"","placeholder":"","options":[]}],"submit_like_controls":[{"global_id":"g11_el_4","tag":"a","text":"Add New"},{"global_id":"g11_el_7","tag":"a","text":"Add New"},{"global_id":"g11_el_14","tag":"button","text":"Add"}]}
 RECORDED_TRANSITIONS:
-- {"edge_index":18,"text":"Delete","click_xpath":"xpath //TABLE[@id = 'specialties']/TBODY[1]/TR[1]/TD[2]/BUTTON[2]","target_state":"state21.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = '0']","action":"input","input_value":"qzRmRgLC","identification_type":"id","identifier":"0"}]}
+- {"edge_index":18,"text":"Delete","click_xpath":"xpath //TABLE[@id = 'specialties']/TBODY[1]/TR[1]/TD[2]/BUTTON[2]","target_state":"state21.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = '0']","action":"input","input_value":"UcCvctKr","identification_type":"id","identifier":"0"}]}
 ACTIONABLE_DOM:
 - {"GLOBAL_ID":"g11_el_0","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
 - {"GLOBAL_ID":"g11_el_1","tag":"a","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'home page']","recorded_targets":[]}
@@ -293,7 +297,7 @@ ACTIONABLE_DOM:
 === STATE state29.html ===
 FORM_SUMMARY: {"fields":[{"global_id":"g13_el_10","tag":"input","type":"text","label":"First Name","placeholder":"","options":[]},{"global_id":"g13_el_11","tag":"input","type":"text","label":"Last Name","placeholder":"","options":[]},{"global_id":"g13_el_12","tag":"input","type":"text","label":"Address","placeholder":"","options":[]},{"global_id":"g13_el_13","tag":"input","type":"text","label":"City","placeholder":"","options":[]},{"global_id":"g13_el_14","tag":"input","type":"text","label":"Telephone","placeholder":"","options":[]}],"submit_like_controls":[{"global_id":"g13_el_4","tag":"a","text":"Add New"},{"global_id":"g13_el_7","tag":"a","text":"Add New"},{"global_id":"g13_el_12","tag":"input","text":"Address"},{"global_id":"g13_el_16","tag":"button","text":"Add Owner"}]}
 RECORDED_TRANSITIONS:
-- {"edge_index":21,"text":"Add Owner","click_xpath":"xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-ADD[1]/DIV[1]/DIV[1]/FORM[1]/DIV[7]/DIV[1]/BUTTON[2]","target_state":"state30.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = 'firstName']","action":"input","input_value":"RLMOwnerUpdated","identification_type":"id","identifier":"firstName"},{"xpath":"//*[@id = 'lastName']","action":"input","input_value":"Updated28357","identification_type":"id","identifier":"lastName"},{"xpath":"//*[@id = 'address']","action":"input","input_value":"Updated Automation Street","identification_type":"id","identifier":"address"},{"xpath":"//*[@id = 'city']","action":"input","input_value":"Manisa","identification_type":"id","identifier":"city"},{"xpath":"//*[@id = 'telephone']","action":"input","input_value":"5551234567","identification_type":"id","identifier":"telephone"}]}
+- {"edge_index":21,"text":"Add Owner","click_xpath":"xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-ADD[1]/DIV[1]/DIV[1]/FORM[1]/DIV[7]/DIV[1]/BUTTON[2]","target_state":"state30.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = 'firstName']","action":"input","input_value":"RLMOwnerUpdated","identification_type":"id","identifier":"firstName"},{"xpath":"//*[@id = 'lastName']","action":"input","input_value":"Updated21702","identification_type":"id","identifier":"lastName"},{"xpath":"//*[@id = 'address']","action":"input","input_value":"Updated Automation Street","identification_type":"id","identifier":"address"},{"xpath":"//*[@id = 'city']","action":"input","input_value":"Manisa","identification_type":"id","identifier":"city"},{"xpath":"//*[@id = 'telephone']","action":"input","input_value":"5551234567","identification_type":"id","identifier":"telephone"}]}
 ACTIONABLE_DOM:
 - {"GLOBAL_ID":"g13_el_0","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
 - {"GLOBAL_ID":"g13_el_1","tag":"a","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'home page']","recorded_targets":[]}
@@ -314,9 +318,9 @@ ACTIONABLE_DOM:
 - {"GLOBAL_ID":"g13_el_16","tag":"button","type":"submit","text":"Add Owner","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Add Owner')]","recorded_targets":[]}
 
 === STATE state30.html ===
-FORM_SUMMARY: {"fields":[],"submit_like_controls":[{"global_id":"g14_el_4","tag":"a","text":"Add New"},{"global_id":"g14_el_7","tag":"a","text":"Add New"},{"global_id":"g14_el_11","tag":"a","text":"RLMOwnerUpdated Updated28357"},{"global_id":"g14_el_12","tag":"button","text":"Add Owner"}]}
+FORM_SUMMARY: {"fields":[],"submit_like_controls":[{"global_id":"g14_el_4","tag":"a","text":"Add New"},{"global_id":"g14_el_7","tag":"a","text":"Add New"},{"global_id":"g14_el_11","tag":"a","text":"RLMOwnerUpdated Updated21702"},{"global_id":"g14_el_12","tag":"button","text":"Add Owner"}]}
 RECORDED_TRANSITIONS:
-- {"edge_index":22,"text":"RLMOwnerUpdated Updated28357","click_xpath":"xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-LIST[1]/DIV[1]/DIV[1]/DIV[1]/TABLE[1]/TBODY[1]/TR[1]/TD[1]/A[1]","target_state":"state31.html","target_dom_available":true,"input_values":[]}
+- {"edge_index":22,"text":"RLMOwnerUpdated Updated21702","click_xpath":"xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-LIST[1]/DIV[1]/DIV[1]/DIV[1]/TABLE[1]/TBODY[1]/TR[1]/TD[1]/A[1]","target_state":"state31.html","target_dom_available":true,"input_values":[]}
 ACTIONABLE_DOM:
 - {"GLOBAL_ID":"g14_el_0","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
 - {"GLOBAL_ID":"g14_el_1","tag":"a","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'home page']","recorded_targets":[]}
@@ -328,8 +332,8 @@ ACTIONABLE_DOM:
 - {"GLOBAL_ID":"g14_el_7","tag":"a","type":"","text":"Add New","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[2]/A[1]","recorded_targets":[]}
 - {"GLOBAL_ID":"g14_el_8","tag":"a","type":"","text":"Pet Types","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'pettypes']","recorded_targets":[]}
 - {"GLOBAL_ID":"g14_el_9","tag":"a","type":"","text":"Specialties","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'specialties']","recorded_targets":[]}
-- {"GLOBAL_ID":"g14_el_10","tag":"div","type":"","text":"Name Address City Telephone Pets RLMOwnerUpdated Updated28357 Updated Automation Street Manisa 5551028402 Add Owner","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-LIST[1]/DIV[1]/DIV[1]/DIV[1]","recorded_targets":[]}
-- {"GLOBAL_ID":"g14_el_11","tag":"a","type":"","text":"RLMOwnerUpdated Updated28357","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'RLMOwnerUpdated Updated28357')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g14_el_10","tag":"div","type":"","text":"Name Address City Telephone Pets RLMOwnerUpdated Updated21702 Updated Automation Street Manisa 5550121779 Add Owner","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-LIST[1]/DIV[1]/DIV[1]/DIV[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g14_el_11","tag":"a","type":"","text":"RLMOwnerUpdated Updated21702","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'RLMOwnerUpdated Updated21702')]","recorded_targets":[]}
 - {"GLOBAL_ID":"g14_el_12","tag":"button","type":"","text":"Add Owner","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Add Owner')]","recorded_targets":[]}
 
 === STATE state31.html ===
@@ -355,7 +359,7 @@ ACTIONABLE_DOM:
 === STATE state32.html ===
 FORM_SUMMARY: {"fields":[{"global_id":"g16_el_10","tag":"input","type":"text","label":"First Name","placeholder":"","options":[]},{"global_id":"g16_el_11","tag":"input","type":"text","label":"Last Name","placeholder":"","options":[]},{"global_id":"g16_el_12","tag":"input","type":"text","label":"Address","placeholder":"","options":[]},{"global_id":"g16_el_13","tag":"input","type":"text","label":"City","placeholder":"","options":[]},{"global_id":"g16_el_14","tag":"input","type":"text","label":"Telephone","placeholder":"","options":[]}],"submit_like_controls":[{"global_id":"g16_el_4","tag":"a","text":"Add New"},{"global_id":"g16_el_7","tag":"a","text":"Add New"},{"global_id":"g16_el_12","tag":"input","text":"Address"},{"global_id":"g16_el_16","tag":"button","text":"Update Owner"}]}
 RECORDED_TRANSITIONS:
-- {"edge_index":24,"text":"Update Owner","click_xpath":"xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-EDIT[1]/DIV[1]/DIV[1]/FORM[1]/DIV[7]/DIV[1]/BUTTON[2]","target_state":"state31.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = 'firstName']","action":"input","input_value":"RLMOwnerUpdated","identification_type":"id","identifier":"firstName"},{"xpath":"//*[@id = 'lastName']","action":"input","input_value":"Updated28357","identification_type":"id","identifier":"lastName"},{"xpath":"//*[@id = 'address']","action":"input","input_value":"Updated Automation Street","identification_type":"id","identifier":"address"},{"xpath":"//*[@id = 'city']","action":"input","input_value":"Manisa","identification_type":"id","identifier":"city"},{"xpath":"//*[@id = 'telephone']","action":"input","input_value":"5551234567","identification_type":"id","identifier":"telephone"}]}
+- {"edge_index":24,"text":"Update Owner","click_xpath":"xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-EDIT[1]/DIV[1]/DIV[1]/FORM[1]/DIV[7]/DIV[1]/BUTTON[2]","target_state":"state31.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = 'firstName']","action":"input","input_value":"RLMOwnerUpdated","identification_type":"id","identifier":"firstName"},{"xpath":"//*[@id = 'lastName']","action":"input","input_value":"Updated21702","identification_type":"id","identifier":"lastName"},{"xpath":"//*[@id = 'address']","action":"input","input_value":"Updated Automation Street","identification_type":"id","identifier":"address"},{"xpath":"//*[@id = 'city']","action":"input","input_value":"Manisa","identification_type":"id","identifier":"city"},{"xpath":"//*[@id = 'telephone']","action":"input","input_value":"5551234567","identification_type":"id","identifier":"telephone"}]}
 ACTIONABLE_DOM:
 - {"GLOBAL_ID":"g16_el_0","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
 - {"GLOBAL_ID":"g16_el_1","tag":"a","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'home page']","recorded_targets":[]}
@@ -376,9 +380,9 @@ ACTIONABLE_DOM:
 - {"GLOBAL_ID":"g16_el_16","tag":"button","type":"submit","text":"Update Owner","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Update Owner')]","recorded_targets":[]}
 
 === STATE state34.html ===
-FORM_SUMMARY: {"fields":[{"global_id":"g17_el_10","tag":"input","type":"text","label":"","placeholder":"","options":[]},{"global_id":"g17_el_11","tag":"input","type":"text","label":"Name","placeholder":"","options":[]},{"global_id":"g17_el_12","tag":"input","type":"","label":"","placeholder":"","options":[]},{"global_id":"g17_el_17","tag":"select","type":"","label":"Type","placeholder":"","options":["BootstrapType28357"]}],"submit_like_controls":[{"global_id":"g17_el_4","tag":"a","text":"Add New"},{"global_id":"g17_el_7","tag":"a","text":"Add New"},{"global_id":"g17_el_19","tag":"button","text":"Save Pet"}]}
+FORM_SUMMARY: {"fields":[{"global_id":"g17_el_10","tag":"input","type":"text","label":"","placeholder":"","options":[]},{"global_id":"g17_el_11","tag":"input","type":"text","label":"Name","placeholder":"","options":[]},{"global_id":"g17_el_12","tag":"input","type":"","label":"","placeholder":"","options":[]},{"global_id":"g17_el_17","tag":"select","type":"","label":"Type","placeholder":"","options":["BootstrapType21702"]}],"submit_like_controls":[{"global_id":"g17_el_4","tag":"a","text":"Add New"},{"global_id":"g17_el_7","tag":"a","text":"Add New"},{"global_id":"g17_el_19","tag":"button","text":"Save Pet"}]}
 RECORDED_TRANSITIONS:
-- {"edge_index":26,"text":"Save Pet","click_xpath":"xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-PET-ADD[1]/DIV[1]/DIV[1]/FORM[1]/DIV[6]/DIV[1]/BUTTON[2]","target_state":"state35.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = 'owner_name']","action":"input","input_value":"zubILypM","identification_type":"id","identifier":"owner_name"},{"xpath":"//*[@id = 'name']","action":"input","input_value":"PetUpdated28357","identification_type":"id","identifier":"name"},{"xpath":"//*[@name = 'birthDate']","action":"input","input_value":"2026/04/08","identification_type":"name","identifier":"birthDate"},{"xpath":"//*[@id = 'type']","action":"input","input_value":"BootstrapType28357","identification_type":"id","identifier":"type"}]}
+- {"edge_index":26,"text":"Save Pet","click_xpath":"xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-PET-ADD[1]/DIV[1]/DIV[1]/FORM[1]/DIV[6]/DIV[1]/BUTTON[2]","target_state":"state35.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = 'owner_name']","action":"input","input_value":"glWcCYql","identification_type":"id","identifier":"owner_name"},{"xpath":"//*[@id = 'name']","action":"input","input_value":"PetUpdated21702","identification_type":"id","identifier":"name"},{"xpath":"//*[@name = 'birthDate']","action":"input","input_value":"2026/04/08","identification_type":"name","identifier":"birthDate"},{"xpath":"//*[@id = 'type']","action":"input","input_value":"BootstrapType21702","identification_type":"id","identifier":"type"}]}
 ACTIONABLE_DOM:
 - {"GLOBAL_ID":"g17_el_0","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
 - {"GLOBAL_ID":"g17_el_1","tag":"a","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'home page']","recorded_targets":[]}
@@ -397,7 +401,7 @@ ACTIONABLE_DOM:
 - {"GLOBAL_ID":"g17_el_14","tag":"span","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/APP-PET-ADD[1]/DIV[1]/DIV[1]/FORM[1]/DIV[4]/MAT-DATEPICKER-TOGGLE[1]/BUTTON[1]/SPAN[1]","recorded_targets":[]}
 - {"GLOBAL_ID":"g17_el_15","tag":"div","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/APP-PET-ADD[1]/DIV[1]/DIV[1]/FORM[1]/DIV[4]/MAT-DATEPICKER-TOGGLE[1]/BUTTON[1]/DIV[1]","recorded_targets":[]}
 - {"GLOBAL_ID":"g17_el_16","tag":"div","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/APP-PET-ADD[1]/DIV[1]/DIV[1]/FORM[1]/DIV[4]/MAT-DATEPICKER-TOGGLE[1]/BUTTON[1]/DIV[2]","recorded_targets":[]}
-- {"GLOBAL_ID":"g17_el_17","tag":"select","type":"","text":"BootstrapType28357","label":"Type","placeholder":"","id":"type","name":"type","aria":"","xpath":"//SELECT[@id = 'type']","recorded_targets":[],"options":["BootstrapType28357"]}
+- {"GLOBAL_ID":"g17_el_17","tag":"select","type":"","text":"BootstrapType21702","label":"Type","placeholder":"","id":"type","name":"type","aria":"","xpath":"//SELECT[@id = 'type']","recorded_targets":[],"options":["BootstrapType21702"]}
 - {"GLOBAL_ID":"g17_el_18","tag":"button","type":"button","text":"< Back","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), '< Back')]","recorded_targets":[]}
 - {"GLOBAL_ID":"g17_el_19","tag":"button","type":"submit","text":"Save Pet","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Save Pet')]","recorded_targets":[]}
 
@@ -425,9 +429,9 @@ ACTIONABLE_DOM:
 - {"GLOBAL_ID":"g18_el_15","tag":"button","type":"","text":"Add Visit","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Add Visit')]","recorded_targets":[]}
 
 === STATE state36.html ===
-FORM_SUMMARY: {"fields":[{"global_id":"g19_el_10","tag":"input","type":"text","label":"","placeholder":"","options":[]},{"global_id":"g19_el_11","tag":"input","type":"text","label":"Name","placeholder":"","options":[]},{"global_id":"g19_el_12","tag":"input","type":"","label":"","placeholder":"","options":[]},{"global_id":"g19_el_17","tag":"input","type":"text","label":"","placeholder":"","options":[]},{"global_id":"g19_el_18","tag":"select","type":"","label":"Type","placeholder":"","options":["BootstrapType28357"]}],"submit_like_controls":[{"global_id":"g19_el_4","tag":"a","text":"Add New"},{"global_id":"g19_el_7","tag":"a","text":"Add New"},{"global_id":"g19_el_20","tag":"button","text":"Update Pet"}]}
+FORM_SUMMARY: {"fields":[{"global_id":"g19_el_10","tag":"input","type":"text","label":"","placeholder":"","options":[]},{"global_id":"g19_el_11","tag":"input","type":"text","label":"Name","placeholder":"","options":[]},{"global_id":"g19_el_12","tag":"input","type":"","label":"","placeholder":"","options":[]},{"global_id":"g19_el_17","tag":"input","type":"text","label":"","placeholder":"","options":[]},{"global_id":"g19_el_18","tag":"select","type":"","label":"Type","placeholder":"","options":["BootstrapType21702"]}],"submit_like_controls":[{"global_id":"g19_el_4","tag":"a","text":"Add New"},{"global_id":"g19_el_7","tag":"a","text":"Add New"},{"global_id":"g19_el_20","tag":"button","text":"Update Pet"}]}
 RECORDED_TRANSITIONS:
-- {"edge_index":28,"text":"Update Pet","click_xpath":"xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-PET-EDIT[1]/DIV[1]/DIV[1]/FORM[1]/DIV[6]/DIV[1]/BUTTON[2]","target_state":"state35.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = 'owner_name']","action":"input","input_value":"HZAFkEMG","identification_type":"id","identifier":"owner_name"},{"xpath":"//*[@id = 'name']","action":"input","input_value":"PetUpdated28357","identification_type":"id","identifier":"name"},{"xpath":"//*[@name = 'birthDate']","action":"input","input_value":"2026/04/08","identification_type":"name","identifier":"birthDate"},{"xpath":"//*[@id = 'type1']","action":"input","input_value":"Oboljrar","identification_type":"id","identifier":"type1"},{"xpath":"//*[@id = 'type']","action":"input","input_value":"BootstrapType28357","identification_type":"id","identifier":"type"}]}
+- {"edge_index":28,"text":"Update Pet","click_xpath":"xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-PET-EDIT[1]/DIV[1]/DIV[1]/FORM[1]/DIV[6]/DIV[1]/BUTTON[2]","target_state":"state35.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = 'owner_name']","action":"input","input_value":"yWqjKMfO","identification_type":"id","identifier":"owner_name"},{"xpath":"//*[@id = 'name']","action":"input","input_value":"PetUpdated21702","identification_type":"id","identifier":"name"},{"xpath":"//*[@name = 'birthDate']","action":"input","input_value":"2026/04/08","identification_type":"name","identifier":"birthDate"},{"xpath":"//*[@id = 'type1']","action":"input","input_value":"CARCFvvF","identification_type":"id","identifier":"type1"},{"xpath":"//*[@id = 'type']","action":"input","input_value":"BootstrapType21702","identification_type":"id","identifier":"type"}]}
 ACTIONABLE_DOM:
 - {"GLOBAL_ID":"g19_el_0","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
 - {"GLOBAL_ID":"g19_el_1","tag":"a","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'home page']","recorded_targets":[]}
@@ -447,7 +451,7 @@ ACTIONABLE_DOM:
 - {"GLOBAL_ID":"g19_el_15","tag":"div","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/APP-PET-EDIT[1]/DIV[1]/DIV[1]/FORM[1]/DIV[4]/MAT-DATEPICKER-TOGGLE[1]/BUTTON[1]/DIV[1]","recorded_targets":[]}
 - {"GLOBAL_ID":"g19_el_16","tag":"div","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/APP-PET-EDIT[1]/DIV[1]/DIV[1]/FORM[1]/DIV[4]/MAT-DATEPICKER-TOGGLE[1]/BUTTON[1]/DIV[2]","recorded_targets":[]}
 - {"GLOBAL_ID":"g19_el_17","tag":"input","type":"text","text":"","label":"","placeholder":"","id":"type1","name":"type1","aria":"","xpath":"//INPUT[@id = 'type1']","recorded_targets":[]}
-- {"GLOBAL_ID":"g19_el_18","tag":"select","type":"","text":"BootstrapType28357","label":"Type","placeholder":"","id":"type","name":"type","aria":"","xpath":"//SELECT[@id = 'type']","recorded_targets":[],"options":["BootstrapType28357"]}
+- {"GLOBAL_ID":"g19_el_18","tag":"select","type":"","text":"BootstrapType21702","label":"Type","placeholder":"","id":"type","name":"type","aria":"","xpath":"//SELECT[@id = 'type']","recorded_targets":[],"options":["BootstrapType21702"]}
 - {"GLOBAL_ID":"g19_el_19","tag":"button","type":"button","text":"< Back","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), '< Back')]","recorded_targets":[]}
 - {"GLOBAL_ID":"g19_el_20","tag":"button","type":"submit","text":"Update Pet","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Update Pet')]","recorded_targets":[]}
 
@@ -505,12 +509,13 @@ FORM_SUMMARY: {"fields":[],"submit_like_controls":[{"global_id":"g22_el_4","tag"
 RECORDED_TRANSITIONS:
 - {"edge_index":1,"text":"Owners","click_xpath":"xpath /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/A[1]","target_state":"index.html","target_dom_available":true,"input_values":[]}
 - {"edge_index":19,"text":"All","click_xpath":"xpath /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[1]/A[1]","target_state":"state28.html","target_dom_available":true,"input_values":[]}
+- {"edge_index":48,"text":"Add New","click_xpath":"xpath /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1]","target_state":"state68.html","target_dom_available":true,"input_values":[]}
 ACTIONABLE_DOM:
 - {"GLOBAL_ID":"g22_el_0","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
 - {"GLOBAL_ID":"g22_el_1","tag":"a","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'home page']","recorded_targets":[]}
 - {"GLOBAL_ID":"g22_el_2","tag":"a","type":"","text":"Owners","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Owners')]","recorded_targets":[]}
 - {"GLOBAL_ID":"g22_el_3","tag":"a","type":"","text":"All","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[1]/A[1]","recorded_targets":["state28.html"]}
-- {"GLOBAL_ID":"g22_el_4","tag":"a","type":"","text":"Add New","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g22_el_4","tag":"a","type":"","text":"Add New","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1]","recorded_targets":["state68.html"]}
 - {"GLOBAL_ID":"g22_el_5","tag":"a","type":"","text":"Veterinarians","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Veterinarians')]","recorded_targets":[]}
 - {"GLOBAL_ID":"g22_el_6","tag":"a","type":"","text":"All","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[1]/A[1]","recorded_targets":[]}
 - {"GLOBAL_ID":"g22_el_7","tag":"a","type":"","text":"Add New","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[2]/A[1]","recorded_targets":[]}
@@ -584,7 +589,7 @@ ACTIONABLE_DOM:
 === STATE state45.html ===
 FORM_SUMMARY: {"fields":[{"global_id":"g26_el_10","tag":"input","type":"text","label":"First Name","placeholder":"","options":[]},{"global_id":"g26_el_11","tag":"input","type":"text","label":"Last Name","placeholder":"","options":[]},{"global_id":"g26_el_12","tag":"select","type":"","label":"Type","placeholder":"","options":[]}],"submit_like_controls":[{"global_id":"g26_el_4","tag":"a","text":"Add New"},{"global_id":"g26_el_7","tag":"a","text":"Add New"},{"global_id":"g26_el_14","tag":"button","text":"Save Vet"}]}
 RECORDED_TRANSITIONS:
-- {"edge_index":36,"text":"Save Vet","click_xpath":"xpath //FORM[@id = 'vet']/DIV[5]/DIV[1]/BUTTON[2]","target_state":"state46.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = 'firstName']","action":"input","input_value":"RLMOwnerUpdated","identification_type":"id","identifier":"firstName"},{"xpath":"//*[@id = 'lastName']","action":"input","input_value":"Updated28357","identification_type":"id","identifier":"lastName"},{"xpath":"//*[@id = 'specialties']","action":"input","input_value":"BootstrapSpecialty28357","identification_type":"id","identifier":"specialties"}]}
+- {"edge_index":36,"text":"Save Vet","click_xpath":"xpath //FORM[@id = 'vet']/DIV[5]/DIV[1]/BUTTON[2]","target_state":"state46.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = 'firstName']","action":"input","input_value":"RLMOwnerUpdated","identification_type":"id","identifier":"firstName"},{"xpath":"//*[@id = 'lastName']","action":"input","input_value":"Updated21702","identification_type":"id","identifier":"lastName"},{"xpath":"//*[@id = 'specialties']","action":"input","input_value":"BootstrapSpecialty21702","identification_type":"id","identifier":"specialties"}]}
 ACTIONABLE_DOM:
 - {"GLOBAL_ID":"g26_el_0","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
 - {"GLOBAL_ID":"g26_el_1","tag":"a","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'home page']","recorded_targets":[]}
@@ -605,7 +610,7 @@ ACTIONABLE_DOM:
 === STATE state46.html ===
 FORM_SUMMARY: {"fields":[],"submit_like_controls":[{"global_id":"g27_el_4","tag":"a","text":"Add New"},{"global_id":"g27_el_7","tag":"a","text":"Add New"},{"global_id":"g27_el_13","tag":"button","text":"Add Vet"}]}
 RECORDED_TRANSITIONS:
-- NONE
+- {"edge_index":37,"text":"Delete Vet","click_xpath":"xpath //TABLE[@id = 'vets']/TBODY[1]/TR[1]/TD[3]/BUTTON[2]","target_state":"state44.html","target_dom_available":true,"input_values":[]}
 ACTIONABLE_DOM:
 - {"GLOBAL_ID":"g27_el_0","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
 - {"GLOBAL_ID":"g27_el_1","tag":"a","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'home page']","recorded_targets":[]}
@@ -622,11 +627,10 @@ ACTIONABLE_DOM:
 - {"GLOBAL_ID":"g27_el_12","tag":"button","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Home')]","recorded_targets":[]}
 - {"GLOBAL_ID":"g27_el_13","tag":"button","type":"","text":"Add Vet","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Add Vet')]","recorded_targets":[]}
 
-=== STATE state6.html ===
-FORM_SUMMARY: {"fields":[],"submit_like_controls":[{"global_id":"g28_el_4","tag":"a","text":"Add New"},{"global_id":"g28_el_7","tag":"a","text":"Add New"}]}
+=== STATE state50.html ===
+FORM_SUMMARY: {"fields":[{"global_id":"g28_el_10","tag":"input","type":"text","label":"","placeholder":"","options":[]}],"submit_like_controls":[{"global_id":"g28_el_4","tag":"a","text":"Add New"},{"global_id":"g28_el_7","tag":"a","text":"Add New"},{"global_id":"g28_el_11","tag":"button","text":"Update"}]}
 RECORDED_TRANSITIONS:
-- {"edge_index":3,"text":"Veterinarians","click_xpath":"xpath /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/A[1]","target_state":"index.html","target_dom_available":true,"input_values":[]}
-- {"edge_index":34,"text":"All","click_xpath":"xpath /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[1]/A[1]","target_state":"state44.html","target_dom_available":true,"input_values":[]}
+- {"edge_index":39,"text":"Update","click_xpath":"xpath //FORM[@id = 'pettype']/DIV[2]/DIV[1]/BUTTON[1]","target_state":"state51.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = 'name']","action":"input","input_value":"PetUpdated21702","identification_type":"id","identifier":"name"}]}
 ACTIONABLE_DOM:
 - {"GLOBAL_ID":"g28_el_0","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
 - {"GLOBAL_ID":"g28_el_1","tag":"a","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'home page']","recorded_targets":[]}
@@ -634,15 +638,18 @@ ACTIONABLE_DOM:
 - {"GLOBAL_ID":"g28_el_3","tag":"a","type":"","text":"All","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[1]/A[1]","recorded_targets":[]}
 - {"GLOBAL_ID":"g28_el_4","tag":"a","type":"","text":"Add New","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1]","recorded_targets":[]}
 - {"GLOBAL_ID":"g28_el_5","tag":"a","type":"","text":"Veterinarians","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Veterinarians')]","recorded_targets":[]}
-- {"GLOBAL_ID":"g28_el_6","tag":"a","type":"","text":"All","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[1]/A[1]","recorded_targets":["state44.html"]}
+- {"GLOBAL_ID":"g28_el_6","tag":"a","type":"","text":"All","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[1]/A[1]","recorded_targets":[]}
 - {"GLOBAL_ID":"g28_el_7","tag":"a","type":"","text":"Add New","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[2]/A[1]","recorded_targets":[]}
 - {"GLOBAL_ID":"g28_el_8","tag":"a","type":"","text":"Pet Types","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'pettypes']","recorded_targets":[]}
 - {"GLOBAL_ID":"g28_el_9","tag":"a","type":"","text":"Specialties","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'specialties']","recorded_targets":[]}
+- {"GLOBAL_ID":"g28_el_10","tag":"input","type":"text","text":"","label":"","placeholder":"","id":"name","name":"name","aria":"","xpath":"//INPUT[@id = 'name']","recorded_targets":[]}
+- {"GLOBAL_ID":"g28_el_11","tag":"button","type":"submit","text":"Update","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Update')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g28_el_12","tag":"button","type":"","text":"Cancel","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Cancel')]","recorded_targets":[]}
 
-=== STATE state8.html ===
+=== STATE state51.html ===
 FORM_SUMMARY: {"fields":[{"global_id":"g29_el_10","tag":"input","type":"text","label":"","placeholder":"","options":[]}],"submit_like_controls":[{"global_id":"g29_el_4","tag":"a","text":"Add New"},{"global_id":"g29_el_7","tag":"a","text":"Add New"},{"global_id":"g29_el_14","tag":"button","text":"Add"}]}
 RECORDED_TRANSITIONS:
-- {"edge_index":5,"text":"Specialties","click_xpath":"xpath /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[5]/A[1]","target_state":"state10.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = '0']","action":"input","input_value":"TXYUqpWo","identification_type":"id","identifier":"0"}]}
+- {"edge_index":40,"text":"Delete","click_xpath":"xpath //TABLE[@id = 'pettypes']/TBODY[1]/TR[1]/TD[2]/BUTTON[2]","target_state":"state52.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = '0']","action":"input","input_value":"oGoOMdmD","identification_type":"id","identifier":"0"}]}
 ACTIONABLE_DOM:
 - {"GLOBAL_ID":"g29_el_0","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
 - {"GLOBAL_ID":"g29_el_1","tag":"a","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'home page']","recorded_targets":[]}
@@ -659,3 +666,176 @@ ACTIONABLE_DOM:
 - {"GLOBAL_ID":"g29_el_12","tag":"button","type":"","text":"Delete","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Delete')]","recorded_targets":[]}
 - {"GLOBAL_ID":"g29_el_13","tag":"button","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Home')]","recorded_targets":[]}
 - {"GLOBAL_ID":"g29_el_14","tag":"button","type":"","text":"Add","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Add')]","recorded_targets":[]}
+
+=== STATE state52.html ===
+FORM_SUMMARY: {"fields":[],"submit_like_controls":[{"global_id":"g30_el_4","tag":"a","text":"Add New"},{"global_id":"g30_el_7","tag":"a","text":"Add New"},{"global_id":"g30_el_11","tag":"button","text":"Add"}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":41,"text":"Add","click_xpath":"xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-PETTYPE-LIST[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[2]","target_state":"state53.html","target_dom_available":true,"input_values":[]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g30_el_0","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g30_el_1","tag":"a","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'home page']","recorded_targets":[]}
+- {"GLOBAL_ID":"g30_el_2","tag":"a","type":"","text":"Owners","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Owners')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g30_el_3","tag":"a","type":"","text":"All","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g30_el_4","tag":"a","type":"","text":"Add New","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g30_el_5","tag":"a","type":"","text":"Veterinarians","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Veterinarians')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g30_el_6","tag":"a","type":"","text":"All","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g30_el_7","tag":"a","type":"","text":"Add New","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g30_el_8","tag":"a","type":"","text":"Pet Types","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'pettypes']","recorded_targets":[]}
+- {"GLOBAL_ID":"g30_el_9","tag":"a","type":"","text":"Specialties","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'specialties']","recorded_targets":[]}
+- {"GLOBAL_ID":"g30_el_10","tag":"button","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Home')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g30_el_11","tag":"button","type":"","text":"Add","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Add')]","recorded_targets":[]}
+
+=== STATE state53.html ===
+FORM_SUMMARY: {"fields":[{"global_id":"g31_el_10","tag":"input","type":"text","label":"","placeholder":"","options":[]}],"submit_like_controls":[{"global_id":"g31_el_4","tag":"a","text":"Add New"},{"global_id":"g31_el_7","tag":"a","text":"Add New"},{"global_id":"g31_el_11","tag":"button","text":"Save"},{"global_id":"g31_el_13","tag":"button","text":"Add"}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":42,"text":"Add","click_xpath":"xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-PETTYPE-LIST[1]/DIV[1]/DIV[1]/DIV[2]/BUTTON[2]","target_state":"state52.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = 'name']","action":"input","input_value":"PetUpdated21702","identification_type":"id","identifier":"name"}]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g31_el_0","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g31_el_1","tag":"a","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'home page']","recorded_targets":[]}
+- {"GLOBAL_ID":"g31_el_2","tag":"a","type":"","text":"Owners","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Owners')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g31_el_3","tag":"a","type":"","text":"All","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g31_el_4","tag":"a","type":"","text":"Add New","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g31_el_5","tag":"a","type":"","text":"Veterinarians","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Veterinarians')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g31_el_6","tag":"a","type":"","text":"All","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g31_el_7","tag":"a","type":"","text":"Add New","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g31_el_8","tag":"a","type":"","text":"Pet Types","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'pettypes']","recorded_targets":[]}
+- {"GLOBAL_ID":"g31_el_9","tag":"a","type":"","text":"Specialties","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'specialties']","recorded_targets":[]}
+- {"GLOBAL_ID":"g31_el_10","tag":"input","type":"text","text":"","label":"","placeholder":"","id":"name","name":"name","aria":"","xpath":"//INPUT[@id = 'name']","recorded_targets":[]}
+- {"GLOBAL_ID":"g31_el_11","tag":"button","type":"submit","text":"Save","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Save')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g31_el_12","tag":"button","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Home')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g31_el_13","tag":"button","type":"","text":"Add","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Add')]","recorded_targets":[]}
+
+=== STATE state57.html ===
+FORM_SUMMARY: {"fields":[],"submit_like_controls":[{"global_id":"g32_el_4","tag":"a","text":"Add New"},{"global_id":"g32_el_7","tag":"a","text":"Add New"}]}
+RECORDED_TRANSITIONS:
+- NONE
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g32_el_0","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g32_el_1","tag":"a","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'home page']","recorded_targets":[]}
+- {"GLOBAL_ID":"g32_el_2","tag":"a","type":"","text":"Owners","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Owners')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g32_el_3","tag":"a","type":"","text":"All","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g32_el_4","tag":"a","type":"","text":"Add New","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g32_el_5","tag":"a","type":"","text":"Veterinarians","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Veterinarians')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g32_el_6","tag":"a","type":"","text":"All","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g32_el_7","tag":"a","type":"","text":"Add New","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g32_el_8","tag":"a","type":"","text":"Pet Types","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'pettypes']","recorded_targets":[]}
+- {"GLOBAL_ID":"g32_el_9","tag":"a","type":"","text":"Specialties","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'specialties']","recorded_targets":[]}
+
+=== STATE state6.html ===
+FORM_SUMMARY: {"fields":[],"submit_like_controls":[{"global_id":"g33_el_4","tag":"a","text":"Add New"},{"global_id":"g33_el_7","tag":"a","text":"Add New"}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":3,"text":"Veterinarians","click_xpath":"xpath /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/A[1]","target_state":"index.html","target_dom_available":true,"input_values":[]}
+- {"edge_index":34,"text":"All","click_xpath":"xpath /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[1]/A[1]","target_state":"state44.html","target_dom_available":true,"input_values":[]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g33_el_0","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g33_el_1","tag":"a","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'home page']","recorded_targets":[]}
+- {"GLOBAL_ID":"g33_el_2","tag":"a","type":"","text":"Owners","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Owners')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g33_el_3","tag":"a","type":"","text":"All","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g33_el_4","tag":"a","type":"","text":"Add New","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g33_el_5","tag":"a","type":"","text":"Veterinarians","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Veterinarians')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g33_el_6","tag":"a","type":"","text":"All","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[1]/A[1]","recorded_targets":["state44.html"]}
+- {"GLOBAL_ID":"g33_el_7","tag":"a","type":"","text":"Add New","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g33_el_8","tag":"a","type":"","text":"Pet Types","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'pettypes']","recorded_targets":[]}
+- {"GLOBAL_ID":"g33_el_9","tag":"a","type":"","text":"Specialties","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'specialties']","recorded_targets":[]}
+
+=== STATE state65.html ===
+FORM_SUMMARY: {"fields":[],"submit_like_controls":[{"global_id":"g34_el_4","tag":"a","text":"Add New"},{"global_id":"g34_el_7","tag":"a","text":"Add New"}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":46,"text":"Specialties","click_xpath":"xpath /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[5]/A[1]","target_state":"state21.html","target_dom_available":true,"input_values":[]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g34_el_0","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g34_el_1","tag":"a","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'home page']","recorded_targets":[]}
+- {"GLOBAL_ID":"g34_el_2","tag":"a","type":"","text":"Owners","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Owners')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g34_el_3","tag":"a","type":"","text":"All","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g34_el_4","tag":"a","type":"","text":"Add New","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g34_el_5","tag":"a","type":"","text":"Veterinarians","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Veterinarians')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g34_el_6","tag":"a","type":"","text":"All","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g34_el_7","tag":"a","type":"","text":"Add New","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g34_el_8","tag":"a","type":"","text":"Pet Types","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'pettypes']","recorded_targets":[]}
+- {"GLOBAL_ID":"g34_el_9","tag":"a","type":"","text":"Specialties","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'specialties']","recorded_targets":[]}
+
+=== STATE state68.html ===
+FORM_SUMMARY: {"fields":[{"global_id":"g35_el_10","tag":"input","type":"text","label":"First Name","placeholder":"","options":[]},{"global_id":"g35_el_11","tag":"input","type":"text","label":"Last Name","placeholder":"","options":[]},{"global_id":"g35_el_12","tag":"input","type":"text","label":"Address","placeholder":"","options":[]},{"global_id":"g35_el_13","tag":"input","type":"text","label":"City","placeholder":"","options":[]},{"global_id":"g35_el_14","tag":"input","type":"text","label":"Telephone","placeholder":"","options":[]}],"submit_like_controls":[{"global_id":"g35_el_4","tag":"a","text":"Add New"},{"global_id":"g35_el_7","tag":"a","text":"Add New"},{"global_id":"g35_el_12","tag":"input","text":"Address"},{"global_id":"g35_el_16","tag":"button","text":"Add Owner"}]}
+RECORDED_TRANSITIONS:
+- NONE
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g35_el_0","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g35_el_1","tag":"a","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'home page']","recorded_targets":[]}
+- {"GLOBAL_ID":"g35_el_2","tag":"a","type":"","text":"Owners","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Owners')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g35_el_3","tag":"a","type":"","text":"All","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g35_el_4","tag":"a","type":"","text":"Add New","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g35_el_5","tag":"a","type":"","text":"Veterinarians","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Veterinarians')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g35_el_6","tag":"a","type":"","text":"All","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g35_el_7","tag":"a","type":"","text":"Add New","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g35_el_8","tag":"a","type":"","text":"Pet Types","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'pettypes']","recorded_targets":[]}
+- {"GLOBAL_ID":"g35_el_9","tag":"a","type":"","text":"Specialties","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'specialties']","recorded_targets":[]}
+- {"GLOBAL_ID":"g35_el_10","tag":"input","type":"text","text":"First Name","label":"First Name","placeholder":"","id":"firstName","name":"firstName","aria":"","xpath":"//INPUT[@id = 'firstName']","recorded_targets":[]}
+- {"GLOBAL_ID":"g35_el_11","tag":"input","type":"text","text":"Last Name","label":"Last Name","placeholder":"","id":"lastName","name":"lastName","aria":"","xpath":"//INPUT[@id = 'lastName']","recorded_targets":[]}
+- {"GLOBAL_ID":"g35_el_12","tag":"input","type":"text","text":"Address","label":"Address","placeholder":"","id":"address","name":"address","aria":"","xpath":"//INPUT[@id = 'address']","recorded_targets":[]}
+- {"GLOBAL_ID":"g35_el_13","tag":"input","type":"text","text":"City","label":"City","placeholder":"","id":"city","name":"city","aria":"","xpath":"//INPUT[@id = 'city']","recorded_targets":[]}
+- {"GLOBAL_ID":"g35_el_14","tag":"input","type":"text","text":"Telephone","label":"Telephone","placeholder":"","id":"telephone","name":"telephone","aria":"","xpath":"//INPUT[@id = 'telephone']","recorded_targets":[]}
+- {"GLOBAL_ID":"g35_el_15","tag":"button","type":"button","text":"Back","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Back')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g35_el_16","tag":"button","type":"submit","text":"Add Owner","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Add Owner')]","recorded_targets":[]}
+
+=== STATE state69.html ===
+FORM_SUMMARY: {"fields":[],"submit_like_controls":[{"global_id":"g36_el_4","tag":"a","text":"Add New"},{"global_id":"g36_el_7","tag":"a","text":"Add New"},{"global_id":"g36_el_11","tag":"a","text":"RLMOwnerUpdated Updated21702"},{"global_id":"g36_el_12","tag":"a","text":"RLMOwnerUpdated Updated21702"},{"global_id":"g36_el_13","tag":"button","text":"Add Owner"}]}
+RECORDED_TRANSITIONS:
+- NONE
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g36_el_0","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g36_el_1","tag":"a","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'home page']","recorded_targets":[]}
+- {"GLOBAL_ID":"g36_el_2","tag":"a","type":"","text":"Owners","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Owners')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g36_el_3","tag":"a","type":"","text":"All","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g36_el_4","tag":"a","type":"","text":"Add New","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g36_el_5","tag":"a","type":"","text":"Veterinarians","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Veterinarians')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g36_el_6","tag":"a","type":"","text":"All","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g36_el_7","tag":"a","type":"","text":"Add New","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g36_el_8","tag":"a","type":"","text":"Pet Types","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'pettypes']","recorded_targets":[]}
+- {"GLOBAL_ID":"g36_el_9","tag":"a","type":"","text":"Specialties","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'specialties']","recorded_targets":[]}
+- {"GLOBAL_ID":"g36_el_10","tag":"div","type":"","text":"Name Address City Telephone Pets RLMOwnerUpdated Updated21702 Updated Automation Street Manisa 5550121779 RLMOwnerUpdated Updated21702 Updated Automation Street Manisa 5550121779 A","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-LIST[1]/DIV[1]/DIV[1]/DIV[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g36_el_11","tag":"a","type":"","text":"RLMOwnerUpdated Updated21702","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-LIST[1]/DIV[1]/DIV[1]/DIV[1]/TABLE[1]/TBODY[1]/TR[1]/TD[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g36_el_12","tag":"a","type":"","text":"RLMOwnerUpdated Updated21702","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-LIST[1]/DIV[1]/DIV[1]/DIV[1]/TABLE[1]/TBODY[1]/TR[2]/TD[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g36_el_13","tag":"button","type":"","text":"Add Owner","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Add Owner')]","recorded_targets":[]}
+
+=== STATE state71.html ===
+FORM_SUMMARY: {"fields":[{"global_id":"g37_el_10","tag":"input","type":"text","label":"First Name","placeholder":"","options":[]},{"global_id":"g37_el_11","tag":"input","type":"text","label":"Last Name","placeholder":"","options":[]},{"global_id":"g37_el_12","tag":"select","type":"","label":"Type","placeholder":"","options":[]}],"submit_like_controls":[{"global_id":"g37_el_4","tag":"a","text":"Add New"},{"global_id":"g37_el_7","tag":"a","text":"Add New"},{"global_id":"g37_el_14","tag":"button","text":"Save Vet"}]}
+RECORDED_TRANSITIONS:
+- NONE
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g37_el_0","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g37_el_1","tag":"a","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'home page']","recorded_targets":[]}
+- {"GLOBAL_ID":"g37_el_2","tag":"a","type":"","text":"Owners","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Owners')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g37_el_3","tag":"a","type":"","text":"All","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g37_el_4","tag":"a","type":"","text":"Add New","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g37_el_5","tag":"a","type":"","text":"Veterinarians","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Veterinarians')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g37_el_6","tag":"a","type":"","text":"All","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g37_el_7","tag":"a","type":"","text":"Add New","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g37_el_8","tag":"a","type":"","text":"Pet Types","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'pettypes']","recorded_targets":[]}
+- {"GLOBAL_ID":"g37_el_9","tag":"a","type":"","text":"Specialties","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'specialties']","recorded_targets":[]}
+- {"GLOBAL_ID":"g37_el_10","tag":"input","type":"text","text":"First Name","label":"First Name","placeholder":"","id":"firstName","name":"firstName","aria":"","xpath":"//INPUT[@id = 'firstName']","recorded_targets":[]}
+- {"GLOBAL_ID":"g37_el_11","tag":"input","type":"text","text":"Last Name","label":"Last Name","placeholder":"","id":"lastName","name":"lastName","aria":"","xpath":"//INPUT[@id = 'lastName']","recorded_targets":[]}
+- {"GLOBAL_ID":"g37_el_12","tag":"select","type":"","text":"Type","label":"Type","placeholder":"","id":"specialties","name":"specialties","aria":"","xpath":"//SELECT[@id = 'specialties']","recorded_targets":[],"options":[]}
+- {"GLOBAL_ID":"g37_el_13","tag":"button","type":"button","text":"< Back","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), '< Back')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g37_el_14","tag":"button","type":"submit","text":"Save Vet","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Save Vet')]","recorded_targets":[]}
+
+=== STATE state8.html ===
+FORM_SUMMARY: {"fields":[{"global_id":"g38_el_10","tag":"input","type":"text","label":"","placeholder":"","options":[]}],"submit_like_controls":[{"global_id":"g38_el_4","tag":"a","text":"Add New"},{"global_id":"g38_el_7","tag":"a","text":"Add New"},{"global_id":"g38_el_14","tag":"button","text":"Add"}]}
+RECORDED_TRANSITIONS:
+- {"edge_index":5,"text":"Specialties","click_xpath":"xpath /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[5]/A[1]","target_state":"state10.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = '0']","action":"input","input_value":"mnHuBnPr","identification_type":"id","identifier":"0"}]}
+- {"edge_index":38,"text":"Edit","click_xpath":"xpath //TABLE[@id = 'pettypes']/TBODY[1]/TR[1]/TD[2]/BUTTON[1]","target_state":"state50.html","target_dom_available":true,"input_values":[{"xpath":"//*[@id = '0']","action":"input","input_value":"OiAsqNVt","identification_type":"id","identifier":"0"}]}
+ACTIONABLE_DOM:
+- {"GLOBAL_ID":"g38_el_0","tag":"a","type":"","text":"","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/DIV[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g38_el_1","tag":"a","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'home page']","recorded_targets":[]}
+- {"GLOBAL_ID":"g38_el_2","tag":"a","type":"","text":"Owners","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Owners')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g38_el_3","tag":"a","type":"","text":"All","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g38_el_4","tag":"a","type":"","text":"Add New","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g38_el_5","tag":"a","type":"","text":"Veterinarians","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[contains(normalize-space(.), 'Veterinarians')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g38_el_6","tag":"a","type":"","text":"All","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[1]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g38_el_7","tag":"a","type":"","text":"Add New","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[2]/A[1]","recorded_targets":[]}
+- {"GLOBAL_ID":"g38_el_8","tag":"a","type":"","text":"Pet Types","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'pettypes']","recorded_targets":[]}
+- {"GLOBAL_ID":"g38_el_9","tag":"a","type":"","text":"Specialties","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//A[@title = 'specialties']","recorded_targets":[]}
+- {"GLOBAL_ID":"g38_el_10","tag":"input","type":"text","text":"","label":"","placeholder":"","id":"0","name":"pettype_name","aria":"","xpath":"//INPUT[@id = '0']","recorded_targets":[]}
+- {"GLOBAL_ID":"g38_el_11","tag":"button","type":"","text":"Edit","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Edit')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g38_el_12","tag":"button","type":"","text":"Delete","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Delete')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g38_el_13","tag":"button","type":"","text":"Home","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Home')]","recorded_targets":[]}
+- {"GLOBAL_ID":"g38_el_14","tag":"button","type":"","text":"Add","label":"","placeholder":"","id":"","name":"","aria":"","xpath":"//BUTTON[contains(normalize-space(.), 'Add')]","recorded_targets":[]}

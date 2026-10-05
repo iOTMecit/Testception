@@ -2,7 +2,7 @@
   "url" : "http://localhost:4000",
   "basicAuthUrl" : null,
   "browserConfig" : {
-    "browserType" : "CHROME",
+    "browserType" : "CHROME_HEADLESS",
     "numberOfBrowsers" : 1,
     "browserBuilder" : { },
     "remoteHubUrl" : null,
@@ -700,36 +700,22 @@
     "formFillMode" : "RANDOM",
     "inputSpecification" : {
       "formInputs" : {
-        "xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]" : {
-          "type" : "EMAIL",
-          "identification" : {
-            "how" : "xpath",
-            "value" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]",
-            "webDriverBy" : { },
-            "webDriverByString" : "By.xpath(\"/HTML[1]/BODY/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]\")"
-          },
-          "inputValues" : [ {
-            "value" : "john@phoenix-trello.com",
-            "checked" : true
-          } ],
-          "eventable" : null
-        },
-        "id list_name" : {
+        "id board_name" : {
           "type" : "TEXT",
           "identification" : {
             "how" : "id",
-            "value" : "list_name",
+            "value" : "board_name",
             "webDriverBy" : { },
-            "webDriverByString" : "By.id(\"list_name\")"
+            "webDriverByString" : "By.id(\"board_name\")"
           },
           "inputValues" : [ {
-            "value" : "RLM List 3",
+            "value" : "TestCeption Board 1",
             "checked" : true
           }, {
-            "value" : "RLM List 2",
+            "value" : "TestCeption Board 2",
             "checked" : true
           }, {
-            "value" : "RLM List 1",
+            "value" : "TestCeption Board 3",
             "checked" : true
           } ],
           "eventable" : null
@@ -744,20 +730,6 @@
           },
           "inputValues" : [ {
             "value" : "RLM test comment",
-            "checked" : true
-          } ],
-          "eventable" : null
-        },
-        "xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]" : {
-          "type" : "PASSWORD",
-          "identification" : {
-            "how" : "xpath",
-            "value" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]",
-            "webDriverBy" : { },
-            "webDriverByString" : "By.xpath(\"/HTML[1]/BODY/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]\")"
-          },
-          "inputValues" : [ {
-            "value" : "12345678",
             "checked" : true
           } ],
           "eventable" : null
@@ -782,36 +754,50 @@
           } ],
           "eventable" : null
         },
-        "xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]" : {
-          "type" : "TEXTAREA",
+        "xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]" : {
+          "type" : "PASSWORD",
           "identification" : {
             "how" : "xpath",
-            "value" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]",
+            "value" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]",
             "webDriverBy" : { },
-            "webDriverByString" : "By.xpath(\"/HTML[1]/BODY/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]\")"
+            "webDriverByString" : "By.xpath(\"/HTML[1]/BODY/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]\")"
           },
           "inputValues" : [ {
-            "value" : "RLM card description",
+            "value" : "12345678",
             "checked" : true
           } ],
           "eventable" : null
         },
-        "id board_name" : {
+        "id list_name" : {
           "type" : "TEXT",
           "identification" : {
             "how" : "id",
-            "value" : "board_name",
+            "value" : "list_name",
             "webDriverBy" : { },
-            "webDriverByString" : "By.id(\"board_name\")"
+            "webDriverByString" : "By.id(\"list_name\")"
           },
           "inputValues" : [ {
-            "value" : "TestCeption Board 1",
+            "value" : "RLM List 3",
             "checked" : true
           }, {
-            "value" : "TestCeption Board 2",
+            "value" : "RLM List 2",
             "checked" : true
           }, {
-            "value" : "TestCeption Board 3",
+            "value" : "RLM List 1",
+            "checked" : true
+          } ],
+          "eventable" : null
+        },
+        "xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]" : {
+          "type" : "EMAIL",
+          "identification" : {
+            "how" : "xpath",
+            "value" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]",
+            "webDriverBy" : { },
+            "webDriverByString" : "By.xpath(\"/HTML[1]/BODY/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]\")"
+          },
+          "inputValues" : [ {
+            "value" : "john@phoenix-trello.com",
             "checked" : true
           } ],
           "eventable" : null
@@ -826,6 +812,20 @@
           },
           "inputValues" : [ {
             "value" : "RLM Card Updated",
+            "checked" : true
+          } ],
+          "eventable" : null
+        },
+        "xpath /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]" : {
+          "type" : "TEXTAREA",
+          "identification" : {
+            "how" : "xpath",
+            "value" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]",
+            "webDriverBy" : { },
+            "webDriverByString" : "By.xpath(\"/HTML[1]/BODY/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]\")"
+          },
+          "inputValues" : [ {
+            "value" : "RLM card description",
             "checked" : true
           } ],
           "eventable" : null

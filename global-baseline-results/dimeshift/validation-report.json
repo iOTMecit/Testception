@@ -1,0 +1,109 @@
+{
+  "raw_scenario_count": 7,
+  "budgeted_scenario_count": 7,
+  "valid_scenario_count": 4,
+  "complete_valid_scenario_count": 2,
+  "truncated_valid_scenario_count": 2,
+  "rejected_scenario_count": 3,
+  "rejection_reasons": {
+    "FIRST_ACTION_STATE_ID_MISMATCH": 1,
+    "UNREACHABLE_ENTRY_STATE": 2
+  },
+  "truncation_reasons": {
+    "DOM_ONLY_CLICK_UNKNOWN_TARGET": 2
+  },
+  "entry_prefix_edges_inserted_total": 5,
+  "scenarios": [
+    {
+      "scenario_index": 0,
+      "scenario_name": "Demo Signup",
+      "declared_start_state": "index.html",
+      "valid": false,
+      "truncated": false,
+      "reason": "FIRST_ACTION_STATE_ID_MISMATCH",
+      "validated_actions": 0,
+      "llm_actions_executed": 0,
+      "entry_prefix_edges_inserted": 0,
+      "entry_state": "",
+      "final_known_state": "index.html"
+    },
+    {
+      "scenario_index": 1,
+      "scenario_name": "Register New User",
+      "declared_start_state": "index.html",
+      "valid": true,
+      "truncated": true,
+      "reason": "TRUNCATED_DOM_ONLY_CLICK_UNKNOWN_TARGET",
+      "validated_actions": 2,
+      "llm_actions_executed": 1,
+      "entry_prefix_edges_inserted": 1,
+      "entry_state": "state5.html",
+      "final_known_state": "state5.html"
+    },
+    {
+      "scenario_index": 2,
+      "scenario_name": "Login Existing User",
+      "declared_start_state": "index.html",
+      "valid": true,
+      "truncated": false,
+      "reason": "VALID",
+      "validated_actions": 4,
+      "llm_actions_executed": 3,
+      "entry_prefix_edges_inserted": 1,
+      "entry_state": "state6.html",
+      "final_known_state": "state6.html"
+    },
+    {
+      "scenario_index": 3,
+      "scenario_name": "Add Wallet",
+      "declared_start_state": "index.html",
+      "valid": true,
+      "truncated": true,
+      "reason": "TRUNCATED_DOM_ONLY_CLICK_UNKNOWN_TARGET",
+      "validated_actions": 6,
+      "llm_actions_executed": 1,
+      "entry_prefix_edges_inserted": 2,
+      "entry_state": "state13.html",
+      "final_known_state": "state13.html"
+    },
+    {
+      "scenario_index": 4,
+      "scenario_name": "Add Transaction",
+      "declared_start_state": "index.html",
+      "valid": false,
+      "truncated": false,
+      "reason": "UNREACHABLE_ENTRY_STATE",
+      "validated_actions": 0,
+      "llm_actions_executed": 0,
+      "entry_prefix_edges_inserted": 0,
+      "entry_state": "state49.html",
+      "final_known_state": "index.html"
+    },
+    {
+      "scenario_index": 5,
+      "scenario_name": "Set Goal",
+      "declared_start_state": "index.html",
+      "valid": false,
+      "truncated": false,
+      "reason": "UNREACHABLE_ENTRY_STATE",
+      "validated_actions": 0,
+      "llm_actions_executed": 0,
+      "entry_prefix_edges_inserted": 0,
+      "entry_state": "state52.html",
+      "final_known_state": "index.html"
+    },
+    {
+      "scenario_index": 6,
+      "scenario_name": "Negative Validation on Registration",
+      "declared_start_state": "index.html",
+      "valid": true,
+      "truncated": false,
+      "reason": "VALID",
+      "validated_actions": 5,
+      "llm_actions_executed": 4,
+      "entry_prefix_edges_inserted": 1,
+      "entry_state": "state5.html",
+      "final_known_state": "state5.html"
+    }
+  ]
+}

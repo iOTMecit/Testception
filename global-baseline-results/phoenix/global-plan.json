@@ -1,0 +1,229 @@
+{
+  "scenario_reason": "Complete test suite for Phoenix application covering public account creation and authenticated board/card flows.",
+  "scenarios": [
+    {
+      "scenario_name": "Public Account Creation Flow",
+      "scenario_reason": "Testing the public account creation flow.",
+      "start_state": "index.html",
+      "actions": [
+        {
+          "state_name": "index.html",
+          "selected_id": "g0_el_3",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        },
+        {
+          "state_name": "state2.html",
+          "selected_id": "g21_el_5",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "Alice"
+        },
+        {
+          "state_name": "state2.html",
+          "selected_id": "g21_el_5",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "QA Test Event"
+        },
+        {
+          "state_name": "state2.html",
+          "selected_id": "g21_el_5",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "john@phoenix-trello.com"
+        },
+        {
+          "state_name": "state2.html",
+          "selected_id": "g21_el_5",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "12345678"
+        },
+        {
+          "state_name": "state2.html",
+          "selected_id": "g21_el_5",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "12345678"
+        },
+        {
+          "state_name": "state2.html",
+          "selected_id": "g21_el_6",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        }
+      ]
+    },
+    {
+      "scenario_name": "Authenticated Login Flow",
+      "scenario_reason": "Testing the login flow for authenticated users.",
+      "start_state": "index.html",
+      "actions": [
+        {
+          "state_name": "index.html",
+          "selected_id": "g0_el_1",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "12345678"
+        },
+        {
+          "state_name": "index.html",
+          "selected_id": "g0_el_2",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        }
+      ]
+    },
+    {
+      "scenario_name": "Create New Board Flow",
+      "scenario_reason": "Testing the creation of a new board after login.",
+      "start_state": "state2.html",
+      "actions": [
+        {
+          "state_name": "state2.html",
+          "selected_id": "g13_el_4",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        },
+        {
+          "state_name": "state3.html",
+          "selected_id": "g19_el_4",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "QA Test Event"
+        },
+        {
+          "state_name": "state3.html",
+          "selected_id": "g19_el_5",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        }
+      ]
+    },
+    {
+      "scenario_name": "Add New List Flow",
+      "scenario_reason": "Testing adding a new list to the created board.",
+      "start_state": "state4.html",
+      "actions": [
+        {
+          "state_name": "state4.html",
+          "selected_id": "g20_el_4",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        },
+        {
+          "state_name": "state5.html",
+          "selected_id": "g21_el_5",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "QA Test Event"
+        },
+        {
+          "state_name": "state5.html",
+          "selected_id": "g21_el_6",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        }
+      ]
+    },
+    {
+      "scenario_name": "Add New Card Flow",
+      "scenario_reason": "Testing adding a new card to the created list.",
+      "start_state": "state6.html",
+      "actions": [
+        {
+          "state_name": "state6.html",
+          "selected_id": "g25_el_5",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        },
+        {
+          "state_name": "state8.html",
+          "selected_id": "g28_el_5",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "QA Test Event"
+        },
+        {
+          "state_name": "state8.html",
+          "selected_id": "g28_el_6",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        }
+      ]
+    },
+    {
+      "scenario_name": "Edit Card Flow",
+      "scenario_reason": "Testing editing a card after it has been created.",
+      "start_state": "state9.html",
+      "actions": [
+        {
+          "state_name": "state9.html",
+          "selected_id": "g31_el_5",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        },
+        {
+          "state_name": "state10.html",
+          "selected_id": "g5_el_10",
+          "robust_xpath": "",
+          "action": "input",
+          "input_value": "Updated Card Title"
+        },
+        {
+          "state_name": "state10.html",
+          "selected_id": "g5_el_12",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        }
+      ]
+    },
+    {
+      "scenario_name": "Delete Card Flow",
+      "scenario_reason": "Testing deleting a card.",
+      "start_state": "state10.html",
+      "actions": [
+        {
+          "state_name": "state10.html",
+          "selected_id": "g5_el_9",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        }
+      ]
+    },
+    {
+      "scenario_name": "Negative Validation Flow",
+      "scenario_reason": "Testing invalid input during board creation.",
+      "start_state": "state2.html",
+      "actions": [
+        {
+          "state_name": "state2.html",
+          "selected_id": "g13_el_4",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        },
+        {
+          "state_name": "state3.html",
+          "selected_id": "g19_el_5",
+          "robust_xpath": "",
+          "action": "click",
+          "input_value": ""
+        }
+      ]
+    }
+  ]
+}

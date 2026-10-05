@@ -1,0 +1,573 @@
+{
+  "metric": "source_map_mapped_application_line_coverage",
+  "primaryMetric": true,
+  "scriptUrl": "http://localhost:3000/main.js",
+  "mappedSourceFiles": 93,
+  "mappedLines": 1296,
+  "coveredLines": 996,
+  "coveragePercent": 76.851852,
+  "generatedApplicationKnownBytes": 173733,
+  "generatedApplicationCoveredBytes": 158087,
+  "generatedApplicationByteCoveragePercent": 90.994227,
+  "lineCoverageSemantics": "A mapped original line is covered when at least one generated source-map segment for that line intersects a covered V8 detailed range. The denominator contains application-owned original lines represented by known generated ranges.",
+  "files": [
+    {
+      "source": "src/$_lazy_route_resource lazy namespace object",
+      "mappedLines": 13,
+      "coveredLines": 0,
+      "coveragePercent": 0.0
+    },
+    {
+      "source": "src/app/app-routing.module.ts",
+      "mappedLines": 13,
+      "coveredLines": 13,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/app.component.css",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/app.component.html",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/app.component.ts",
+      "mappedLines": 7,
+      "coveredLines": 7,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/app.module.ts",
+      "mappedLines": 27,
+      "coveredLines": 27,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/error.service.ts",
+      "mappedLines": 26,
+      "coveredLines": 22,
+      "coveragePercent": 84.615385
+    },
+    {
+      "source": "src/app/owners/owner-add/owner-add.component.css",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/owners/owner-add/owner-add.component.html",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/owners/owner-add/owner-add.component.ts",
+      "mappedLines": 25,
+      "coveredLines": 25,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/owners/owner-detail/owner-detail.component.css",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/owners/owner-detail/owner-detail.component.html",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/owners/owner-detail/owner-detail.component.ts",
+      "mappedLines": 25,
+      "coveredLines": 16,
+      "coveragePercent": 64.0
+    },
+    {
+      "source": "src/app/owners/owner-edit/owner-edit.component.css",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/owners/owner-edit/owner-edit.component.html",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/owners/owner-edit/owner-edit.component.ts",
+      "mappedLines": 27,
+      "coveredLines": 14,
+      "coveragePercent": 51.851852
+    },
+    {
+      "source": "src/app/owners/owner-list/owner-list.component.css",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/owners/owner-list/owner-list.component.html",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/owners/owner-list/owner-list.component.ts",
+      "mappedLines": 20,
+      "coveredLines": 18,
+      "coveragePercent": 90.0
+    },
+    {
+      "source": "src/app/owners/owner.service.ts",
+      "mappedLines": 39,
+      "coveredLines": 27,
+      "coveragePercent": 69.230769
+    },
+    {
+      "source": "src/app/owners/owners-routing.module.ts",
+      "mappedLines": 15,
+      "coveredLines": 15,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/owners/owners.module.ts",
+      "mappedLines": 19,
+      "coveredLines": 19,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/parts/page-not-found/page-not-found.component.css",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/parts/page-not-found/page-not-found.component.html",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/parts/page-not-found/page-not-found.component.ts",
+      "mappedLines": 11,
+      "coveredLines": 9,
+      "coveragePercent": 81.818182
+    },
+    {
+      "source": "src/app/parts/parts.module.ts",
+      "mappedLines": 17,
+      "coveredLines": 17,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/parts/welcome/welcome.component.css",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/parts/welcome/welcome.component.html",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/parts/welcome/welcome.component.ts",
+      "mappedLines": 11,
+      "coveredLines": 11,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/pets/pet-add/pet-add.component.css",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/pets/pet-add/pet-add.component.html",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/pets/pet-add/pet-add.component.ts",
+      "mappedLines": 43,
+      "coveredLines": 16,
+      "coveragePercent": 37.209302
+    },
+    {
+      "source": "src/app/pets/pet-edit/pet-edit.component.css",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/pets/pet-edit/pet-edit.component.html",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/pets/pet-edit/pet-edit.component.ts",
+      "mappedLines": 40,
+      "coveredLines": 15,
+      "coveragePercent": 37.5
+    },
+    {
+      "source": "src/app/pets/pet-list/pet-list.component.css",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/pets/pet-list/pet-list.component.html",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/pets/pet-list/pet-list.component.ts",
+      "mappedLines": 28,
+      "coveredLines": 17,
+      "coveragePercent": 60.714286
+    },
+    {
+      "source": "src/app/pets/pet.service.ts",
+      "mappedLines": 39,
+      "coveredLines": 16,
+      "coveragePercent": 41.025641
+    },
+    {
+      "source": "src/app/pets/pets-routing.module.ts",
+      "mappedLines": 22,
+      "coveredLines": 22,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/pets/pets.module.ts",
+      "mappedLines": 39,
+      "coveredLines": 39,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/pettypes/pettype-add/pettype-add.component.css",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/pettypes/pettype-add/pettype-add.component.html",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/pettypes/pettype-add/pettype-add.component.ts",
+      "mappedLines": 21,
+      "coveredLines": 21,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/pettypes/pettype-edit/pettype-edit.component.css",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/pettypes/pettype-edit/pettype-edit.component.html",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/pettypes/pettype-edit/pettype-edit.component.ts",
+      "mappedLines": 27,
+      "coveredLines": 27,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/pettypes/pettype-list/pettype-list.component.css",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/pettypes/pettype-list/pettype-list.component.html",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/pettypes/pettype-list/pettype-list.component.ts",
+      "mappedLines": 36,
+      "coveredLines": 36,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/pettypes/pettype.service.ts",
+      "mappedLines": 39,
+      "coveredLines": 39,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/pettypes/pettypes-routing.module.ts",
+      "mappedLines": 13,
+      "coveredLines": 13,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/pettypes/pettypes.module.ts",
+      "mappedLines": 19,
+      "coveredLines": 19,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/specialties/spec-resolver.ts",
+      "mappedLines": 9,
+      "coveredLines": 8,
+      "coveragePercent": 88.888889
+    },
+    {
+      "source": "src/app/specialties/specialties-routing.module.ts",
+      "mappedLines": 14,
+      "coveredLines": 14,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/specialties/specialties.module.ts",
+      "mappedLines": 20,
+      "coveredLines": 20,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/specialties/specialty-add/specialty-add.component.css",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/specialties/specialty-add/specialty-add.component.html",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/specialties/specialty-add/specialty-add.component.ts",
+      "mappedLines": 24,
+      "coveredLines": 24,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/specialties/specialty-edit/specialty-edit.component.css",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/specialties/specialty-edit/specialty-edit.component.html",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/specialties/specialty-edit/specialty-edit.component.ts",
+      "mappedLines": 27,
+      "coveredLines": 27,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/specialties/specialty-list/specialty-list.component.css",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/specialties/specialty-list/specialty-list.component.html",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/specialties/specialty-list/specialty-list.component.ts",
+      "mappedLines": 37,
+      "coveredLines": 37,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/specialties/specialty.service.ts",
+      "mappedLines": 39,
+      "coveredLines": 39,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/vets/vet-add/vet-add.component.css",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/vets/vet-add/vet-add.component.html",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/vets/vet-add/vet-add.component.ts",
+      "mappedLines": 34,
+      "coveredLines": 22,
+      "coveragePercent": 64.705882
+    },
+    {
+      "source": "src/app/vets/vet-edit/vet-edit.component.css",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/vets/vet-edit/vet-edit.component.html",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/vets/vet-edit/vet-edit.component.ts",
+      "mappedLines": 52,
+      "coveredLines": 21,
+      "coveragePercent": 40.384615
+    },
+    {
+      "source": "src/app/vets/vet-list/vet-list.component.css",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/vets/vet-list/vet-list.component.html",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/vets/vet-list/vet-list.component.ts",
+      "mappedLines": 32,
+      "coveredLines": 23,
+      "coveragePercent": 71.875
+    },
+    {
+      "source": "src/app/vets/vet-resolver.ts",
+      "mappedLines": 10,
+      "coveredLines": 9,
+      "coveragePercent": 90.0
+    },
+    {
+      "source": "src/app/vets/vet.service.ts",
+      "mappedLines": 39,
+      "coveredLines": 23,
+      "coveragePercent": 58.974359
+    },
+    {
+      "source": "src/app/vets/vets-routing.module.ts",
+      "mappedLines": 13,
+      "coveredLines": 13,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/vets/vets.module.ts",
+      "mappedLines": 24,
+      "coveredLines": 24,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/visits/visit-add/visit-add.component.css",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/visits/visit-add/visit-add.component.html",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/visits/visit-add/visit-add.component.ts",
+      "mappedLines": 43,
+      "coveredLines": 14,
+      "coveragePercent": 32.55814
+    },
+    {
+      "source": "src/app/visits/visit-edit/visit-edit.component.css",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/visits/visit-edit/visit-edit.component.html",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/visits/visit-edit/visit-edit.component.ts",
+      "mappedLines": 37,
+      "coveredLines": 14,
+      "coveragePercent": 37.837838
+    },
+    {
+      "source": "src/app/visits/visit-list/visit-list.component.css",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/visits/visit-list/visit-list.component.html",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/visits/visit-list/visit-list.component.ts",
+      "mappedLines": 28,
+      "coveredLines": 15,
+      "coveragePercent": 53.571429
+    },
+    {
+      "source": "src/app/visits/visit.service.ts",
+      "mappedLines": 39,
+      "coveredLines": 16,
+      "coveragePercent": 41.025641
+    },
+    {
+      "source": "src/app/visits/visits-routing.module.ts",
+      "mappedLines": 16,
+      "coveredLines": 16,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/app/visits/visits.module.ts",
+      "mappedLines": 39,
+      "coveredLines": 39,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/environments/environment.ts",
+      "mappedLines": 9,
+      "coveredLines": 9,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "src/main.ts",
+      "mappedLines": 6,
+      "coveredLines": 5,
+      "coveragePercent": 83.333333
+    }
+  ]
+}

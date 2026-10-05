@@ -1,0 +1,134 @@
+{
+  "states" : {
+    "index" : {
+      "name" : "index",
+      "url" : "http://localhost:3000",
+      "candidateElements" : [ {
+        "top" : 16,
+        "left" : 15,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/DIV[1]/A[1]",
+        "width" : 229,
+        "height" : 46
+      }, {
+        "top" : 4,
+        "left" : 244,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[1]/A[1]",
+        "width" : 100,
+        "height" : 76
+      }, {
+        "top" : 4,
+        "left" : 344,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/A[1]",
+        "width" : 117,
+        "height" : 76
+      }, {
+        "top" : 4,
+        "left" : 461,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/A[1]",
+        "width" : 167,
+        "height" : 76
+      }, {
+        "top" : 4,
+        "left" : 628,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
+        "width" : 130,
+        "height" : 76
+      }, {
+        "top" : 4,
+        "left" : 758,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[5]/A[1]",
+        "width" : 143,
+        "height" : 76
+      }, {
+        "top" : 34,
+        "left" : 264,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[1]/A[1]/SPAN[1]",
+        "width" : 14,
+        "height" : 14
+      }, {
+        "top" : 34,
+        "left" : 278,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[1]/A[1]/SPAN[2]",
+        "width" : 46,
+        "height" : 16
+      }, {
+        "top" : 41,
+        "left" : 433,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/A[1]/SPAN[1]",
+        "width" : 8,
+        "height" : 4
+      }, {
+        "top" : 41,
+        "left" : 600,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/A[1]/SPAN[1]",
+        "width" : 8,
+        "height" : 4
+      }, {
+        "top" : 34,
+        "left" : 648,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[4]/A[1]/SPAN[1]",
+        "width" : 14,
+        "height" : 14
+      }, {
+        "top" : 34,
+        "left" : 662,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[4]/A[1]/SPAN[2]",
+        "width" : 76,
+        "height" : 16
+      }, {
+        "top" : 34,
+        "left" : 778,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[5]/A[1]/SPAN[1]",
+        "width" : 14,
+        "height" : 14
+      }, {
+        "top" : 34,
+        "left" : 792,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[5]/A[1]/SPAN[2]",
+        "width" : 89,
+        "height" : 16
+      } ],
+      "fanIn" : 0,
+      "fanOut" : 0,
+      "id" : 0,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1790801804932,
+      "nearestState" : "null"
+    }
+  },
+  "edges" : [ ],
+  "statistics" : {
+    "duration" : "9 minutes 55 seconds",
+    "crawlPaths" : 0,
+    "averageDomSize" : "359.642 kB",
+    "edges" : 0,
+    "startDate" : "2026-09-30 23:56:39 TRT",
+    "stateStats" : {
+      "leastFanOut" : {
+        "id" : "index",
+        "count" : 0
+      },
+      "leastFanIn" : {
+        "id" : "index",
+        "count" : 0
+      },
+      "mostFanOut" : {
+        "id" : "index",
+        "count" : 0
+      },
+      "mostFanIn" : {
+        "id" : "index",
+        "count" : 0
+      },
+      "totalNumberOfStates" : 1,
+      "urls" : {
+        "http://localhost:3000" : [ "index" ]
+      }
+    },
+    "failedEvents" : 0
+  },
+  "exitStatus" : "MAX_TIME"
+}

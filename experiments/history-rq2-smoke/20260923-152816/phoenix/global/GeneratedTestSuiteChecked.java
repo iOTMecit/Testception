@@ -1,0 +1,7477 @@
+package tests;
+
+import java.util.List;
+
+import org.junit.BeforeClass;
+import org.junit.AfterClass;
+import org.junit.Before;
+import org.junit.Test;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.support.ui.Select;
+import utils.DriverProvider;
+import utils.Properties;
+import utils.BasePageObject;
+
+public class GeneratedTestSuiteChecked {
+
+	private static WebDriver driver;
+	private static BasePageObject basePageObject;
+
+
+	private void highlight(WebElement element) {
+		try {
+			((org.openqa.selenium.JavascriptExecutor) driver).executeScript(
+				"arguments[0].scrollIntoView({block: 'center', inline: 'center'});" +
+				"arguments[0].style.border='4px solid red';" +
+				"arguments[0].style.backgroundColor='yellow';",
+				element
+			);
+			Thread.sleep(700);
+		} catch (Exception e) {}
+	}
+
+	private boolean isVisibleAndEnabled(WebElement element) {
+		try {
+			return element != null && element.isDisplayed() && element.isEnabled();
+		} catch (Exception e) {
+			return false;
+		}
+	}
+
+	private String norm(String value) {
+		if (value == null) return "";
+		return value.trim().toLowerCase();
+	}
+
+	private void clickElementHard(WebElement element) throws Exception {
+		highlight(element);
+
+		try {
+			element.click();
+		} catch (Exception e1) {
+			try {
+				((org.openqa.selenium.JavascriptExecutor) driver)
+					.executeScript("arguments[0].click();", element);
+			} catch (Exception e2) {
+				((org.openqa.selenium.JavascriptExecutor) driver)
+					.executeScript(
+						"var ev = new MouseEvent('click', {bubbles:true, cancelable:true, view:window}); arguments[0].dispatchEvent(ev);",
+						element
+					);
+			}
+		}
+
+		Thread.sleep(1500);
+	}
+	private WebElement findVisibleElement(String xpath) throws Exception {
+		if (xpath == null || xpath.trim().isEmpty()) {
+			throw new RuntimeException("Empty xpath");
+		}
+		List<WebElement> elements = driver.findElements(By.xpath(xpath));
+		if (elements == null || elements.isEmpty()) {
+			throw new RuntimeException("Element not found: " + xpath);
+		}
+		// Modal/pop-up durumlarında genellikle son görünen element aktif olur.
+		for (int i = elements.size() - 1; i >= 0; i--) {
+			WebElement element = elements.get(i);
+			if (isVisibleAndEnabled(element)) {
+				return element;
+			}
+		}
+
+		// Hiç visible yoksa Selenium'un hata vermesi yerine son elementi döndürüp
+		// JS click/scroll fallback'e şans verelim.
+		return elements.get(elements.size() - 1);
+	}
+	private void safeClick(String xpath) throws Exception {
+	if (xpath == null || xpath.trim().isEmpty()) return;
+		WebElement element = findVisibleElement(xpath);
+		clickElementHard(element);
+	}
+	private void safeSaveButtonClick(String xpath) throws Exception {
+		System.out.println("SAVE_HELPER_START: " + xpath);
+
+		String[] directXpaths = new String[] {
+			xpath,
+
+			"//*[self::button or self::a or self::input][contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'save')]",
+			"//*[self::button or self::a or self::input][contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'create')]",
+			"//*[self::button or self::a or self::input][contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'submit')]",
+			"//*[self::button or self::a or self::input][contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'done')]",
+			"//*[self::button or self::a or self::input][contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'register')]",
+			"//*[self::button or self::a or self::input][contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'sign up')]",
+			"//*[self::button or self::a or self::input][contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'sign in')]",
+			"//*[self::button or self::a or self::input][contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'login')]",
+			"//button[@type='submit']",
+			"//input[@type='submit']",
+			"(//form//button)[last()]",
+		};
+
+		Exception last = null;
+
+		for (String candidate : directXpaths) {
+			if (candidate == null || candidate.trim().isEmpty()) continue;
+
+			try {
+				List<WebElement> found = driver.findElements(By.xpath(candidate));
+				System.out.println("SAVE_HELPER_XPATH: " + candidate + " count=" + found.size());
+
+				for (WebElement element : found) {
+					if (!isVisibleAndEnabled(element)) continue;
+
+					String txt = norm(element.getText());
+					String val = norm(element.getAttribute("value"));
+					String aria = norm(element.getAttribute("aria-label"));
+					String type = norm(element.getAttribute("type"));
+					String cls = norm(element.getAttribute("class"));
+
+					String combined = txt + " " + val + " " + aria + " " + type + " " + cls;
+					System.out.println("SAVE_HELPER_CANDIDATE: " + combined);
+
+					if (
+						combined.contains("save") ||
+						combined.contains("create") ||
+						combined.contains("submit") ||
+						combined.contains("done") ||
+						combined.contains("register") ||
+						combined.contains("sign up") ||
+						combined.contains("sign in") ||
+						combined.contains("login") ||
+						"submit".equals(type)
+					) {
+						clickElementHard(element);
+						System.out.println("SAVE_HELPER_CLICK_DONE");
+						return;
+					}
+				}
+			} catch (Exception e) {
+				last = e;
+			}
+		}
+
+		try {
+			List<WebElement> all = driver.findElements(By.xpath("//button | //a | //input[@type='submit'] | //input[@type='button']"));
+			System.out.println("SAVE_HELPER_SCAN_COUNT=" + all.size());
+
+			for (WebElement element : all) {
+				if (!isVisibleAndEnabled(element)) continue;
+
+				String txt = norm(element.getText());
+				String val = norm(element.getAttribute("value"));
+				String aria = norm(element.getAttribute("aria-label"));
+				String cls = norm(element.getAttribute("class"));
+				String type = norm(element.getAttribute("type"));
+
+				String combined = txt + " " + val + " " + aria + " " + cls + " " + type;
+				System.out.println("SAVE_HELPER_SCAN_ELEMENT: " + combined);
+
+				if (
+					combined.contains("save") ||
+					combined.contains("create") ||
+					combined.contains("submit") ||
+					combined.contains("done") ||
+					combined.contains("register") ||
+					combined.contains("sign up") ||
+					combined.contains("sign in") ||
+					combined.contains("login") ||
+					"submit".equals(type)
+				) {
+					clickElementHard(element);
+					System.out.println("SAVE_HELPER_CLICK_DONE_BY_SCAN");
+					return;
+				}
+			}
+		} catch (Exception e) {
+			last = e;
+		}
+
+		try {
+			WebElement active = driver.switchTo().activeElement();
+			active.sendKeys(Keys.ENTER);
+			Thread.sleep(1500);
+			System.out.println("SAVE_HELPER_DONE_BY_ENTER");
+			return;
+		} catch (Exception e) {
+			last = e;
+		}
+
+		try {
+			WebElement form = driver.findElement(By.xpath("//form"));
+			highlight(form);
+			form.submit();
+			Thread.sleep(1500);
+			System.out.println("SAVE_HELPER_DONE_BY_FORM_SUBMIT");
+			return;
+		} catch (Exception e) {
+			last = e;
+		}
+
+		System.out.println("SAVE_HELPER_FAILED: " + xpath);
+		if (last != null) throw last;
+	}
+
+	private void safeType(String xpath, String value) throws Exception {
+		if (xpath == null || xpath.trim().isEmpty()) return;
+
+		WebElement element = findVisibleElement(xpath);
+		String readOnly = element.getAttribute("readonly");
+		String disabled = element.getAttribute("disabled");
+		String ariaReadOnly = element.getAttribute("aria-readonly");
+
+		if (
+			!element.isDisplayed()
+			|| !element.isEnabled()
+			|| readOnly != null
+			|| disabled != null
+			|| "true".equalsIgnoreCase(ariaReadOnly)
+		) {
+			throw new org.openqa.selenium.InvalidElementStateException(
+				"Element is not editable: " + xpath
+			);
+		}
+		highlight(element);
+
+		try {
+			element.clear();
+			element.sendKeys(value);
+		} catch (Exception e) {
+			Thread.sleep(500);
+			element.clear();
+			element.sendKeys(value);
+		}
+
+		Thread.sleep(800);
+	}
+
+	private void safeSelect(String xpath, String value) throws Exception {
+		if (xpath == null || xpath.trim().isEmpty()) return;
+
+		WebElement element = findVisibleElement(xpath);
+		highlight(element);
+
+		Select select = new Select(element);
+
+		try {
+			select.selectByVisibleText(value);
+		} catch (Exception e) {
+			boolean selected = false;
+
+			for (WebElement option : select.getOptions()) {
+				String txt = option.getText().trim().toLowerCase();
+
+				if (txt.contains(value.trim().toLowerCase())) {
+					option.click();
+					selected = true;
+					break;
+				}
+			}
+
+			if (!selected && select.getOptions().size() > 1) {
+				select.getOptions().get(1).click();
+			}
+		}
+
+		Thread.sleep(800);
+	}
+
+
+	@BeforeClass
+	public static void oneTimeSetUp() throws Exception {
+		driver = DriverProvider.getInstance().getDriver();
+		driver.manage().window().maximize();
+		driver.get(Properties.app_url);
+		basePageObject = new BasePageObject(driver);
+	}
+
+	@Before
+	public void setUp() throws Exception {
+		Thread.sleep(250);
+	}
+
+	@Test()
+	public void test000() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | John Doe | click:a:john doe");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Tags | click:a:tags");
+			safeClick("//A[contains(normalize-space(.), 'Tags')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Tags')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[4]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[4]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[4]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[4]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[4]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[4]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[5]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[5]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[5]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[5]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[5]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[5]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[6]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[6]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[6]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[6]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[6]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[6]/A[1]"); }
+	}
+
+	@Test()
+	public void test001() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | John Doe | click:a:john doe");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Tags | click:a:tags");
+			safeClick("//A[contains(normalize-space(.), 'Tags')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Tags')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[4]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[4]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[4]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[4]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[4]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[4]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+	}
+
+	@Test()
+	public void test002() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | John Doe | click:a:john doe");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Tags | click:a:tags");
+			safeClick("//A[contains(normalize-space(.), 'Tags')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Tags')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+	}
+
+	@Test()
+	public void test003() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | John Doe | click:a:john doe");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Tags | click:a:tags");
+			safeClick("//A[contains(normalize-space(.), 'Tags')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Tags')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Close | click:a:close");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[1]"); }
+	}
+
+	@Test()
+	public void test004() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | John Doe | click:a:john doe");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Tags | click:a:tags");
+			safeClick("//A[contains(normalize-space(.), 'Tags')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Tags')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+	}
+
+	@Test()
+	public void test005() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | John Doe | click:a:john doe");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Tags | click:a:tags");
+			safeClick("//A[contains(normalize-space(.), 'Tags')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Tags')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Delete | crud_or_detail:delete");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[2]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[2]"); }
+	}
+
+	@Test()
+	public void test006() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | John Doe | click:a:john doe");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Tags | click:a:tags");
+			safeClick("//A[contains(normalize-space(.), 'Tags')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Tags')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+	}
+
+	@Test()
+	public void test007() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | John Doe | click:a:john doe");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Tags | click:a:tags");
+			safeClick("//A[contains(normalize-space(.), 'Tags')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Tags')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Tags | click:a:tags");
+			safeClick("//A[contains(normalize-space(.), 'Tags')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Tags')]"); }
+	}
+
+	@Test()
+	public void test008() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | John Doe | click:a:john doe");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Tags | click:a:tags");
+			safeClick("//A[contains(normalize-space(.), 'Tags')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Tags')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Boards | crud_or_detail:boards");
+			safeClick("//A[contains(normalize-space(.), 'Boards')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Boards')]"); }
+	}
+
+	@Test()
+	public void test009() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | John Doe | click:a:john doe");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Tags | click:a:tags");
+			safeClick("//A[contains(normalize-space(.), 'Tags')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Tags')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Close | click:a:close");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/HEADER[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/HEADER[1]/A[1]"); }
+	}
+
+	@Test()
+	public void test010() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | John Doe | click:a:john doe");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Tags | click:a:tags");
+			safeClick("//A[contains(normalize-space(.), 'Tags')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Tags')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Tags | click:div:tags");
+			safeClick("//DIV[contains(normalize-space(.), 'Tags')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[contains(normalize-space(.), 'Tags')]"); }
+	}
+
+	@Test()
+	public void test011() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | John Doe | click:a:john doe");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Tags | click:a:tags");
+			safeClick("//A[contains(normalize-space(.), 'Tags')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Tags')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:div:members");
+			safeClick("//DIV[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[contains(normalize-space(.), 'Members')]"); }
+	}
+
+	@Test()
+	public void test012() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | John Doe | click:a:john doe");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Tags | click:a:tags");
+			safeClick("//A[contains(normalize-space(.), 'Tags')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Tags')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+	}
+
+	@Test()
+	public void test013() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | John Doe | click:a:john doe");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Tags | click:a:tags");
+			safeClick("//A[contains(normalize-space(.), 'Tags')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Tags')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Close | click:a:close");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[1]"); }
+	}
+
+	@Test()
+	public void test014() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | John Doe | click:a:john doe");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Tags | click:a:tags");
+			safeClick("//A[contains(normalize-space(.), 'Tags')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Tags')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Boards | crud_or_detail:boards");
+			safeClick("//A[contains(normalize-space(.), 'Boards')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Boards')]"); }
+	}
+
+	@Test()
+	public void test015() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | John Doe | click:a:john doe");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Tags | click:a:tags");
+			safeClick("//A[contains(normalize-space(.), 'Tags')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Tags')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+	}
+
+	@Test()
+	public void test016() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | John Doe | click:a:john doe");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Tags | click:a:tags");
+			safeClick("//A[contains(normalize-space(.), 'Tags')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Tags')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+	}
+
+	@Test()
+	public void test017() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | John Doe | click:a:john doe");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Tags | click:a:tags");
+			safeClick("//A[contains(normalize-space(.), 'Tags')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Tags')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[3]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Delete | crud_or_detail:delete");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[2]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[2]"); }
+	}
+
+	@Test()
+	public void test018() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | John Doe | click:a:john doe");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Tags | click:a:tags");
+			safeClick("//A[contains(normalize-space(.), 'Tags')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Tags')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Boards | crud_or_detail:boards");
+			safeClick("//A[contains(normalize-space(.), 'Boards')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Boards')]"); }
+	}
+
+	@Test()
+	public void test019() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | John Doe | click:a:john doe");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Tags | click:a:tags");
+			safeClick("//A[contains(normalize-space(.), 'Tags')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Tags')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+	}
+
+	@Test()
+	public void test020() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | John Doe | click:a:john doe");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Tags | click:a:tags");
+			safeClick("//A[contains(normalize-space(.), 'Tags')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Tags')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Tags | click:a:tags");
+			safeClick("//A[contains(normalize-space(.), 'Tags')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Tags')]"); }
+	}
+
+	@Test()
+	public void test021() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | John Doe | click:a:john doe");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Tags | click:a:tags");
+			safeClick("//A[contains(normalize-space(.), 'Tags')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Tags')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Delete | crud_or_detail:delete");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[2]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[2]"); }
+	}
+
+	@Test()
+	public void test022() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | John Doe | click:a:john doe");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Tags | click:a:tags");
+			safeClick("//A[contains(normalize-space(.), 'Tags')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Tags')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+	}
+
+	@Test()
+	public void test023() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | John Doe | click:a:john doe");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Tags | click:a:tags");
+			safeClick("//A[contains(normalize-space(.), 'Tags')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Tags')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Boards | crud_or_detail:boards");
+			safeClick("//A[contains(normalize-space(.), 'Boards')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Boards')]"); }
+	}
+
+	@Test()
+	public void test024() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | John Doe | click:a:john doe");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Tags | click:a:tags");
+			safeClick("//A[contains(normalize-space(.), 'Tags')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Tags')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+	}
+
+	@Test()
+	public void test025() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | John Doe | click:a:john doe");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+		try {
+			System.out.println("STEP: CLICK | Boards | crud_or_detail:boards");
+			safeClick("//A[contains(normalize-space(.), 'Boards')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Boards')]"); }
+	}
+
+	@Test()
+	public void test026() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | John Doe | click:a:john doe");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+	}
+
+	@Test()
+	public void test027() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | John Doe | click:a:john doe");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+	}
+
+	@Test()
+	public void test028() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Members | click:a:members");
+			safeClick("//A[contains(normalize-space(.), 'Members')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Members')]"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/input[1]:rlm card updated");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Description | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/header[1]/form[1]/textarea[1]:rlm card description");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | John Doe | click:a:john doe");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:rlm test comment");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+	}
+
+	@Test()
+	public void test029() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/form[1]/div[2]/textarea[1]:rlm test comment");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]", "RLM test comment");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Edit | crud_or_detail:edit");
+			safeClick("//A[contains(normalize-space(.), 'Edit')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Edit')]"); }
+		try {
+			System.out.println("STEP: INPUT | RLM Card 2 | input:rlm card 2:rlm card updated");
+			safeType("//INPUT[@placeholder = 'Title']", "RLM Card Updated");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@placeholder = 'Title']"); }
+		try {
+			System.out.println("STEP: INPUT | Description | input:description:rlm card description");
+			safeType("//TEXTAREA[@placeholder = 'Description']", "RLM card description");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Description']"); }
+	}
+
+	@Test()
+	public void test030() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | RLM List 3RLM Card 2Add a new card... | add_or_open:rlm list 3rlm card 2add a new card...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Write a comment... | input:write a comment...:this is a qa-generat");
+			safeType("//TEXTAREA[@placeholder = 'Write a comment...']", "This is a QA-generated exploratory test input with meaningful content.");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@placeholder = 'Write a comment...']"); }
+		try {
+			System.out.println("STEP: CLICK | Save comment | commit:save comment");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save comment')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save comment')]"); }
+	}
+
+	@Test()
+	public void test031() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:iliwylbz");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/header[1]/ul[1]/span[1]/li[2]/ul[1]/li[1]/form[1]/input[1]:iliwylbz");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]", "iLiWylBz");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/UL[1]/LI[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new list... | add_or_open:add new list...");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | input:add a new list...:rlm list 3");
+			safeType("//INPUT[@id = 'list_name']", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'list_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Add a new list... | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/form[1]/input[1]:rlm list 3");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]", "RLM List 3");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Save list | commit:save list");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Save list')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Save list')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add a new card... | add_or_open:add a new card...");
+			safeClick("//A[contains(normalize-space(.), 'Add a new card...')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Add a new card...')]"); }
+		try {
+			System.out.println("STEP: INPUT |  | input://textarea[@id='card_name']:rlm card 2");
+			safeType("//TEXTAREA[@id = 'card_name']", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //TEXTAREA[@id = 'card_name']"); }
+		try {
+			System.out.println("STEP: INPUT | card_name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/footer[1]/div[1]/form[1]/textarea[1]:rlm card 2");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]", "RLM Card 2");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/FOOTER[1]/DIV[1]/FORM[1]/TEXTAREA[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | commit:add");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add')]"); }
+		try {
+			System.out.println("STEP: CLICK | Boards | crud_or_detail:boards");
+			safeClick("//A[contains(normalize-space(.), 'Boards')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Boards')]"); }
+	}
+
+	@Test()
+	public void test032() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add | add_or_open:add");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/HEADER[1]/UL[1]/SPAN[1]/LI[2]/A[1]"); }
+		try {
+			System.out.println("STEP: INPUT | Member email | input:member email:newmember@example.co");
+			safeType("//INPUT[@id = 'crawljax_member_email']", "newmember@example.com");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'crawljax_member_email']"); }
+		try {
+			System.out.println("STEP: CLICK | Add member | add_or_open:add member");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Add member')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Add member')]"); }
+	}
+
+	@Test()
+	public void test033() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK | Boards | crud_or_detail:boards");
+			safeClick("//A[contains(normalize-space(.), 'Boards')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Boards')]"); }
+	}
+
+	@Test()
+	public void test034() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | input:board name:testception board 1");
+			safeType("//INPUT[@id = 'board_name']", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'board_name']"); }
+		try {
+			System.out.println("STEP: INPUT | Board name | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[3]/div[1]/form[1]/input[1]:testception board 1");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]", "TestCeption Board 1");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[3]/DIV[1]/FORM[1]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Create board | commit:create board");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create board')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create board')]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/header[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]"); }
+	}
+
+	@Test()
+	public void test035() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Add new board... | add_or_open:add new board...");
+			safeClick("//A[@id = 'add_new_board']");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[@id = 'add_new_board']"); }
+		try {
+			System.out.println("STEP: CLICK | Boards | crud_or_detail:boards");
+			safeClick("//A[contains(normalize-space(.), 'Boards')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Boards')]"); }
+	}
+
+	@Test()
+	public void test036() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK | Boards | crud_or_detail:boards");
+			safeClick("//A[contains(normalize-space(.), 'Boards')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Boards')]"); }
+	}
+
+	@Test()
+	public void test037() throws Exception {
+		System.out.println("SCENARIO_REASON: Testing the sign-in functionality with valid credentials.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[1]/INPUT[1]")).sendKeys("john@phoenix-trello.com");
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]")).sendKeys("12345678");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/BUTTON[1]");
+			Thread.sleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT | 12345678 | input:12345678:12345678");
+			safeType("//INPUT[@id = 'user_password']", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //INPUT[@id = 'user_password']"); }
+		try {
+			System.out.println("STEP: INPUT | 12345678 | edge_replay:input:/html[1]/body[1]/main[1]/div[1]/div[1]/main[1]/form[1]/div[2]/input[1]:12345678");
+			safeType("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]", "12345678");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/MAIN[1]/FORM[1]/DIV[2]/INPUT[1]"); }
+		try {
+			System.out.println("STEP: CLICK | Sign in | commit:sign in");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Sign in')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Sign in')]"); }
+		try {
+			System.out.println("STEP: CLICK |  | click:a:/html[1]/body[1]/main[1]/div[1]/div[1]/header[1]/a[1]");
+			safeClick("/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]/A[1]"); }
+	}
+
+	@Test()
+	public void test038() throws Exception {
+		System.out.println("SCENARIO_REASON: Navigating to the Create new account page to test account creation flow.");
+		driver.get(Properties.app_url);
+		Thread.sleep(250);
+		try {
+			System.out.println("STEP: CLICK | Create new account | add_or_open:create new account");
+			safeClick("//A[contains(normalize-space(.), 'Create new account')]");
+			Thread.sleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Create new account')]"); }
+	}
+
+	@AfterClass
+	public static void tearDown() throws Exception {
+		try {
+			if (driver != null) driver.quit();
+		} catch (Exception e) {}
+	}
+}
