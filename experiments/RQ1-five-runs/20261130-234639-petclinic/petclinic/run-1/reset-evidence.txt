@@ -1,0 +1,8 @@
+reset_started_at=2026-11-30T23:46:39+03:00
+reset_scope=petclinic_containers_only
+note=Container removal is NOT proof that an external or named-volume DB was reset.
+containers_before:
+no Petclinic containers found
+container_cleanup_status=PASS
+database_reset_verification=UNVERIFIED
+reset_completed_at=2026-11-30T23:46:39+03:00

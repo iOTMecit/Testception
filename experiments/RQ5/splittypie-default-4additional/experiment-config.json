@@ -1,0 +1,22 @@
+{
+  "label": "splittypie-default-4additional",
+  "app": "splittypie",
+  "repeats_planned": 4,
+  "timestamp_created": "2026-11-13T18:59:44.919424+00:00",
+  "mode": "full",
+  "reuse_crawl": true,
+  "fast": true,
+  "progress": true,
+  "headless": true,
+  "docker_cleanup": "remove_all_containers_before_each_repeat",
+  "model": "openrouter/openai/gpt-4o-mini",
+  "history_mode": "NOHISTORY",
+  "worker_max_tokens": "2200",
+  "state_iterations": "20",
+  "max_depth": "0",
+  "worker_sha256": "687729323bcfd015bfedf3b5c9452ce792f2ddbe69c4b3109d9192f5d16a0f5e",
+  "mentor_sha256": "91038c4e3b737cea93e352b2522be48228bd42b986ea18faca0281bc9ef5c2fa",
+  "runner_sha256": "73bcd78167e19fd4c2a187b1670e03ec2600451d7f4508f09737ba280851ef4f",
+  "crawl_sha256": "c424cddf1efba58922c48f7d7c109a55ee4725a7ab14d4beaa4b86a533d04566",
+  "note": "Four additional full runs reusing one fixed crawl. The prior standalone validation run is NOT included; add only after provenance verification."
+}

@@ -1,0 +1,6 @@
+application,variant,exit_code,llm_calls,prompt_tokens,completion_tokens,total_tokens,cost_usd,median_api_latency_seconds,llm_generation_hms,test_execution_hms,total_runner_hms,dante_compatible_pct,modern_application_pct,raw_bundle_pct,coverage_copy_status
+dimeshift,temp08-RETRY,0,540,3548067,145158,3693225,0.52206645,4.0537,00:51:39,01:53:39,02:45:36,35.4166,48.528571,49.390228,summary
+petclinic,temp08-RETRY,1,457,1958541,66726,2025267,0.29321835,2.7469,,,,,,,not-copied
+phoenix,temp08-RETRY,0,308,1660894,55838,1716732,0.2526657,3.1621,00:20:52,00:29:07,00:50:17,41.0536,55.153343,56.018514,summary
+retroboard,temp08-RETRY,1,190,2223765,45727,2269492,0.31032255,3.4401,,,,,,,not-copied
+splittypie,temp08-RETRY,0,28,,,,,4.3295,00:13:43,00:33:38,00:47:36,28.9229,39.158576,53.740574,summary

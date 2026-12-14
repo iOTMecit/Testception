@@ -1,0 +1,11 @@
+run=1
+pipeline_status=PASS
+pipeline_exit_code=0
+canonical_crawl_match=YES
+manifest_found=YES
+manifest_verification=PASS
+new_manifest_archive_dirs=1
+new_coverage_summary_found=YES
+database_reset_verification=UNVERIFIED
+started_at=2026-11-30T23:46:39+03:00
+finished_at=2026-12-01T01:15:35+03:00

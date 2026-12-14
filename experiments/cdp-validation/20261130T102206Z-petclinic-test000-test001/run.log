@@ -1,0 +1,64 @@
+Resetting application before dante-compatible coverage...
+Port app: 3000
+Port db: 3306
+Port tomcat: 9966
+Production: yes
+Container name: petclinic-selenium4
+07595d6b00692fa31d6ea569271b9e1142201b1540b20e6a1b8032f28fb436be
+2587fcaeecbdab093a56d9e01ccafc4b81c8472d43456277e7285221dcd8e85d
+Application readiness 1/36: HTTP 000
+Application readiness 2/36: HTTP 000
+Application readiness 3/36: HTTP 200
+============================================================
+Running dante-compatible coverage
+mode=dante
+include=^http://localhost:3000/(?:.*/)?main\.js(?:\?.*)?$
+============================================================
+[[1;34mINFO[m] Scanning for projects...
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m-------------< [0;36mcom.testception:petclinic-selenium4-suite[0;1m >--------------[m
+[[1;34mINFO[m] [1mBuilding petclinic-selenium4-suite 1.0-SNAPSHOT[m
+[[1;34mINFO[m]   from pom.xml
+[[1;34mINFO[m] [1m--------------------------------[ jar ]---------------------------------[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mresources:3.3.1:resources[m [1m(default-resources)[m @ [36mpetclinic-selenium4-suite[0;1m ---[m
+[[1;34mINFO[m] skip non existing resourceDirectory /home/mecit/workspace/Testception-github/dante/applications/petclinic/testsuite-petclinic-selenium4/src/main/resources
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mcompiler:3.13.0:compile[m [1m(default-compile)[m @ [36mpetclinic-selenium4-suite[0;1m ---[m
+[[1;34mINFO[m] No sources to compile
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mresources:3.3.1:testResources[m [1m(default-testResources)[m @ [36mpetclinic-selenium4-suite[0;1m ---[m
+[[1;34mINFO[m] skip non existing resourceDirectory /home/mecit/workspace/Testception-github/dante/applications/petclinic/testsuite-petclinic-selenium4/src/test/resources
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mcompiler:3.13.0:testCompile[m [1m(default-testCompile)[m @ [36mpetclinic-selenium4-suite[0;1m ---[m
+[[1;34mINFO[m] Nothing to compile - all classes are up to date.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32msurefire:3.5.4:test[m [1m(default-test)[m @ [36mpetclinic-selenium4-suite[0;1m ---[m
+[[1;34mINFO[m] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[[1;34mINFO[m] 
+[[1;34mINFO[m] -------------------------------------------------------
+[[1;34mINFO[m]  T E S T S
+[[1;34mINFO[m] -------------------------------------------------------
+[[1;34mINFO[m] Running tests.[1mGeneratedTestSuiteFiredTest[m
+Nov 30, 2026 1:22:44 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 154, returning the closest version; found: 150; Please update to a Selenium version that supports CDP version 154
+SELENIUM4_COVERAGE_STARTED | mode=DANTE | include=^http://localhost:3000/(?:.*/)?main\.js(?:\?.*)?$ | exclude=(?!) | output=/home/mecit/workspace/Testception-github/experiments/cdp-validation/20261130T102206Z-petclinic-test000-test001/coverage-data/petclinic/cdp-validation/dante-compatible-run
+SELENIUM4_BROWSER_RECYCLE_EVERY=1
+SELENIUM4_COVERAGE_TEST_START: tests.GeneratedTestSuiteFiredTest#test000
+SCENARIO_REASON: Exploring the Owners section to proceed with the business flow of adding a new owner.
+STEP: CLICK | Owners | crud_or_detail:owners
+STEP: CLICK | All | click:a:all
+STEP: CLICK | Add Owner | add_or_open:add owner
+STEP: INPUT | First Name | input:first name:rlmownerupdated
+STEP: INPUT | Last Name | input:last name:updated39003
+STEP: INPUT | Address | input:address:updated automation s
+STEP: INPUT | City | input:city:manisa
+STEP: INPUT | Telephone | input:telephone:5551234567
+STEP: INPUT | First Name | edge_replay:input:/html[1]/body[1]/app-root[1]/app-owner-add[1]/div[1]/div[1]/form[1]/div[2]/div[1]/input[1]:rlmownerupdated
+STEP: INPUT | Last Name | edge_replay:input:/html[1]/body[1]/app-root[1]/app-owner-add[1]/div[1]/div[1]/form[1]/div[3]/div[1]/input[1]:updated39003
+STEP: INPUT | Address | edge_replay:input:/html[1]/body[1]/app-root[1]/app-owner-add[1]/div[1]/div[1]/form[1]/div[4]/div[1]/input[1]:updated automation street
+STEP: INPUT | City | edge_replay:input:/html[1]/body[1]/app-root[1]/app-owner-add[1]/div[1]/div[1]/form[1]/div[5]/div[1]/input[1]:manisa
+STEP: INPUT | Telephone | edge_replay:input:/html[1]/body[1]/app-root[1]/app-owner-add[1]/div[1]/div[1]/form[1]/div[6]/div[1]/input[1]:5551234567
+STEP: CLICK | Add Owner | commit:add owner
+STEP: CLICK | RLMOwnerUpdated Updated39003 | crud_or_detail:rlmownerupdated updated39003
+STEP: CLICK | Edit Owner | crud_or_detail:edit owner

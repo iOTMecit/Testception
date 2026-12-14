@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/mecit/workspace/Testception-github/experiments/coverage-accumulation-split/rq1-repeat-04-20261116-090027/build_alc_timeline.py", line 556, in <module>
+    main()
+    ~~~~^^
+  File "/home/mecit/workspace/Testception-github/experiments/coverage-accumulation-split/rq1-repeat-04-20261116-090027/build_alc_timeline.py", line 450, in main
+    denominator, covered_from_snapshot = build_sourcemap_timeline(
+                                         ~~~~~~~~~~~~~~~~~~~~~~~~^
+        args, suite, modern, snapshots, test_rows
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/mecit/workspace/Testception-github/experiments/coverage-accumulation-split/rq1-repeat-04-20261116-090027/build_alc_timeline.py", line 313, in build_sourcemap_timeline
+    raise RuntimeError("Could not find 'Sourcemap :' in the full-run log.")
+RuntimeError: Could not find 'Sourcemap :' in the full-run log.

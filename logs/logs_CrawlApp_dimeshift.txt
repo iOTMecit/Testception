@@ -1,0 +1,201 @@
+Waiting 600000 before killing the crawler
+Setting up vertex of the index page
+Parsing the index for candidate elements
+Looking in state index for candidate elements
+Excluded element [A: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[2]/A[1]
+Excluded element [A: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[3]/A[1]
+Excluded element [A: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[1]
+Found new candidate element: A: class=btn btn-info btn-lg btn-logo href=/ xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]  with eventable condition null
+Found new candidate element: A: class=menu_category menu_category_home data-i18n=Home href=/ xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[1]/A[1]  with eventable condition null
+Found new candidate element: A: data-i18n=Register href=/user/registration xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[6]/A[1]  with eventable condition null
+Found new candidate element: A: class=signin_caller data-i18n=Sign In href=/user/signin xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[7]/A[1]  with eventable condition null
+Excluded element [BUTTON: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]
+Excluded element [INPUT: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/P[2]/INPUT[1]
+Excluded element [BUTTON: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]
+Excluded element [A: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[2]/A[1]
+Excluded element [A: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[3]/A[1]
+Excluded element [A: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[1]
+Excluded element [INPUT: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/P[2]/INPUT[1]
+Found 4 new candidate elements to analyze. Elements: [CandidateElement{identification=xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1], element=[A: null], formInputs=[], eventableCondition=null, relatedFrame=}, CandidateElement{identification=xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[1]/A[1], element=[A: null], formInputs=[], eventableCondition=null, relatedFrame=}, CandidateElement{identification=xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[6]/A[1], element=[A: null], formInputs=[], eventableCondition=null, relatedFrame=}, CandidateElement{identification=xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[7]/A[1], element=[A: null], formInputs=[], eventableCondition=null, relatedFrame=}]
+Go to url: http://localhost:3000
+Crawl through actions
+Event fired id: A: class=btn btn-info btn-lg btn-logo href=/ xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1] 
+Mark candidate element: A: class=btn btn-info btn-lg btn-logo href=/ xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]  as fired
+**** Fired candidate element: A: class=btn btn-info btn-lg btn-logo href=/ xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1] 
+**** Counter fired: 1
+State is Changed!
+The DOM has changed. Event added to the crawl path
+New DOM is a new state! crawl depth is now 1
+Parsing DOM of state state2 for candidate elements
+Looking in state state2 for candidate elements
+Excluded element [A: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[2]/A[1]
+Excluded element [A: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[3]/A[1]
+Excluded element [A: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[1]
+Found new candidate element: A: class=menu_category menu_category_home data-i18n=Home href=/ xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[1]/A[1]  with eventable condition null
+Found new candidate element: A: data-i18n=Register href=/user/registration xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[6]/A[1]  with eventable condition null
+Found new candidate element: A: class=signin_caller data-i18n=Sign In href=/user/signin xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[7]/A[1]  with eventable condition null
+Excluded element [BUTTON: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]
+Excluded element [INPUT: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/P[2]/INPUT[1]
+Excluded element [BUTTON: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]
+Excluded element [A: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[2]/A[1]
+Excluded element [A: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[3]/A[1]
+Excluded element [A: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[1]
+Excluded element [INPUT: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/P[2]/INPUT[1]
+Found 3 new candidate elements to analyze. Elements: [CandidateElement{identification=xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[1]/A[1], element=[A: null], formInputs=[], eventableCondition=null, relatedFrame=}, CandidateElement{identification=xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[6]/A[1], element=[A: null], formInputs=[], eventableCondition=null, relatedFrame=}, CandidateElement{identification=xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[7]/A[1], element=[A: null], formInputs=[], eventableCondition=null, relatedFrame=}]
+Event fired id: A: class=menu_category menu_category_home data-i18n=Home href=/ xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[1]/A[1] 
+Mark candidate element: A: class=menu_category menu_category_home data-i18n=Home href=/ xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[1]/A[1]  as fired
+**** Fired candidate element: A: class=menu_category menu_category_home data-i18n=Home href=/ xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[1]/A[1] 
+**** Counter fired: 2
+State is Changed!
+The DOM has changed. Event added to the crawl path
+New DOM is a clone state. Continuing in that state.
+Event fired id: A: class=menu_category menu_category_home data-i18n=Home href=/ xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[1]/A[1] 
+Mark candidate element: A: class=menu_category menu_category_home data-i18n=Home href=/ xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[1]/A[1]  as fired
+State not Changed!
+Dom unchanged
+Event fired id: A: data-i18n=Register href=/user/registration xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[6]/A[1] 
+Mark candidate element: A: data-i18n=Register href=/user/registration xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[6]/A[1]  as fired
+**** Fired candidate element: A: data-i18n=Register href=/user/registration xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[6]/A[1] 
+**** Counter fired: 3
+State is Changed!
+The DOM has changed. Event added to the crawl path
+New DOM is a new state! crawl depth is now 2
+Parsing DOM of state state5 for candidate elements
+Looking in state state5 for candidate elements
+Excluded element [A: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[2]/A[1]
+Excluded element [A: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[3]/A[1]
+Excluded element [A: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[1]
+Found new candidate element: A: class=signin_caller data-i18n=Sign In href=/user/signin xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[7]/A[1]  with eventable condition null
+Found new candidate element: A: class=btn btn-default btn-sm href=http://localhost:3000/user/signin xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[4]/DIV[1]/A[1]  with eventable condition null
+Excluded element [BUTTON: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]
+Found new candidate element: BUTTON: aria-hidden=true class=close data-dismiss=modal type=button xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]  with eventable condition null
+Excluded element [INPUT: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/P[2]/INPUT[1]
+Found new candidate element: INPUT: class=btn btn-primary pull-left data-loading-text=Registration... id=registration_modal_form_submit type=submit value=Sign Up xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[5]/INPUT[1]  with eventable condition EventableCondition [id=id1873653341, conditions=[], inXPath=//INPUT[@type='submit'], linkedInputFields=[]]
+Excluded element [BUTTON: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]
+Excluded element [A: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[2]/A[1]
+Excluded element [A: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[3]/A[1]
+Excluded element [A: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[1]
+Excluded element [INPUT: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/P[2]/INPUT[1]
+Found 4 new candidate elements to analyze. Elements: [CandidateElement{identification=xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[7]/A[1], element=[A: null], formInputs=[], eventableCondition=null, relatedFrame=}, CandidateElement{identification=xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[4]/DIV[1]/A[1], element=[A: null], formInputs=[], eventableCondition=null, relatedFrame=}, CandidateElement{identification=xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1], element=[BUTTON: null], formInputs=[], eventableCondition=null, relatedFrame=}, CandidateElement{identification=xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[5]/INPUT[1], element=[INPUT: null], formInputs=[], eventableCondition=EventableCondition [id=id1873653341, conditions=[], inXPath=//INPUT[@type='submit'], linkedInputFields=[]], relatedFrame=}]
+Event fired id: A: class=btn btn-default btn-sm href=http://localhost:3000/user/signin xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[4]/DIV[1]/A[1] 
+Mark candidate element: A: class=btn btn-default btn-sm href=http://localhost:3000/user/signin xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[4]/DIV[1]/A[1]  as fired
+**** Fired candidate element: A: class=btn btn-default btn-sm href=http://localhost:3000/user/signin xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[4]/DIV[1]/A[1] 
+**** Counter fired: 4
+State is Changed!
+The DOM has changed. Event added to the crawl path
+New DOM is a new state! crawl depth is now 3
+Parsing DOM of state state6 for candidate elements
+Looking in state state6 for candidate elements
+Excluded element [A: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[2]/A[1]
+Excluded element [A: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[3]/A[1]
+Excluded element [A: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[1]
+Found new candidate element: A: class=signin_caller data-i18n=Sign In href=/user/signin xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[7]/A[1]  with eventable condition null
+Found new candidate element: A: class=btn btn-default btn-sm href=http://localhost:3000/user/registration xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[3]/A[1]  with eventable condition null
+Found new candidate element: A: class=btn btn-default btn-sm href=http://localhost:3000/user/restore xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[3]/A[2]  with eventable condition null
+Excluded element [BUTTON: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]
+Found new candidate element: BUTTON: aria-hidden=true class=close data-dismiss=modal type=button xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]  with eventable condition null
+Excluded element [INPUT: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/P[2]/INPUT[1]
+Found new candidate element: INPUT: class=btn btn-primary pull-left data-loading-text=Signing in... id=signin_modal_form_submit type=submit value=Sign In xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[4]/INPUT[1]  with eventable condition EventableCondition [id=id1873653341, conditions=[], inXPath=//INPUT[@type='submit'], linkedInputFields=[]]
+Excluded element [BUTTON: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]
+Excluded element [A: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[2]/A[1]
+Excluded element [A: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[3]/A[1]
+Excluded element [A: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/A[1]
+Excluded element [INPUT: null] because not visible. Xpath: /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/P[2]/INPUT[1]
+Found 5 new candidate elements to analyze. Elements: [CandidateElement{identification=xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[7]/A[1], element=[A: null], formInputs=[], eventableCondition=null, relatedFrame=}, CandidateElement{identification=xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[3]/A[1], element=[A: null], formInputs=[], eventableCondition=null, relatedFrame=}, CandidateElement{identification=xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[3]/A[2], element=[A: null], formInputs=[], eventableCondition=null, relatedFrame=}, CandidateElement{identification=xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1], element=[BUTTON: null], formInputs=[], eventableCondition=null, relatedFrame=}, CandidateElement{identification=xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[4]/INPUT[1], element=[INPUT: null], formInputs=[], eventableCondition=EventableCondition [id=id1873653341, conditions=[], inXPath=//INPUT[@type='submit'], linkedInputFields=[]], relatedFrame=}]
+Event fired id: A: class=btn btn-default btn-sm href=http://localhost:3000/user/registration xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[3]/A[1] 
+Mark candidate element: A: class=btn btn-default btn-sm href=http://localhost:3000/user/registration xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[3]/A[1]  as fired
+**** Fired candidate element: A: class=btn btn-default btn-sm href=http://localhost:3000/user/registration xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[3]/A[1] 
+**** Counter fired: 5
+State not Changed!
+Dom unchanged
+Event fired id: A: class=btn btn-default btn-sm href=http://localhost:3000/user/restore xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[3]/A[2] 
+Mark candidate element: A: class=btn btn-default btn-sm href=http://localhost:3000/user/restore xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[3]/A[2]  as fired
+**** Fired candidate element: A: class=btn btn-default btn-sm href=http://localhost:3000/user/restore xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[3]/A[2] 
+**** Counter fired: 6
+State not Changed!
+Dom unchanged
+Event fired id: BUTTON: aria-hidden=true class=close data-dismiss=modal type=button xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1] 
+Mark candidate element: BUTTON: aria-hidden=true class=close data-dismiss=modal type=button xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]  as fired
+**** Fired candidate element: BUTTON: aria-hidden=true class=close data-dismiss=modal type=button xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1] 
+**** Counter fired: 7
+State not Changed!
+Dom unchanged
+All actions polled for state state6
+There are now 3 states with unfinished actions
+Event fired id: INPUT: class=btn btn-primary pull-left data-loading-text=Signing in... id=signin_modal_form_submit type=submit value=Sign In xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[4]/INPUT[1] 
+Mark candidate element: INPUT: class=btn btn-primary pull-left data-loading-text=Signing in... id=signin_modal_form_submit type=submit value=Sign In xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[4]/INPUT[1]  as fired
+**** Fired candidate element: INPUT: class=btn btn-primary pull-left data-loading-text=Signing in... id=signin_modal_form_submit type=submit value=Sign In xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[4]/INPUT[1] 
+**** Counter fired: 8
+State not Changed!
+Dom unchanged
+Task executed. Returning to queue polling
+Adding crawl path: [Eventable{eventType=click, identification=xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1], element=Element{node=[A: null], tag=A, text=$ dimeshift, attributes={class=btn btn-info btn-lg btn-logo, href=/}}, source=PerceptualImageHashStateVertexImpl{id=0, name=index, hash=PHash_0.0}, target=PerceptualImageHashStateVertexImpl{id=2, name=state2, hash=PHash_0.0}}, Eventable{eventType=click, identification=xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[1]/A[1], element=Element{node=[A: null], tag=A, text=Home, attributes={class=menu_category menu_category_home, data-i18n=Home, href=/}}, source=PerceptualImageHashStateVertexImpl{id=2, name=state2, hash=PHash_0.0}, target=PerceptualImageHashStateVertexImpl{id=0, name=index, hash=PHash_0.0}}, Eventable{eventType=click, identification=xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[6]/A[1], element=Element{node=[A: null], tag=A, text=Register, attributes={data-i18n=Register, href=/user/registration}}, source=PerceptualImageHashStateVertexImpl{id=0, name=index, hash=PHash_0.0}, target=PerceptualImageHashStateVertexImpl{id=5, name=state5, hash=PHash_0.0}}, Eventable{eventType=click, identification=xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[4]/DIV[1]/A[1], element=Element{node=[A: null], tag=A, text=Sign In, attributes={class=btn btn-default btn-sm, href=http://localhost:3000/user/signin}}, source=PerceptualImageHashStateVertexImpl{id=5, name=state5, hash=PHash_0.0}, target=PerceptualImageHashStateVertexImpl{id=6, name=state6, hash=PHash_0.0}}]
+Go to url: http://localhost:3000
+Crawl through actions
+All actions polled for state index
+There are now 2 states with unfinished actions
+Event fired id: A: class=signin_caller data-i18n=Sign In href=/user/signin xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[7]/A[1] 
+Mark candidate element: A: class=signin_caller data-i18n=Sign In href=/user/signin xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[7]/A[1]  as fired
+**** Fired candidate element: A: class=signin_caller data-i18n=Sign In href=/user/signin xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[7]/A[1] 
+**** Counter fired: 9
+State not Changed!
+Dom unchanged
+Task executed. Returning to queue polling
+Go to url: http://localhost:3000
+Backtracking by executing click on element: Eventable{eventType=click, identification=xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1], element=Element{node=[A: null], tag=A, text=$ dimeshift, attributes={class=btn btn-info btn-lg btn-logo, href=/}}, source=PerceptualImageHashStateVertexImpl{id=0, name=index, hash=PHash_0.0}, target=PerceptualImageHashStateVertexImpl{id=2, name=state2, hash=PHash_0.0}}
+Changed state to PerceptualImageHashStateVertexImpl{id=2, name=state2, hash=PHash_0.0}
+Event fired id: A: class=btn btn-info btn-lg btn-logo href=/ xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1] 
+Mark candidate element: A: class=btn btn-info btn-lg btn-logo href=/ xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]  as fired
+Crawl depth is now 1
+Crawl through actions
+Event fired id: A: data-i18n=Register href=/user/registration xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[6]/A[1] 
+Mark candidate element: A: data-i18n=Register href=/user/registration xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[6]/A[1]  as fired
+State is Changed!
+The DOM has changed. Event added to the crawl path
+New DOM is a clone state. Continuing in that state.
+Task executed. Returning to queue polling
+Adding crawl path: [Eventable{eventType=click, identification=xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1], element=Element{node=[A: null], tag=A, text=$ dimeshift, attributes={class=btn btn-info btn-lg btn-logo, href=/}}, source=PerceptualImageHashStateVertexImpl{id=0, name=index, hash=PHash_0.0}, target=PerceptualImageHashStateVertexImpl{id=2, name=state2, hash=PHash_0.0}}, Eventable{eventType=click, identification=xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[6]/A[1], element=Element{node=[A: null], tag=A, text=Register, attributes={data-i18n=Register, href=/user/registration}}, source=PerceptualImageHashStateVertexImpl{id=2, name=state2, hash=PHash_0.0}, target=PerceptualImageHashStateVertexImpl{id=0, name=index, hash=PHash_0.0}}]
+Go to url: http://localhost:3000
+Backtracking by executing click on element: Eventable{eventType=click, identification=xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[6]/A[1], element=Element{node=[A: null], tag=A, text=Register, attributes={data-i18n=Register, href=/user/registration}}, source=PerceptualImageHashStateVertexImpl{id=0, name=index, hash=PHash_0.0}, target=PerceptualImageHashStateVertexImpl{id=5, name=state5, hash=PHash_0.0}}
+Changed state to PerceptualImageHashStateVertexImpl{id=5, name=state5, hash=PHash_0.0}
+Event fired id: A: data-i18n=Register href=/user/registration xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[6]/A[1] 
+Mark candidate element: A: data-i18n=Register href=/user/registration xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[6]/A[1]  as fired
+Crawl depth is now 1
+Crawl through actions
+Ignoring invisible element: Element{node=[BUTTON: null], tag=BUTTON, text=×, attributes={aria-hidden=true, class=close, data-dismiss=modal, type=button}}
+All actions polled for state state5
+There are now 1 states with unfinished actions
+Ignoring invisible element: Element{node=[INPUT: null], tag=INPUT, text=, attributes={class=btn btn-primary pull-left, data-loading-text=Registration..., id=registration_modal_form_submit, type=submit, value=Sign Up}}
+Task executed. Returning to queue polling
+Adding crawl path: [Eventable{eventType=click, identification=xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[6]/A[1], element=Element{node=[A: null], tag=A, text=Register, attributes={data-i18n=Register, href=/user/registration}}, source=PerceptualImageHashStateVertexImpl{id=0, name=index, hash=PHash_0.0}, target=PerceptualImageHashStateVertexImpl{id=5, name=state5, hash=PHash_0.0}}]
+Go to url: http://localhost:3000
+Backtracking by executing click on element: Eventable{eventType=click, identification=xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1], element=Element{node=[A: null], tag=A, text=$ dimeshift, attributes={class=btn btn-info btn-lg btn-logo, href=/}}, source=PerceptualImageHashStateVertexImpl{id=0, name=index, hash=PHash_0.0}, target=PerceptualImageHashStateVertexImpl{id=2, name=state2, hash=PHash_0.0}}
+Changed state to PerceptualImageHashStateVertexImpl{id=2, name=state2, hash=PHash_0.0}
+Event fired id: A: class=btn btn-info btn-lg btn-logo href=/ xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1] 
+Mark candidate element: A: class=btn btn-info btn-lg btn-logo href=/ xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]  as fired
+Crawl depth is now 1
+Crawl through actions
+All actions polled for state state2
+There are now 0 states with unfinished actions
+Event fired id: A: class=signin_caller data-i18n=Sign In href=/user/signin xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[7]/A[1] 
+Mark candidate element: A: class=signin_caller data-i18n=Sign In href=/user/signin xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[7]/A[1]  as fired
+State is Changed!
+The DOM has changed. Event added to the crawl path
+New DOM is a clone state. Continuing in that state.
+Task executed. Returning to queue polling
+No consumers active and the cache is empty. Crawl is done. Shutting down...
+Crawler finished before maximum crawl time exceeded
+TestSuiteGenerator plugin. Exit reason: Exhausted
+Crawl path: [Eventable{eventType=click, identification=xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1], element=Element{node=[A: null], tag=A, text=$ dimeshift, attributes={class=btn btn-info btn-lg btn-logo, href=/}}, source=PerceptualImageHashStateVertexImpl{id=0, name=index, hash=PHash_0.0}, target=PerceptualImageHashStateVertexImpl{id=2, name=state2, hash=PHash_0.0}}, Eventable{eventType=click, identification=xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[1]/A[1], element=Element{node=[A: null], tag=A, text=Home, attributes={class=menu_category menu_category_home, data-i18n=Home, href=/}}, source=PerceptualImageHashStateVertexImpl{id=2, name=state2, hash=PHash_0.0}, target=PerceptualImageHashStateVertexImpl{id=0, name=index, hash=PHash_0.0}}, Eventable{eventType=click, identification=xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[6]/A[1], element=Element{node=[A: null], tag=A, text=Register, attributes={data-i18n=Register, href=/user/registration}}, source=PerceptualImageHashStateVertexImpl{id=0, name=index, hash=PHash_0.0}, target=PerceptualImageHashStateVertexImpl{id=5, name=state5, hash=PHash_0.0}}, Eventable{eventType=click, identification=xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[4]/DIV[1]/A[1], element=Element{node=[A: null], tag=A, text=Sign In, attributes={class=btn btn-default btn-sm, href=http://localhost:3000/user/signin}}, source=PerceptualImageHashStateVertexImpl{id=5, name=state5, hash=PHash_0.0}, target=PerceptualImageHashStateVertexImpl{id=6, name=state6, hash=PHash_0.0}}]
+eventable id 1: PerceptualImageHashStateVertexImpl{id=0, name=index, hash=PHash_0.0} -> PerceptualImageHashStateVertexImpl{id=2, name=state2, hash=PHash_0.0}
+eventable id 2: PerceptualImageHashStateVertexImpl{id=2, name=state2, hash=PHash_0.0} -> PerceptualImageHashStateVertexImpl{id=0, name=index, hash=PHash_0.0}
+eventable id 3: PerceptualImageHashStateVertexImpl{id=0, name=index, hash=PHash_0.0} -> PerceptualImageHashStateVertexImpl{id=5, name=state5, hash=PHash_0.0}
+eventable id 4: PerceptualImageHashStateVertexImpl{id=5, name=state5, hash=PHash_0.0} -> PerceptualImageHashStateVertexImpl{id=6, name=state6, hash=PHash_0.0}
+Method name: 1_2_3_4
+Crawl path: [Eventable{eventType=click, identification=xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1], element=Element{node=[A: null], tag=A, text=$ dimeshift, attributes={class=btn btn-info btn-lg btn-logo, href=/}}, source=PerceptualImageHashStateVertexImpl{id=0, name=index, hash=PHash_0.0}, target=PerceptualImageHashStateVertexImpl{id=2, name=state2, hash=PHash_0.0}}, Eventable{eventType=click, identification=xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[6]/A[1], element=Element{node=[A: null], tag=A, text=Register, attributes={data-i18n=Register, href=/user/registration}}, source=PerceptualImageHashStateVertexImpl{id=2, name=state2, hash=PHash_0.0}, target=PerceptualImageHashStateVertexImpl{id=0, name=index, hash=PHash_0.0}}]
+eventable id 1: PerceptualImageHashStateVertexImpl{id=0, name=index, hash=PHash_0.0} -> PerceptualImageHashStateVertexImpl{id=2, name=state2, hash=PHash_0.0}
+eventable id 5: PerceptualImageHashStateVertexImpl{id=2, name=state2, hash=PHash_0.0} -> PerceptualImageHashStateVertexImpl{id=0, name=index, hash=PHash_0.0}
+Method name: 1_5
+Crawl path: [Eventable{eventType=click, identification=xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[6]/A[1], element=Element{node=[A: null], tag=A, text=Register, attributes={data-i18n=Register, href=/user/registration}}, source=PerceptualImageHashStateVertexImpl{id=0, name=index, hash=PHash_0.0}, target=PerceptualImageHashStateVertexImpl{id=5, name=state5, hash=PHash_0.0}}]
+eventable id 3: PerceptualImageHashStateVertexImpl{id=0, name=index, hash=PHash_0.0} -> PerceptualImageHashStateVertexImpl{id=5, name=state5, hash=PHash_0.0}
+Method name: 3

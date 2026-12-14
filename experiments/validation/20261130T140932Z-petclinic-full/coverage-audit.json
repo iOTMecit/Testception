@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "application": "petclinic",
+  "coverage_root": "/home/mecit/workspace/Testception-github/experiments/validation/20261130T140932Z-petclinic-full/coverage",
+  "checked_at_utc": "2026-11-30T20:09:19.712407+00:00",
+  "checks": [
+    {
+      "status": "PASS",
+      "check": "file:modern_raw_suite",
+      "message": "Present"
+    },
+    {
+      "status": "PASS",
+      "check": "file:dante_suite",
+      "message": "Present"
+    },
+    {
+      "status": "PASS",
+      "check": "file:modern_app",
+      "message": "Present"
+    },
+    {
+      "status": "PASS",
+      "check": "file:raw_bundle",
+      "message": "Present"
+    },
+    {
+      "status": "PASS",
+      "check": "metric_type",
+      "message": "petclinic metric=source_map_mapped_application_line_coverage; expect source-map line coverage"
+    },
+    {
+      "status": "PASS",
+      "check": "modern_lines_bounds",
+      "message": "1012/1296"
+    },
+    {
+      "status": "PASS",
+      "check": "modern_percentage",
+      "message": "Reported=78.08642 computed=78.086420"
+    },
+    {
+      "status": "PASS",
+      "check": "modern_per_file_sum",
+      "message": "global=1012/1296; files=1012/1296"
+    },
+    {
+      "status": "PASS",
+      "check": "modern_source_file_count",
+      "message": "93 files"
+    },
+    {
+      "status": "PASS",
+      "check": "suite_total_bounds",
+      "message": "5987600/9443014"
+    },
+    {
+      "status": "PASS",
+      "check": "raw_suite_urls",
+      "message": "6 raw URLs vs 6 suite URLs; filters may differ"
+    },
+    {
+      "status": "PASS",
+      "check": "execution_pass:dante",
+      "message": "Found marker=True"
+    },
+    {
+      "status": "PASS",
+      "check": "execution_pass:modern",
+      "message": "Found marker=True"
+    },
+    {
+      "status": "UNVERIFIED",
+      "check": "devtools_numeric_parity",
+      "message": "Requires a same-browser, same-timeline manual DevTools export and matching raw CDP dump"
+    },
+    {
+      "status": "UNVERIFIED",
+      "check": "source_map_ground_truth",
+      "message": "Requires independent mapping tests with controlled JavaScript/source-map fixture"
+    },
+    {
+      "status": "UNVERIFIED",
+      "check": "cross_session_aggregation_parity",
+      "message": "Requires per-session raw CDP range dumps or an independent multi-session fixture"
+    }
+  ],
+  "measurements": {
+    "modern_application": {
+      "metric": "source_map_mapped_application_line_coverage",
+      "known": 1296,
+      "covered": 1012,
+      "percent": 78.08642,
+      "source_file_count": 93
+    },
+    "modern_raw_suite": {
+      "scripts": 6,
+      "known_bytes": 9443014,
+      "covered_bytes": 5987600
+    },
+    "raw_bundle": {
+      "metric": "raw_all_bundle_v8_detailed_byte_coverage",
+      "coveragePercent": 63.407721,
+      "knownBytes": 9443014,
+      "coveredBytes": 5987600
+    }
+  },
+  "audit_status": "STATIC_CHECKS_PASSED_WITH_UNVERIFIED_ITEMS",
+  "counts": {
+    "PASS": 13,
+    "WARN": 0,
+    "FAIL": 0,
+    "UNVERIFIED": 3
+  }
+}

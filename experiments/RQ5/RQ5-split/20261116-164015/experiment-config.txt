@@ -1,0 +1,9 @@
+application=splittypie
+modes=NOHISTORY
+models=Claude Haiku 4.5;DeepSeek V3.2
+flags=--full --reuse-crawl --fast --progress --headless
+crawl_sha256=c424cddf1efba58922c48f7d7c109a55ee4725a7ab14d4beaa4b86a533d04566
+started=2026-11-16T16:40:15+03:00
+worker_sha256=687729323bcfd015bfedf3b5c9452ce792f2ddbe69c4b3109d9192f5d16a0f5e
+mentor_sha256=91038c4e3b737cea93e352b2522be48228bd42b986ea18faca0281bc9ef5c2fa
+NOTE=Current Worker prompt and temperature are not modified.

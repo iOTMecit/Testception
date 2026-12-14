@@ -23,7 +23,7 @@
       "hasNearDuplicate" : false,
       "distToNearestState" : -1.0,
       "cluster" : -1,
-      "timeAdded" : 1791016006957,
+      "timeAdded" : 1793492950154,
       "nearestState" : "state30"
     },
     "state30" : {
@@ -43,7 +43,7 @@
       "hasNearDuplicate" : false,
       "distToNearestState" : -1.0,
       "cluster" : -1,
-      "timeAdded" : 1791016003640,
+      "timeAdded" : 1793492947124,
       "nearestState" : "state29"
     },
     "state6" : {
@@ -87,7 +87,7 @@
       "hasNearDuplicate" : false,
       "distToNearestState" : -1.0,
       "cluster" : -1,
-      "timeAdded" : 1791015932321,
+      "timeAdded" : 1793492883978,
       "nearestState" : "state4"
     },
     "state8" : {
@@ -131,7 +131,7 @@
       "hasNearDuplicate" : false,
       "distToNearestState" : -1.0,
       "cluster" : -1,
-      "timeAdded" : 1791015936803,
+      "timeAdded" : 1793492888033,
       "nearestState" : "state6"
     },
     "state4" : {
@@ -181,7 +181,7 @@
       "hasNearDuplicate" : false,
       "distToNearestState" : -1.0,
       "cluster" : -1,
-      "timeAdded" : 1791015927579,
+      "timeAdded" : 1793492879901,
       "nearestState" : "index"
     },
     "state35" : {
@@ -207,7 +207,7 @@
       "hasNearDuplicate" : false,
       "distToNearestState" : -1.0,
       "cluster" : -1,
-      "timeAdded" : 1791016019057,
+      "timeAdded" : 1793492960806,
       "nearestState" : "state34"
     },
     "state34" : {
@@ -227,7 +227,7 @@
       "hasNearDuplicate" : false,
       "distToNearestState" : -1.0,
       "cluster" : -1,
-      "timeAdded" : 1791016014921,
+      "timeAdded" : 1793492957279,
       "nearestState" : "state32"
     },
     "state11" : {
@@ -265,7 +265,7 @@
       "hasNearDuplicate" : false,
       "distToNearestState" : -1.0,
       "cluster" : -1,
-      "timeAdded" : 1791015945573,
+      "timeAdded" : 1793492895638,
       "nearestState" : "state10"
     },
     "state10" : {
@@ -309,7 +309,7 @@
       "hasNearDuplicate" : false,
       "distToNearestState" : -1.0,
       "cluster" : -1,
-      "timeAdded" : 1791015942018,
+      "timeAdded" : 1793492892536,
       "nearestState" : "state8"
     },
     "state32" : {
@@ -329,7 +329,7 @@
       "hasNearDuplicate" : false,
       "distToNearestState" : -1.0,
       "cluster" : -1,
-      "timeAdded" : 1791016010237,
+      "timeAdded" : 1793492953075,
       "nearestState" : "state31"
     },
     "state17" : {
@@ -355,7 +355,7 @@
       "hasNearDuplicate" : false,
       "distToNearestState" : -1.0,
       "cluster" : -1,
-      "timeAdded" : 1791015962329,
+      "timeAdded" : 1793492910615,
       "nearestState" : "state16"
     },
     "state39" : {
@@ -381,7 +381,7 @@
       "hasNearDuplicate" : false,
       "distToNearestState" : -1.0,
       "cluster" : -1,
-      "timeAdded" : 1791016032104,
+      "timeAdded" : 1793492972272,
       "nearestState" : "state38"
     },
     "state16" : {
@@ -401,7 +401,7 @@
       "hasNearDuplicate" : false,
       "distToNearestState" : -1.0,
       "cluster" : -1,
-      "timeAdded" : 1791015959210,
+      "timeAdded" : 1793492907830,
       "nearestState" : "state15"
     },
     "state38" : {
@@ -421,7 +421,7 @@
       "hasNearDuplicate" : false,
       "distToNearestState" : -1.0,
       "cluster" : -1,
-      "timeAdded" : 1791016028297,
+      "timeAdded" : 1793492968920,
       "nearestState" : "state36"
     },
     "state15" : {
@@ -447,7 +447,7 @@
       "hasNearDuplicate" : false,
       "distToNearestState" : -1.0,
       "cluster" : -1,
-      "timeAdded" : 1791015955806,
+      "timeAdded" : 1793492904826,
       "nearestState" : "state14"
     },
     "state14" : {
@@ -467,7 +467,7 @@
       "hasNearDuplicate" : false,
       "distToNearestState" : -1.0,
       "cluster" : -1,
-      "timeAdded" : 1791015952084,
+      "timeAdded" : 1793492901491,
       "nearestState" : "state11"
     },
     "state36" : {
@@ -487,7 +487,7 @@
       "hasNearDuplicate" : false,
       "distToNearestState" : -1.0,
       "cluster" : -1,
-      "timeAdded" : 1791016022762,
+      "timeAdded" : 1793492964038,
       "nearestState" : "state35"
     },
     "state42" : {
@@ -501,7 +501,7 @@
       "hasNearDuplicate" : false,
       "distToNearestState" : -1.0,
       "cluster" : -1,
-      "timeAdded" : 1791016041214,
+      "timeAdded" : 1793492980279,
       "nearestState" : "state40"
     },
     "state40" : {
@@ -521,7 +521,7 @@
       "hasNearDuplicate" : false,
       "distToNearestState" : -1.0,
       "cluster" : -1,
-      "timeAdded" : 1791016036100,
+      "timeAdded" : 1793492975773,
       "nearestState" : "state39"
     },
     "index" : {
@@ -571,7 +571,7 @@
       "hasNearDuplicate" : false,
       "distToNearestState" : -1.0,
       "cluster" : -1,
-      "timeAdded" : 1791015917711,
+      "timeAdded" : 1793492870875,
       "nearestState" : "null"
     },
     "state29" : {
@@ -591,7 +591,7 @@
       "hasNearDuplicate" : false,
       "distToNearestState" : -1.0,
       "cluster" : -1,
-      "timeAdded" : 1791015999598,
+      "timeAdded" : 1793492943723,
       "nearestState" : "state28"
     },
     "state24" : {
@@ -611,7 +611,7 @@
       "hasNearDuplicate" : false,
       "distToNearestState" : -1.0,
       "cluster" : -1,
-      "timeAdded" : 1791015983018,
+      "timeAdded" : 1793492928942,
       "nearestState" : "state23"
     },
     "state46" : {
@@ -637,7 +637,7 @@
       "hasNearDuplicate" : false,
       "distToNearestState" : -1.0,
       "cluster" : -1,
-      "timeAdded" : 1791016056912,
+      "timeAdded" : 1793492994418,
       "nearestState" : "state45"
     },
     "state23" : {
@@ -663,7 +663,7 @@
       "hasNearDuplicate" : false,
       "distToNearestState" : -1.0,
       "cluster" : -1,
-      "timeAdded" : 1791015979664,
+      "timeAdded" : 1793492925879,
       "nearestState" : "state22"
     },
     "state45" : {
@@ -683,7 +683,7 @@
       "hasNearDuplicate" : false,
       "distToNearestState" : -1.0,
       "cluster" : -1,
-      "timeAdded" : 1791016053039,
+      "timeAdded" : 1793492991109,
       "nearestState" : "state44"
     },
     "state22" : {
@@ -709,7 +709,7 @@
       "hasNearDuplicate" : false,
       "distToNearestState" : -1.0,
       "cluster" : -1,
-      "timeAdded" : 1791015976017,
+      "timeAdded" : 1793492922675,
       "nearestState" : "state21"
     },
     "state44" : {
@@ -729,7 +729,7 @@
       "hasNearDuplicate" : false,
       "distToNearestState" : -1.0,
       "cluster" : -1,
-      "timeAdded" : 1791016050016,
+      "timeAdded" : 1793492988321,
       "nearestState" : "state42"
     },
     "state21" : {
@@ -749,7 +749,7 @@
       "hasNearDuplicate" : false,
       "distToNearestState" : -1.0,
       "cluster" : -1,
-      "timeAdded" : 1791015972806,
+      "timeAdded" : 1793492919949,
       "nearestState" : "state17"
     },
     "state28" : {
@@ -769,7 +769,7 @@
       "hasNearDuplicate" : false,
       "distToNearestState" : -1.0,
       "cluster" : -1,
-      "timeAdded" : 1791015996309,
+      "timeAdded" : 1793492940905,
       "nearestState" : "state25"
     },
     "state25" : {
@@ -789,7 +789,7 @@
       "hasNearDuplicate" : false,
       "distToNearestState" : -1.0,
       "cluster" : -1,
-      "timeAdded" : 1791015986387,
+      "timeAdded" : 1793492931879,
       "nearestState" : "state24"
     }
   },
@@ -840,7 +840,7 @@
     "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[5]/A[1]",
     "element" : "Element{node=[A: null], tag=A, text=Specialties, attributes={_ngcontent-c0=, href=/petclinic/specialties, ng-reflect-router-link=/specialties, ng-reflect-router-link-active=active, routerlink=/specialties, routerlinkactive=active, title=specialties}}",
     "eventType" : "click",
-    "inputValues" : "id##0##wYOazDnQ"
+    "inputValues" : "id##0##HNqxUABu"
   }, {
     "from" : "state10",
     "to" : "state11",
@@ -848,7 +848,7 @@
     "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
     "element" : "Element{node=[A: null], tag=A, text=Pet Types, attributes={_ngcontent-c0=, class=, href=/petclinic/pettypes, ng-reflect-router-link=/pettypes, ng-reflect-router-link-active=active, routerlink=/pettypes, routerlinkactive=active, title=pettypes}}",
     "eventType" : "click",
-    "inputValues" : "id##0##xfjhCqIy"
+    "inputValues" : "id##0##qAwNhXeU"
   }, {
     "from" : "state11",
     "to" : "state10",
@@ -856,7 +856,7 @@
     "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[5]/A[1]",
     "element" : "Element{node=[A: null], tag=A, text=Specialties, attributes={_ngcontent-c0=, class=, href=/petclinic/specialties, ng-reflect-router-link=/specialties, ng-reflect-router-link-active=active, routerlink=/specialties, routerlinkactive=active, title=specialties}}",
     "eventType" : "click",
-    "inputValues" : "id##0##gXQXnlDM"
+    "inputValues" : "id##0##bLvMObyU"
   }, {
     "from" : "state10",
     "to" : "state14",
@@ -864,7 +864,7 @@
     "id" : "xpath //TABLE[@id = 'specialties']/TBODY[1]/TR[1]/TD[2]/BUTTON[1]",
     "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Edit, attributes={_ngcontent-c4=, class=btn btn-default}}",
     "eventType" : "click",
-    "inputValues" : "id##0##SJzgPxGa"
+    "inputValues" : "id##0##rEiPTIsc"
   }, {
     "from" : "state14",
     "to" : "state15",
@@ -872,7 +872,7 @@
     "id" : "xpath //FORM[@id = 'specialty']/DIV[2]/DIV[1]/BUTTON[1]",
     "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Update, attributes={_ngcontent-c6=, class=btn btn-default, type=submit}}",
     "eventType" : "click",
-    "inputValues" : "id##name##PetUpdated88869"
+    "inputValues" : "id##name##PetUpdated39003"
   }, {
     "from" : "state15",
     "to" : "state16",
@@ -880,7 +880,7 @@
     "id" : "xpath //TABLE[@id = 'specialties']/TBODY[1]/TR[1]/TD[2]/BUTTON[2]",
     "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Delete, attributes={_ngcontent-c4=, class=btn btn-default}}",
     "eventType" : "click",
-    "inputValues" : "id##0##VuVXZSaz"
+    "inputValues" : "id##0##JYWMfnfc"
   }, {
     "from" : "state16",
     "to" : "state17",
@@ -896,7 +896,7 @@
     "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-SPECIALTY-LIST[1]/DIV[1]/DIV[1]/DIV[2]/BUTTON[2]",
     "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Add, attributes={_ngcontent-c4=, class=btn btn-default}}",
     "eventType" : "click",
-    "inputValues" : "id##name##PetUpdated88869"
+    "inputValues" : "id##name##PetUpdated39003"
   }, {
     "from" : "index",
     "to" : "state21",
@@ -920,7 +920,7 @@
     "id" : "xpath //FORM[@id = 'specialty']/DIV[2]/DIV[1]/BUTTON[1]",
     "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Save, attributes={_ngcontent-c3=, class=btn btn-default, type=submit}}",
     "eventType" : "click",
-    "inputValues" : "id##name##PetUpdated88869"
+    "inputValues" : "id##name##PetUpdated39003"
   }, {
     "from" : "state23",
     "to" : "state24",
@@ -928,7 +928,7 @@
     "id" : "xpath //TABLE[@id = 'specialties']/TBODY[1]/TR[1]/TD[2]/BUTTON[1]",
     "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Edit, attributes={_ngcontent-c2=, class=btn btn-default}}",
     "eventType" : "click",
-    "inputValues" : "id##0##jzKXPJgD"
+    "inputValues" : "id##0##TkyPSfFf"
   }, {
     "from" : "state24",
     "to" : "state25",
@@ -936,7 +936,7 @@
     "id" : "xpath //FORM[@id = 'specialty']/DIV[2]/DIV[1]/BUTTON[1]",
     "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Update, attributes={_ngcontent-c4=, class=btn btn-default, type=submit}}",
     "eventType" : "click",
-    "inputValues" : "id##name##PetUpdated88869"
+    "inputValues" : "id##name##PetUpdated39003"
   }, {
     "from" : "state25",
     "to" : "state21",
@@ -944,7 +944,7 @@
     "id" : "xpath //TABLE[@id = 'specialties']/TBODY[1]/TR[1]/TD[2]/BUTTON[2]",
     "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Delete, attributes={_ngcontent-c2=, class=btn btn-default}}",
     "eventType" : "click",
-    "inputValues" : "id##0##UsNCAoIP"
+    "inputValues" : "id##0##fKlZtLzA"
   }, {
     "from" : "state4",
     "to" : "state28",
@@ -968,13 +968,13 @@
     "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-ADD[1]/DIV[1]/DIV[1]/FORM[1]/DIV[7]/DIV[1]/BUTTON[2]",
     "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Add Owner, attributes={_ngcontent-c3=, class=btn btn-default, disabled=, type=submit}}",
     "eventType" : "click",
-    "inputValues" : "id##firstName##RLMOwnerUpdated:id##lastName##Updated88869:id##address##Updated Automation Street:id##city##Manisa:id##telephone##5555888912"
+    "inputValues" : "id##firstName##RLMOwnerUpdated:id##lastName##Updated39003:id##address##Updated Automation Street:id##city##Manisa:id##telephone##5552839035"
   }, {
     "from" : "state30",
     "to" : "state31",
-    "text" : "RLMOwnerUpdated Updated88869",
+    "text" : "RLMOwnerUpdated Updated39003",
     "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-LIST[1]/DIV[1]/DIV[1]/DIV[1]/TABLE[1]/TBODY[1]/TR[1]/TD[1]/A[1]",
-    "element" : "Element{node=[A: null], tag=A, text=RLMOwnerUpdated Updated88869, attributes={_ngcontent-c2=, href=/petclinic/owners/1, ng-reflect-router-link=/owners/1, ng-reflect-router-link-active=active, routerlinkactive=active}}",
+    "element" : "Element{node=[A: null], tag=A, text=RLMOwnerUpdated Updated39003, attributes={_ngcontent-c2=, href=/petclinic/owners/1, ng-reflect-router-link=/owners/1, ng-reflect-router-link-active=active, routerlinkactive=active}}",
     "eventType" : "click",
     "inputValues" : "none"
   }, {
@@ -992,7 +992,7 @@
     "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-EDIT[1]/DIV[1]/DIV[1]/FORM[1]/DIV[7]/DIV[1]/BUTTON[2]",
     "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Update Owner, attributes={_ngcontent-c6=, class=btn btn-default, type=submit}}",
     "eventType" : "click",
-    "inputValues" : "id##firstName##RLMOwnerUpdated:id##lastName##Updated88869:id##address##Updated Automation Street:id##city##Manisa:id##telephone##5555888912"
+    "inputValues" : "id##firstName##RLMOwnerUpdated:id##lastName##Updated39003:id##address##Updated Automation Street:id##city##Manisa:id##telephone##5552839035"
   }, {
     "from" : "state31",
     "to" : "state34",
@@ -1008,7 +1008,7 @@
     "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-PET-ADD[1]/DIV[1]/DIV[1]/FORM[1]/DIV[6]/DIV[1]/BUTTON[2]",
     "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Save Pet, attributes={_ngcontent-c7=, class=btn btn-default, type=submit}}",
     "eventType" : "click",
-    "inputValues" : "id##owner_name##HMDdrxRk:id##name##PetUpdated88869:name##birthDate##2026/04/08:id##type##BootstrapType88869"
+    "inputValues" : "id##owner_name##YyFFLUKd:id##name##PetUpdated39003:name##birthDate##2026/04/08:id##type##BootstrapType39003"
   }, {
     "from" : "state35",
     "to" : "state36",
@@ -1024,7 +1024,7 @@
     "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-PET-EDIT[1]/DIV[1]/DIV[1]/FORM[1]/DIV[6]/DIV[1]/BUTTON[2]",
     "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Update Pet, attributes={_ngcontent-c11=, class=btn btn-default, type=submit}}",
     "eventType" : "click",
-    "inputValues" : "id##owner_name##muDjpmPe:id##name##PetUpdated88869:name##birthDate##2026/04/08:id##type1##ZPZozeMp:id##type##BootstrapType88869"
+    "inputValues" : "id##owner_name##WBdaafkq:id##name##PetUpdated39003:name##birthDate##2026/04/08:id##type1##vkCWpFSq:id##type##BootstrapType39003"
   }, {
     "from" : "state35",
     "to" : "state38",
@@ -1088,14 +1088,14 @@
     "id" : "xpath //FORM[@id = 'vet']/DIV[5]/DIV[1]/BUTTON[2]",
     "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Save Vet, attributes={_ngcontent-c3=, class=btn btn-default, type=submit}}",
     "eventType" : "click",
-    "inputValues" : "id##firstName##RLMOwnerUpdated:id##lastName##Updated88869:id##specialties##BootstrapSpecialty88869"
+    "inputValues" : "id##firstName##RLMOwnerUpdated:id##lastName##Updated39003:id##specialties##BootstrapSpecialty39003"
   } ],
   "statistics" : {
-    "duration" : "9 minutes 46 seconds",
+    "duration" : "9 minutes 43 seconds",
     "crawlPaths" : 3,
     "averageDomSize" : "362.564 kB",
     "edges" : 37,
-    "startDate" : "2026-10-03 11:24:48 TRT",
+    "startDate" : "2026-11-01 03:27:19 TRT",
     "stateStats" : {
       "leastFanOut" : {
         "id" : "state42",

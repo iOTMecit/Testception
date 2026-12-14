@@ -1,0 +1,6 @@
+application,variant,exit_code,llm_calls,prompt_tokens,completion_tokens,total_tokens,cost_usd,median_api_latency_seconds,llm_generation_hms,test_execution_hms,total_runner_hms,dante_compatible_pct,modern_application_pct,raw_bundle_pct,coverage_copy_status
+dimeshift,prompt-minimal,0,468,2866994,94605,2961599,0.4297977,2.3304,00:33:16,02:11:13,02:44:57,21.1966,37.421739,54.618752,summary
+petclinic,prompt-minimal,1,390,1498083,43972,1542055,0.24097725,1.8347,,,,,,,not-copied
+phoenix,prompt-minimal,0,222,1115254,27615,1142869,0.1722123,2.5515,00:12:54,01:05:55,01:19:08,45.8477,85.771745,60.574626,summary
+retroboard,prompt-minimal,1,181,1808694,55482,1864176,0.2593869,3.9865,,,,,,,not-copied
+splittypie,prompt-minimal,0,339,2099856,91903,2191759,0.3383058,3.5701,00:32:36,03:07:06,03:40:02,70.2151,79.082083,70.346914,summary

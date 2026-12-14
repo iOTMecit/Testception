@@ -1,0 +1,8 @@
+{
+  "status": "success",
+  "started_at": "2026-11-14T01:52:24+03:00",
+  "exit_code": 0,
+  "coverage_summary_fresh": true,
+  "observed_test_executions": "TESTCEPTION_PROGRESS_COMPLETE | observed_test_executions=442/442",
+  "finished_at": "2026-11-14T03:34:57.308892+00:00"
+}

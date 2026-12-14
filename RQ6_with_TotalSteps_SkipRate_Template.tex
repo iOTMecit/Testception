@@ -1,0 +1,323 @@
+\subsubsection{\textit{\textbf{RQ6.} Failure Analysis}}
+\label{subsubsec:RQ6}
+
+RQ6 examines the practical difficulties encountered during recursive,
+graph-guided test generation and subsequent test execution. Unlike the
+quantitative coverage and configuration comparisons in RQ1--RQ5, the
+available evidence for RQ6 consists of debugging traces, crawler artifacts,
+generated Java/Selenium suites, and execution and coverage logs collected
+during the development and evaluation of \sysname{}. We therefore conduct
+a \emph{retrospective qualitative case analysis}, rather than an
+incidence-based comparison of formally annotated failure episodes.
+
+We distinguish \emph{exploration-related limitations} (incomplete state
+information, incorrectly grounded interactions, repeated exploration, and
+incomplete workflows) from \emph{execution and measurement failures}
+(browser or container startup, test-harness failures, and coverage
+postprocessing). An unsuccessful operation is described as an observed
+symptom unless the available trace establishes its immediate cause.
+Generated-suite evidence establishes that an action was encoded, but does
+not by itself establish that the action executed successfully or produced
+a persistent application-state change. The cases below are drawn from
+recorded development and experimental runs; they are not assumed to occur
+in every run or in the final version of the implementation.
+
+\paragraph{Application-Specific Failure Cases}
+\label{sec:rq6-application-cases}
+
+Table~\ref{tab:rq6-application-cases} summarizes representative cases
+across all five subject applications. The table intentionally reports
+neither episode counts nor failure rates, because a common, exhaustive,
+validated incident registry was not collected for all techniques.
+
+\begin{table*}[t]
+\centering
+\caption{Observed application-specific challenges in Testception development
+and evaluation. Evidence describes individual recorded runs, not estimated
+failure frequencies.}
+\label{tab:rq6-application-cases}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{
+  >{\raggedright\arraybackslash}p{1.55cm}
+  >{\raggedright\arraybackslash}p{3.25cm}
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}p{2.65cm}}
+\toprule
+\textbf{Application} &
+\textbf{Observed evidence} &
+\textbf{Exploration or execution consequence} &
+\textbf{Classification} \\
+\midrule
+\emph{Dimeshift} &
+A recorded crawl contained 42 states, 44 transitions, eight states without
+incoming edges, and 31 failed crawler events. &
+The graph-gap recovery mechanisms were exercised when navigation could
+not be derived from recorded transitions. These diagnostic markers do
+not by themselves prove an unsuccessful interaction. &
+Crawler-input completeness / state reachability \\
+\emph{Petclinic} &
+No matched successful Petclinic execution trace was available in the present log batch. A supplied coverage attempt failed at container startup owing to occupied ports. &
+That infrastructure-only attempt is excluded from the failure analysis; no Petclinic exploration episode is inferred. &
+Not classified in this batch \\
+\emph{Phoenix} &
+The evaluated Testception suite reached the public registration entry
+point but did not encode the complete registration sequence, whereas the
+evaluated AWET suite did. &
+Some multi-field workflows were absent from the observed Testception
+artifact. This is a suite-level coverage gap, not proof of an attempted
+interaction that failed at runtime. &
+Workflow completeness \\
+\emph{Retroboard} &
+In a recorded state-10 exploration, a combined
+\texttt{Create Previous Advanced} interaction was associated with an
+expected \texttt{Create} transition to state 11. &
+The resulting action/edge mismatch impeded reliable state-transition
+recognition and contributed to repeated exploration; the precise
+underlying cause was not conclusively isolated. &
+Action grounding / transition association \\
+\emph{Splittypie} &
+One \texttt{result.json} contained 155 paths but only 21 available DOM
+states; 81 missing targets were redirected and 28 remained unresolved. &
+Fallbacks repeatedly returned exploration to an earlier state. In
+addition, form-replay sequences could omit prerequisite inputs before
+\texttt{Save}, leaving the expected transition unobserved. &
+Missing state targets / form preconditions / repetition \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\textit{Dimeshift.}
+The crawler-derived graph was not always a fully connected representation
+of the stored application states. In one recorded crawl, eight states had
+no incoming transition, while failed crawler events further limited
+available navigation evidence. This motivated graph-gap continuation and
+DOM-based fallback mechanisms in the exploration workflow. Nevertheless,
+a synthetically recovered DOM state is not equivalent to successfully
+replaying the user interactions needed to reach the corresponding live
+application state. The observed limitation is therefore primarily the
+completeness and recoverability of the crawler input, rather than a
+verified failure of an individual LLM decision.
+
+\textit{Petclinic.}
+The application contains multi-step owner, pet, and visit workflows.
+In the files supplied for this analysis, the available Petclinic coverage
+attempt stopped because the application/database ports were already
+occupied. Because it did not execute the generated suite, this record is
+excluded from both execution diagnostics and causal failure annotation.
+A matched successful execution log would be needed before assigning
+Petclinic-specific interaction failures to any RQ6 category.
+
+\textit{Phoenix.}
+The generated-suite comparison revealed a more limited workflow-level
+observation. The evaluated Testception artifact encoded access to the
+public account-creation entry point, but did not contain the full
+registration sequence present in the evaluated AWET artifact. This shows
+that reaching a page or a form is not equivalent to exercising its complete
+business workflow. Other Phoenix logs contained skipped generated actions
+or unsuccessful coverage runs; these observations alone do not identify
+an underlying Worker-selection or graph-matching defect. Thus, the
+registration example is interpreted as an observed suite-level omission,
+not as a validated runtime failure episode.
+
+\textit{Retroboard.}
+Navigation depended on controls whose visual or textual labels did not
+always correspond directly to the transition recorded by Crawljax. A
+recorded case expected a \texttt{Create} transition from state 10 to
+state 11, but execution selected a composite
+\texttt{Create Previous Advanced} interaction and could not associate a
+subsequent action with the expected graph transition. Earlier debugging
+also exposed repeated Save/Edit navigation between previously visited
+states. These symptoms demonstrate how ambiguous control grounding,
+transition bookkeeping, and repeated-state decisions can interact. They
+do not establish that a particular proposed fix, such as preserving the
+first transition-producing edge, was the uniquely correct root-cause
+remedy.
+
+\textit{Splittypie.}
+This subject provided the clearest example of incomplete graph-to-DOM
+correspondence. In one recorded artifact, many transition targets lacked
+a corresponding saved DOM. Redirecting unresolved targets to the nearest
+available state sometimes returned traversal to state 5, after which
+previously considered event and transaction actions were proposed again.
+Form-dependent navigation introduced an additional challenge: an expected
+Save transition could be missed when recorded input values or prerequisite
+form steps were not replayed beforehand. Consequently, a valid-looking
+Selenium click or a plausible Worker action was insufficient evidence of
+a successful transition. In a separate monolithic-planner experiment,
+combining the application's state information into one request also
+exceeded the available model context window, illustrating a scaling
+limitation distinct from the recursive execution errors.
+
+\paragraph{Trace-Based Diagnostic Indicators}
+\label{sec:rq6-trace-diagnostics}
+
+To supplement the qualitative cases with auditable quantities, we
+extracted directly logged diagnostic markers from four completed
+application runs (Table~\ref{tab:rq6-trace-diagnostics}). We selected
+one run per application with both generation and the two coverage
+execution passes completed. We deliberately excluded earlier
+zero-execution runs attributable to Docker-port conflicts or API-credit
+limits. The available Petclinic coverage record in this batch was such
+an aborted attempt, so no Petclinic execution quantities are reported.
+These records come from different development snapshots and are not
+balanced replicates.
+
+\begin{table*}[t]
+\centering
+\begin{threeparttable}
+\caption{Observed Testception execution and exploration diagnostics in
+selected completed runs. Skipped-step rates are execution-level symptoms,
+not validated, deduplicated failure episodes.}
+\label{tab:rq6-trace-diagnostics}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\textwidth}{
+  >{\raggedright\arraybackslash}p{1.35cm}
+  >{\centering\arraybackslash}p{0.9cm}
+  >{\centering\arraybackslash}p{1.35cm}
+  >{\centering\arraybackslash}p{1.45cm}
+  >{\centering\arraybackslash}p{1.35cm}
+  >{\centering\arraybackslash}p{1.15cm}
+  >{\centering\arraybackslash}p{1.4cm}
+  >{\centering\arraybackslash}p{1.45cm}
+  >{\centering\arraybackslash}X}
+\toprule
+\textbf{App.} &
+\textbf{Tests} &
+\textbf{Exec.} &
+\textbf{Total steps} &
+\textbf{Skipped} &
+\textbf{Skip (\%)} &
+\textbf{Graph gaps} &
+\textbf{Iteration limits} &
+\textbf{Injected edges} \\
+\midrule
+Dimeshift & 314 & 628/628 & -- & 7,895 & -- & 5 & 16 & 3 \\
+Phoenix & 107 & 214/214 & -- & 876 & -- & 1 & 7 & 2 \\
+Retroboard & 90 & 180/180 & -- & 1,188 & -- & 1 & 3 & 8 \\
+Splittypie & 200 & 400/400 & -- & 2,501 & -- & 4 & 8 & 0 \\
+Petclinic & -- & -- & -- & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}\scriptsize
+\item ``Exec.'' counts the two coverage passes for each generated test.
+``Total steps'' counts \texttt{STEP:} action-attempt records in the matched
+Selenium execution trace across DANTE and MODERN\_RAW; ``Skipped'' counts
+\texttt{STEP\_SKIPPED:} records in those same passes. ``Skip (\%)'' is
+100\,$\times$\,Skipped/Total steps. Neither a non-skipped action nor
+\texttt{PASSED} JUnit status proves the intended application transition.
+\item Graph-gap resumes, iteration-limit markers and recorded-edge injections
+are exploration diagnostics, not necessarily failures. Repeated per-test
+incidents and both measurement passes are \emph{not} independent episodes.
+\item The four existing skipped counts are verified from the selected
+\texttt{run.log} files; corresponding \texttt{STEP:} totals will be reported
+only after locating a matching execution log for each selected run.
+Petclinic will be added from one successful NOHISTORY reuse-crawl run.
+\end{tablenotes}
+\end{threeparttable}
+\end{table*}
+
+The diagnostic traces illustrate two important distinctions. First,
+Testception's recovery mechanisms can be \emph{triggered} without a
+corresponding unrecovered failure: graph-gap navigation and recorded-edge
+injection are attempts to continue exploration despite incomplete
+crawler-to-DOM correspondence. Second, a completed JUnit execution is
+not equivalent to full action success. Exceptions captured by the
+harness can produce \texttt{STEP\_SKIPPED} while the enclosing test is
+reported as passed. The supplied per-test CSV results for Dimeshift,
+Phoenix, and Retroboard contain 314, 107, and 90 \texttt{PASSED} records,
+respectively, matching the selected generated-suite sizes. We therefore
+report the skipped-step numbers only as \emph{execution-level symptom
+counts}. Counting their underlying causal episodes would require
+normalizing repeated attempts and attributing the first proximal failure
+in each independent sequence.
+
+\paragraph{Execution and Measurement Failures}
+\label{sec:rq6-operational-failures}
+
+Some observed problems arose after or outside exploration. Docker port
+conflicts interrupted individual Petclinic and Retroboard coverage
+attempts, and source-map or JavaScript-coverage postprocessing required
+additional validation. The aborted 0-execution attempts are explicitly
+excluded from the diagnostic counts in Table~\ref{tab:rq6-trace-diagnostics}. For example, earlier coverage debugging
+identified invalid or overlapping raw ranges in historical
+DANTE-compatible calculations, while a separate Splittypie profiling run
+produced a source-mapped line denominator inconsistent with the standard
+Modern ALC report. These cases concern the \emph{measurement pipeline}.
+They must not be counted as LLM exploration failures, nor should their
+intermediate coverage values be interpreted as final effectiveness
+outcomes. Generated tests that log \texttt{STEP\_SKIPPED} after catching
+Selenium exceptions introduce another limitation: a nominally completed
+test suite may still contain individual interactions that were not
+executed as intended.
+
+\paragraph{Cross-Technique Interpretation and Limitations}
+\label{sec:rq6-comparison}
+
+The available artifacts support a qualitative comparison of \emph{what
+behaviors were encoded}, but not a controlled comparison of failure
+incidence across \sysname{}, Crawljax, DANTE, and AWET. In particular,
+RQ3 identified baseline-supported operations absent from some Testception
+suites, including the complete Phoenix registration sequence; conversely,
+other application-level behaviors were represented only in the evaluated
+Testception suites. These differences suggest complementary exploration
+choices, but absence from one generated artifact does not establish that
+a reachable interaction was attempted and unsuccessfully executed.
+
+\textit{Manual repair and application-state reset.}
+A further cross-technique difference concerns the human effort required
+between test generation and execution. The public DANTE replication
+instructions explicitly state that flaky generated JUnit suites are not
+repaired automatically and may require manual fixing. They identify
+\emph{Splittypie}, where notifications can obscure target elements, and
+\emph{Phoenix}, where the order of menu items may vary nondeterministically,
+as particularly challenging examples. The instructions also require the
+manual implementation of an application-specific \texttt{ResetAppState}
+class for dependency validation and isolated test execution, citing
+\emph{Dimeshift} as an example~\cite{dante}.\footnote{DANTE replication
+README, Sec.~4: \url{https://github.com/matteobiagiola/ICST20-submission-material-DANTE}.}
+
+In contrast, the evaluated \sysname{} workflow generates and executes
+Java/Selenium suites without a prescribed per-run manual repair of the
+generated test methods. The Dimeshift execution trace includes an
+automatically invoked per-test reset hook, but this does not establish
+that all application-specific reset logic can be derived without manual
+setup. Its generated execution harness includes reusable element
+lookup, visibility checks, and fallback click/input/select operations;
+the exploration controller also implements restoration and backtracking.
+This distinction reduces the manual preparation required by the evaluated
+workflow, rather than establishing that every unstable interaction has
+been repaired. In particular, some generated actions may be skipped after
+caught Selenium exceptions (\texttt{STEP\_SKIPPED}), and navigating to
+the application's entry URL is not equivalent to resetting all persistent
+application state. We therefore report this as a \emph{workflow-automation
+and reproducibility distinction}, not as evidence of a lower measured
+flaky-test rate or stronger execution correctness than DANTE.
+
+The retrospective records also cover different debugging stages and
+software revisions, so the examples are not a matched set of runs.
+Accordingly, we do not report cause shares, episode counts, confidence
+intervals, inter-rater agreement, or per-run Testception--crawler
+incidence contrasts. Establishing those quantities would require a
+separate, consistently instrumented failure-episode study with common
+reachability and adjudication criteria.
+
+\begin{tcolorbox}[
+boxsep=2pt,left=2pt,right=2pt,top=2pt,bottom=2pt]
+\textbf{RQ6 Conclusion.}
+The observed limitations fall into two distinct groups. Exploration-related
+issues included incomplete crawler state graphs, mismatches between
+selected actions and recorded transitions, repeated state exploration,
+form-precondition replay, and incomplete multi-step workflows. Separately,
+container, browser, and coverage-collector failures affected whether
+otherwise generated suites could be executed and measured. The cases
+highlight the need for explicit transition verification, robust action
+grounding, preserved form context, cycle control, and execution-level
+validation. DANTE's documented manual flaky-test repair contrasts with Testception's automated generation/execution workflow, although application-specific state reset may still require setup. This operational distinction
+does not imply that all flaky interactions or persistent-state dependencies
+are eliminated. These findings are qualitative and do not establish which
+technique has the lowest failure frequency.
+\end{tcolorbox}

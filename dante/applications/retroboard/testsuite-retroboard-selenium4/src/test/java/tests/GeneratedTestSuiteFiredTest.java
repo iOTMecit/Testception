@@ -689,103 +689,7 @@ try {
 
 	@Test()
 	public void test000() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
-		driver.get(APP_URL);
-		adaptiveSleep(250);
-		try {
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) {}
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Previous | click:div:previous");
-			safeClick("//LABEL[@id = '1']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create | commit:create");
-			safeClick("//LABEL[@id = '0']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
-			safeClick("//LABEL[@id = '2']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
-			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Choose a language English English Choose a language English English | click:div:choose a language english english choose a language english english");
-			safeClick("//DIV[contains(normalize-space(.), 'Choose a language English English Choose a language English English')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[contains(normalize-space(.), 'Choose a language English English Choose a language English English')] | " + e); markDriverBroken(e); }
-	}
-
-	@Test()
-	public void test001() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
-		driver.get(APP_URL);
-		adaptiveSleep(250);
-		try {
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) {}
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Previous | click:div:previous");
-			safeClick("//LABEL[@id = '1']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create | commit:create");
-			safeClick("//LABEL[@id = '0']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
-			safeClick("//LABEL[@id = '2']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
-			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Logout | click:button: logout");
-			safeClick("//BUTTON[@id = 'crawljax-logout']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-logout'] | " + e); markDriverBroken(e); }
-	}
-
-	@Test()
-	public void test002() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -832,8 +736,104 @@ try {
 	}
 
 	@Test()
+	public void test001() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
+		driver.get(APP_URL);
+		adaptiveSleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Previous | click:div:previous");
+			safeClick("//LABEL[@id = '1']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create | commit:create");
+			safeClick("//LABEL[@id = '0']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
+			safeClick("//LABEL[@id = '2']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
+			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Choose a language English English Choose a language English English | click:div:choose a language english english choose a language english english");
+			safeClick("//DIV[contains(normalize-space(.), 'Choose a language English English Choose a language English English')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[contains(normalize-space(.), 'Choose a language English English Choose a language English English')] | " + e); markDriverBroken(e); }
+	}
+
+	@Test()
+	public void test002() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
+		driver.get(APP_URL);
+		adaptiveSleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Previous | click:div:previous");
+			safeClick("//LABEL[@id = '1']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create | commit:create");
+			safeClick("//LABEL[@id = '0']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
+			safeClick("//LABEL[@id = '2']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
+			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Logout | click:button: logout");
+			safeClick("//BUTTON[@id = 'crawljax-logout']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-logout'] | " + e); markDriverBroken(e); }
+	}
+
+	@Test()
 	public void test003() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -881,7 +881,7 @@ try {
 
 	@Test()
 	public void test004() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -946,19 +946,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -1099,7 +1099,7 @@ try {
 
 	@Test()
 	public void test005() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -1164,19 +1164,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -1312,7 +1312,7 @@ try {
 
 	@Test()
 	public void test006() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -1377,29 +1377,6 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  | click:button:");
-			safeClick("//BUTTON[@title = 'Invite']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
-		try {
 			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
@@ -1413,196 +1390,6 @@ try {
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
 			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
-			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Ok | click:button:ok");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Ok')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Ok')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | menu | click:button:menu");
-			safeClick("//BUTTON[@id = 'crawljax-menu']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-menu'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Leave | click:button: leave");
-			safeClick("//BUTTON[contains(normalize-space(.), ' Leave')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Leave')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Logout | click:button: logout");
-			safeClick("//BUTTON[@id = 'crawljax-logout']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-logout'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
-			safeClick("/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[2]/ASIDE[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[2]/ASIDE[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT | user | input:user:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Recorded transition to state16.html | click:span:recorded transition to state16.html");
-			safeClick("/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[2]/ASIDE[1]/DIV[1]/LABEL[1]/SPAN[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[2]/ASIDE[1]/DIV[1]/LABEL[1]/SPAN[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Choose a language English English Choose a language English English | click:div:choose a language english english choose a language english english");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1] | " + e); markDriverBroken(e); }
-	}
-
-	@Test()
-	public void test007() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
-		driver.get(APP_URL);
-		adaptiveSleep(250);
-		try {
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) {}
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Previous | click:div:previous");
-			safeClick("//LABEL[@id = '1']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create | commit:create");
-			safeClick("//LABEL[@id = '0']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
-			safeClick("//LABEL[@id = '2']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
-			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
-			driver.get("http://localhost:4000/");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
-			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT | user | input:user:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -1737,8 +1524,8 @@ try {
 	}
 
 	@Test()
-	public void test008() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+	public void test007() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -1803,19 +1590,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -1947,11 +1734,224 @@ try {
 			safeClick("//BUTTON[contains(normalize-space(.), ' Leave')]");
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Leave')] | " + e); markDriverBroken(e); }
+	}
+
+	@Test()
+	public void test008() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
+		driver.get(APP_URL);
+		adaptiveSleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Previous | click:div:previous");
+			safeClick("//LABEL[@id = '1']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create | commit:create");
+			safeClick("//LABEL[@id = '0']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
+			safeClick("//LABEL[@id = '2']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
+			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
+			driver.get("http://localhost:4000/");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
+			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT | user | input:user:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  | click:button:");
+			safeClick("//BUTTON[@title = 'Invite']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
+			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Ok | click:button:ok");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Ok')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Ok')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | menu | click:button:menu");
+			safeClick("//BUTTON[@id = 'crawljax-menu']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-menu'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Leave | click:button: leave");
+			safeClick("//BUTTON[contains(normalize-space(.), ' Leave')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Leave')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Logout | click:button: logout");
+			safeClick("//BUTTON[@id = 'crawljax-logout']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-logout'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
+			safeClick("/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[2]/ASIDE[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[2]/ASIDE[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT | user | input:user:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Recorded transition to state16.html | click:span:recorded transition to state16.html");
+			safeClick("/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[2]/ASIDE[1]/DIV[1]/LABEL[1]/SPAN[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[2]/ASIDE[1]/DIV[1]/LABEL[1]/SPAN[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Logout | click:button: logout");
+			safeClick("//BUTTON[@id = 'crawljax-logout']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-logout'] | " + e); markDriverBroken(e); }
 	}
 
 	@Test()
 	public void test009() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -2016,19 +2016,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -2156,15 +2156,15 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[2]/ASIDE[1]/DIV[1]/LABEL[1]/SPAN[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: CLICK |  Logout | click:button: logout");
-			safeClick("//BUTTON[@id = 'crawljax-logout']");
+			System.out.println("STEP: CLICK | Choose a language English English Choose a language English English | click:div:choose a language english english choose a language english english");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]");
 			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-logout'] | " + e); markDriverBroken(e); }
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1] | " + e); markDriverBroken(e); }
 	}
 
 	@Test()
 	public void test010() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -2229,19 +2229,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -2377,7 +2377,7 @@ try {
 
 	@Test()
 	public void test011() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -2442,19 +2442,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -2572,15 +2572,15 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[2]/ASIDE[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: CLICK | on | click:input:on");
-			safeClick("/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[2]/ASIDE[1]/DIV[1]/LABEL[1]/INPUT[1]");
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
 			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[2]/ASIDE[1]/DIV[1]/LABEL[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
 	}
 
 	@Test()
 	public void test012() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -2645,29 +2645,6 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  | click:button:");
-			safeClick("//BUTTON[@title = 'Invite']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
-		try {
 			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
@@ -2681,389 +2658,6 @@ try {
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
 			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
-			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Ok | click:button:ok");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Ok')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Ok')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | menu | click:button:menu");
-			safeClick("//BUTTON[@id = 'crawljax-menu']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-menu'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Leave | click:button: leave");
-			safeClick("//BUTTON[contains(normalize-space(.), ' Leave')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Leave')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Logout | click:button: logout");
-			safeClick("//BUTTON[@id = 'crawljax-logout']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-logout'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
-			safeClick("/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[2]/ASIDE[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[2]/ASIDE[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-	}
-
-	@Test()
-	public void test013() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
-		driver.get(APP_URL);
-		adaptiveSleep(250);
-		try {
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) {}
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Previous | click:div:previous");
-			safeClick("//LABEL[@id = '1']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create | commit:create");
-			safeClick("//LABEL[@id = '0']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
-			safeClick("//LABEL[@id = '2']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
-			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
-			driver.get("http://localhost:4000/");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
-			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT | user | input:user:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  | click:button:");
-			safeClick("//BUTTON[@title = 'Invite']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
-			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Ok | click:button:ok");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Ok')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Ok')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | menu | click:button:menu");
-			safeClick("//BUTTON[@id = 'crawljax-menu']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-menu'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Leave | click:button: leave");
-			safeClick("//BUTTON[contains(normalize-space(.), ' Leave')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Leave')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Logout | click:button: logout");
-			safeClick("//BUTTON[@id = 'crawljax-logout']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-logout'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
-			safeClick("/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[2]/ASIDE[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[2]/ASIDE[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Choose a language English English Choose a language English English | click:div:choose a language english english choose a language english english");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1] | " + e); markDriverBroken(e); }
-	}
-
-	@Test()
-	public void test014() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
-		driver.get(APP_URL);
-		adaptiveSleep(250);
-		try {
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) {}
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Previous | click:div:previous");
-			safeClick("//LABEL[@id = '1']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create | commit:create");
-			safeClick("//LABEL[@id = '0']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
-			safeClick("//LABEL[@id = '2']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
-			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
-			driver.get("http://localhost:4000/");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
-			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT | user | input:user:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -3188,8 +2782,8 @@ try {
 	}
 
 	@Test()
-	public void test015() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+	public void test013() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -3254,19 +2848,222 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  | click:button:");
+			safeClick("//BUTTON[@title = 'Invite']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
+			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Ok | click:button:ok");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Ok')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Ok')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | menu | click:button:menu");
+			safeClick("//BUTTON[@id = 'crawljax-menu']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-menu'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Leave | click:button: leave");
+			safeClick("//BUTTON[contains(normalize-space(.), ' Leave')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Leave')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Logout | click:button: logout");
+			safeClick("//BUTTON[@id = 'crawljax-logout']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-logout'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
+			safeClick("/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[2]/ASIDE[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[2]/ASIDE[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | on | click:input:on");
+			safeClick("/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[2]/ASIDE[1]/DIV[1]/LABEL[1]/INPUT[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[2]/ASIDE[1]/DIV[1]/LABEL[1]/INPUT[1] | " + e); markDriverBroken(e); }
+	}
+
+	@Test()
+	public void test014() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
+		driver.get(APP_URL);
+		adaptiveSleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Previous | click:div:previous");
+			safeClick("//LABEL[@id = '1']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create | commit:create");
+			safeClick("//LABEL[@id = '0']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
+			safeClick("//LABEL[@id = '2']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
+			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
+			driver.get("http://localhost:4000/");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
+			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT | user | input:user:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -3388,11 +3185,214 @@ try {
 			safeClick("//BUTTON[contains(normalize-space(.), ' Leave')]");
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Leave')] | " + e); markDriverBroken(e); }
+	}
+
+	@Test()
+	public void test015() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
+		driver.get(APP_URL);
+		adaptiveSleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Previous | click:div:previous");
+			safeClick("//LABEL[@id = '1']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create | commit:create");
+			safeClick("//LABEL[@id = '0']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
+			safeClick("//LABEL[@id = '2']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
+			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
+			driver.get("http://localhost:4000/");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
+			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT | user | input:user:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  | click:button:");
+			safeClick("//BUTTON[@title = 'Invite']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
+			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Ok | click:button:ok");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Ok')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Ok')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | menu | click:button:menu");
+			safeClick("//BUTTON[@id = 'crawljax-menu']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-menu'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Leave | click:button: leave");
+			safeClick("//BUTTON[contains(normalize-space(.), ' Leave')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Leave')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Logout | click:button: logout");
+			safeClick("//BUTTON[@id = 'crawljax-logout']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-logout'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
+			safeClick("/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[2]/ASIDE[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[2]/ASIDE[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Logout | click:button: logout");
+			safeClick("//BUTTON[@id = 'crawljax-logout']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-logout'] | " + e); markDriverBroken(e); }
 	}
 
 	@Test()
 	public void test016() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -3457,19 +3457,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -3587,15 +3587,15 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[2]/ASIDE[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: CLICK |  Logout | click:button: logout");
-			safeClick("//BUTTON[@id = 'crawljax-logout']");
+			System.out.println("STEP: CLICK | Choose a language English English Choose a language English English | click:div:choose a language english english choose a language english english");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]");
 			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-logout'] | " + e); markDriverBroken(e); }
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1] | " + e); markDriverBroken(e); }
 	}
 
 	@Test()
 	public void test017() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -3660,19 +3660,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -3798,7 +3798,7 @@ try {
 
 	@Test()
 	public void test018() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -3863,19 +3863,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -3983,20 +3983,25 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-logout'] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
+			safeClick("/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[2]/ASIDE[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
 			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[2]/ASIDE[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
+			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
 	}
 
 	@Test()
 	public void test019() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -4061,19 +4066,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -4181,15 +4186,20 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-logout'] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: CLICK | Choose a language English English Choose a language English English | click:div:choose a language english english choose a language english english");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]");
+			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
 			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1] | " + e); markDriverBroken(e); }
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
 	}
 
 	@Test()
 	public void test020() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -4254,19 +4264,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -4382,7 +4392,7 @@ try {
 
 	@Test()
 	public void test021() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -4447,19 +4457,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -4567,10 +4577,198 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-logout'] | " + e); markDriverBroken(e); }
 		try {
+			System.out.println("STEP: CLICK | Choose a language English English Choose a language English English | click:div:choose a language english english choose a language english english");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1] | " + e); markDriverBroken(e); }
+	}
+
+	@Test()
+	public void test022() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
+		driver.get(APP_URL);
+		adaptiveSleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) {}
+		try {
 			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "User");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Previous | click:div:previous");
+			safeClick("//LABEL[@id = '1']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create | commit:create");
+			safeClick("//LABEL[@id = '0']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
+			safeClick("//LABEL[@id = '2']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
+			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
+			driver.get("http://localhost:4000/");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
+			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT | user | input:user:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  | click:button:");
+			safeClick("//BUTTON[@title = 'Invite']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
+			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Ok | click:button:ok");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Ok')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Ok')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | menu | click:button:menu");
+			safeClick("//BUTTON[@id = 'crawljax-menu']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-menu'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Leave | click:button: leave");
+			safeClick("//BUTTON[contains(normalize-space(.), ' Leave')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Leave')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Logout | click:button: logout");
+			safeClick("//BUTTON[@id = 'crawljax-logout']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-logout'] | " + e); markDriverBroken(e); }
 		try {
 			System.out.println("STEP: CLICK | Choose a language English English Choose a language English English | click:div:choose a language english english choose a language english english");
 			safeClick("/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[2]/ASIDE[1]/DIV[1]/DIV[1]");
@@ -4579,206 +4777,8 @@ try {
 	}
 
 	@Test()
-	public void test022() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
-		driver.get(APP_URL);
-		adaptiveSleep(250);
-		try {
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) {}
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Previous | click:div:previous");
-			safeClick("//LABEL[@id = '1']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create | commit:create");
-			safeClick("//LABEL[@id = '0']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
-			safeClick("//LABEL[@id = '2']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
-			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
-			driver.get("http://localhost:4000/");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
-			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT | user | input:user:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  | click:button:");
-			safeClick("//BUTTON[@title = 'Invite']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
-			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Ok | click:button:ok");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Ok')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Ok')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | menu | click:button:menu");
-			safeClick("//BUTTON[@id = 'crawljax-menu']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-menu'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Leave | click:button: leave");
-			safeClick("//BUTTON[contains(normalize-space(.), ' Leave')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Leave')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Logout | click:button: logout");
-			safeClick("//BUTTON[@id = 'crawljax-logout']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-logout'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "User");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Leave | click:button: leave");
-			safeClick("//BUTTON[contains(normalize-space(.), ' Leave')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Leave')] | " + e); markDriverBroken(e); }
-	}
-
-	@Test()
 	public void test023() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -4843,19 +4843,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -4963,20 +4963,15 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-logout'] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "User");
+			System.out.println("STEP: CLICK |  Leave | click:button: leave");
+			safeClick("//BUTTON[contains(normalize-space(.), ' Leave')]");
 			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Logout | click:button: logout");
-			safeClick("//BUTTON[@id = 'crawljax-logout']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-logout'] | " + e); markDriverBroken(e); }
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Leave')] | " + e); markDriverBroken(e); }
 	}
 
 	@Test()
 	public void test024() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -5041,19 +5036,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -5160,6 +5155,204 @@ try {
 			safeClick("//BUTTON[@id = 'crawljax-logout']");
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-logout'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Logout | click:button: logout");
+			safeClick("//BUTTON[@id = 'crawljax-logout']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-logout'] | " + e); markDriverBroken(e); }
+	}
+
+	@Test()
+	public void test025() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
+		driver.get(APP_URL);
+		adaptiveSleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Previous | click:div:previous");
+			safeClick("//LABEL[@id = '1']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create | commit:create");
+			safeClick("//LABEL[@id = '0']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
+			safeClick("//LABEL[@id = '2']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
+			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
+			driver.get("http://localhost:4000/");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
+			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT | user | input:user:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  | click:button:");
+			safeClick("//BUTTON[@title = 'Invite']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
+			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Ok | click:button:ok");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Ok')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Ok')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | menu | click:button:menu");
+			safeClick("//BUTTON[@id = 'crawljax-menu']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-menu'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Leave | click:button: leave");
+			safeClick("//BUTTON[contains(normalize-space(.), ' Leave')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Leave')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Logout | click:button: logout");
+			safeClick("//BUTTON[@id = 'crawljax-logout']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-logout'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "Work");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
 			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "User");
@@ -5173,8 +5366,8 @@ try {
 	}
 
 	@Test()
-	public void test025() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+	public void test026() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -5239,19 +5432,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -5361,8 +5554,8 @@ try {
 	}
 
 	@Test()
-	public void test026() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+	public void test027() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -5427,19 +5620,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -5549,8 +5742,8 @@ try {
 	}
 
 	@Test()
-	public void test027() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+	public void test028() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -5615,19 +5808,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -5737,8 +5930,8 @@ try {
 	}
 
 	@Test()
-	public void test028() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+	public void test029() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -5803,19 +5996,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -5925,196 +6118,8 @@ try {
 	}
 
 	@Test()
-	public void test029() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
-		driver.get(APP_URL);
-		adaptiveSleep(250);
-		try {
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) {}
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Previous | click:div:previous");
-			safeClick("//LABEL[@id = '1']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create | commit:create");
-			safeClick("//LABEL[@id = '0']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
-			safeClick("//LABEL[@id = '2']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
-			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
-			driver.get("http://localhost:4000/");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
-			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT | user | input:user:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  | click:button:");
-			safeClick("//BUTTON[@title = 'Invite']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
-			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Ok | click:button:ok");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Ok')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Ok')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | menu | click:button:menu");
-			safeClick("//BUTTON[@id = 'crawljax-menu']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-menu'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Leave | click:button: leave");
-			safeClick("//BUTTON[contains(normalize-space(.), ' Leave')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Leave')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Leave | click:button: leave");
-			safeClick("//BUTTON[contains(normalize-space(.), ' Leave')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Leave')] | " + e); markDriverBroken(e); }
-	}
-
-	@Test()
 	public void test030() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -6179,19 +6184,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -6294,15 +6299,15 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Leave')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: CLICK | Fork me on | click:a:fork me on");
-			safeClick("//A[contains(normalize-space(.), 'Fork me on')]");
+			System.out.println("STEP: CLICK |  Leave | click:button: leave");
+			safeClick("//BUTTON[contains(normalize-space(.), ' Leave')]");
 			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Fork me on')] | " + e); markDriverBroken(e); }
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Leave')] | " + e); markDriverBroken(e); }
 	}
 
 	@Test()
 	public void test031() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -6367,19 +6372,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -6490,7 +6495,7 @@ try {
 
 	@Test()
 	public void test032() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -6555,19 +6560,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -6647,27 +6652,38 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-menu'] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: CLICK | on | click:input:on");
-			safeClick("/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[2]/ASIDE[1]/DIV[1]/LABEL[1]/INPUT[1]");
+			System.out.println("STEP: CLICK |  Leave | click:button: leave");
+			safeClick("//BUTTON[contains(normalize-space(.), ' Leave')]");
 			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[2]/ASIDE[1]/DIV[1]/LABEL[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Leave')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Fork me on | click:a:fork me on");
+			safeClick("//A[contains(normalize-space(.), 'Fork me on')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Fork me on')] | " + e); markDriverBroken(e); }
 	}
 
 	@Test()
 	public void test033() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -6732,19 +6748,184 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  | click:button:");
+			safeClick("//BUTTON[@title = 'Invite']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
+			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Ok | click:button:ok");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Ok')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Ok')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | menu | click:button:menu");
+			safeClick("//BUTTON[@id = 'crawljax-menu']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-menu'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | menu | click:button:menu");
+			safeClick("//BUTTON[@id = 'crawljax-menu']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-menu'] | " + e); markDriverBroken(e); }
+	}
+
+	@Test()
+	public void test034() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
+		driver.get(APP_URL);
+		adaptiveSleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Previous | click:div:previous");
+			safeClick("//LABEL[@id = '1']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create | commit:create");
+			safeClick("//LABEL[@id = '0']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
+			safeClick("//LABEL[@id = '2']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
+			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
+			driver.get("http://localhost:4000/");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
+			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT | user | input:user:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -6831,173 +7012,8 @@ try {
 	}
 
 	@Test()
-	public void test034() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
-		driver.get(APP_URL);
-		adaptiveSleep(250);
-		try {
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) {}
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Previous | click:div:previous");
-			safeClick("//LABEL[@id = '1']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create | commit:create");
-			safeClick("//LABEL[@id = '0']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
-			safeClick("//LABEL[@id = '2']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
-			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
-			driver.get("http://localhost:4000/");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
-			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT | user | input:user:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  | click:button:");
-			safeClick("//BUTTON[@title = 'Invite']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
-			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Ok | click:button:ok");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Ok')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Ok')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | menu | click:button:menu");
-			safeClick("//BUTTON[@id = 'crawljax-menu']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-menu'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Choose a language English English Choose a language English English | click:div:choose a language english english choose a language english english");
-			safeClick("//DIV[contains(normalize-space(.), 'Choose a language English English Choose a language English English')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[contains(normalize-space(.), 'Choose a language English English Choose a language English English')] | " + e); markDriverBroken(e); }
-	}
-
-	@Test()
 	public void test035() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -7062,19 +7078,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -7171,11 +7187,16 @@ try {
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Delete | crud_or_detail: delete");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[19]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[19]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
 	}
 
 	@Test()
 	public void test036() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -7240,19 +7261,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -7309,8 +7330,747 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Ok')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | menu | click:button:menu");
+			safeClick("//BUTTON[@id = 'crawljax-menu']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-menu'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | on | click:input:on");
+			safeClick("/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[2]/ASIDE[1]/DIV[1]/LABEL[1]/INPUT[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[2]/ASIDE[1]/DIV[1]/LABEL[1]/INPUT[1] | " + e); markDriverBroken(e); }
+	}
+
+	@Test()
+	public void test037() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
+		driver.get(APP_URL);
+		adaptiveSleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Previous | click:div:previous");
+			safeClick("//LABEL[@id = '1']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create | commit:create");
+			safeClick("//LABEL[@id = '0']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
+			safeClick("//LABEL[@id = '2']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
+			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
+			driver.get("http://localhost:4000/");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
+			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT | user | input:user:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  | click:button:");
+			safeClick("//BUTTON[@title = 'Invite']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
+			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Ok | click:button:ok");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Ok')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Ok')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | menu | click:button:menu");
+			safeClick("//BUTTON[@id = 'crawljax-menu']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-menu'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Delete | crud_or_detail: delete");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+	}
+
+	@Test()
+	public void test038() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
+		driver.get(APP_URL);
+		adaptiveSleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Previous | click:div:previous");
+			safeClick("//LABEL[@id = '1']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create | commit:create");
+			safeClick("//LABEL[@id = '0']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
+			safeClick("//LABEL[@id = '2']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
+			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
+			driver.get("http://localhost:4000/");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
+			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT | user | input:user:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  | click:button:");
+			safeClick("//BUTTON[@title = 'Invite']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
+			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Ok | click:button:ok");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Ok')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Ok')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | menu | click:button:menu");
+			safeClick("//BUTTON[@id = 'crawljax-menu']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-menu'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Work remotely  | click:span:work remotely ");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/SPAN[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/SPAN[1] | " + e); markDriverBroken(e); }
+	}
+
+	@Test()
+	public void test039() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
+		driver.get(APP_URL);
+		adaptiveSleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Previous | click:div:previous");
+			safeClick("//LABEL[@id = '1']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create | commit:create");
+			safeClick("//LABEL[@id = '0']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
+			safeClick("//LABEL[@id = '2']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
+			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
+			driver.get("http://localhost:4000/");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
+			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT | user | input:user:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  | click:button:");
+			safeClick("//BUTTON[@title = 'Invite']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
+			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Ok | click:button:ok");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Ok')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Ok')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Delete | crud_or_detail: delete");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[19]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[19]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+	}
+
+	@Test()
+	public void test040() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
+		driver.get(APP_URL);
+		adaptiveSleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Previous | click:div:previous");
+			safeClick("//LABEL[@id = '1']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create | commit:create");
+			safeClick("//LABEL[@id = '0']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
+			safeClick("//LABEL[@id = '2']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
+			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
+			driver.get("http://localhost:4000/");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
+			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT | user | input:user:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  | click:button:");
+			safeClick("//BUTTON[@title = 'Invite']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
+			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Delete | crud_or_detail: delete");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+	}
+
+	@Test()
+	public void test041() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
+		driver.get(APP_URL);
+		adaptiveSleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Previous | click:div:previous");
+			safeClick("//LABEL[@id = '1']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create | commit:create");
+			safeClick("//LABEL[@id = '0']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
+			safeClick("//LABEL[@id = '2']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
+			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
+			driver.get("http://localhost:4000/");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
+			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT | user | input:user:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  | click:button:");
+			safeClick("//BUTTON[@title = 'Invite']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
+			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
@@ -7320,6 +8080,244 @@ try {
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Work  | click:span:work ");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/SPAN[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/SPAN[1] | " + e); markDriverBroken(e); }
+	}
+
+	@Test()
+	public void test042() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
+		driver.get(APP_URL);
+		adaptiveSleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Previous | click:div:previous");
+			safeClick("//LABEL[@id = '1']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create | commit:create");
+			safeClick("//LABEL[@id = '0']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
+			safeClick("//LABEL[@id = '2']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
+			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
+			driver.get("http://localhost:4000/");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
+			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT | user | input:user:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  | click:button:");
+			safeClick("//BUTTON[@title = 'Invite']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
+			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  | click:button:");
+			safeClick("//BUTTON[@title = 'Invite']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
+	}
+
+	@Test()
+	public void test043() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
+		driver.get(APP_URL);
+		adaptiveSleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Previous | click:div:previous");
+			safeClick("//LABEL[@id = '1']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create | commit:create");
+			safeClick("//LABEL[@id = '0']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
+			safeClick("//LABEL[@id = '2']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
+			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
+			driver.get("http://localhost:4000/");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
+			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT | user | input:user:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  | click:button:");
+			safeClick("//BUTTON[@title = 'Invite']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
+			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
 		try {
 			System.out.println("STEP: CLICK |  Delete | crud_or_detail: delete");
 			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
@@ -7328,953 +8326,8 @@ try {
 	}
 
 	@Test()
-	public void test037() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
-		driver.get(APP_URL);
-		adaptiveSleep(250);
-		try {
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) {}
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Previous | click:div:previous");
-			safeClick("//LABEL[@id = '1']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create | commit:create");
-			safeClick("//LABEL[@id = '0']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
-			safeClick("//LABEL[@id = '2']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
-			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
-			driver.get("http://localhost:4000/");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
-			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT | user | input:user:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  | click:button:");
-			safeClick("//BUTTON[@title = 'Invite']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
-			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Ok | click:button:ok");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Ok')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Ok')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Work remotely  | click:span:work remotely ");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/SPAN[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/SPAN[1] | " + e); markDriverBroken(e); }
-	}
-
-	@Test()
-	public void test038() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
-		driver.get(APP_URL);
-		adaptiveSleep(250);
-		try {
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) {}
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Previous | click:div:previous");
-			safeClick("//LABEL[@id = '1']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create | commit:create");
-			safeClick("//LABEL[@id = '0']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
-			safeClick("//LABEL[@id = '2']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
-			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
-			driver.get("http://localhost:4000/");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
-			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT | user | input:user:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  | click:button:");
-			safeClick("//BUTTON[@title = 'Invite']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
-			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Ok | click:button:ok");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Ok')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Ok')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Work remotely  | click:span:work remotely ");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/SPAN[1]/SPAN[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/SPAN[1]/SPAN[1] | " + e); markDriverBroken(e); }
-	}
-
-	@Test()
-	public void test039() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
-		driver.get(APP_URL);
-		adaptiveSleep(250);
-		try {
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) {}
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Previous | click:div:previous");
-			safeClick("//LABEL[@id = '1']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create | commit:create");
-			safeClick("//LABEL[@id = '0']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
-			safeClick("//LABEL[@id = '2']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
-			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
-			driver.get("http://localhost:4000/");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
-			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT | user | input:user:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  | click:button:");
-			safeClick("//BUTTON[@title = 'Invite']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
-			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Ok | click:button:ok");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Ok')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Ok')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-	}
-
-	@Test()
-	public void test040() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
-		driver.get(APP_URL);
-		adaptiveSleep(250);
-		try {
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) {}
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Previous | click:div:previous");
-			safeClick("//LABEL[@id = '1']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create | commit:create");
-			safeClick("//LABEL[@id = '0']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
-			safeClick("//LABEL[@id = '2']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
-			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
-			driver.get("http://localhost:4000/");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
-			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT | user | input:user:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  | click:button:");
-			safeClick("//BUTTON[@title = 'Invite']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
-			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  | click:button:");
-			safeClick("//BUTTON[@title = 'Invite']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
-	}
-
-	@Test()
-	public void test041() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
-		driver.get(APP_URL);
-		adaptiveSleep(250);
-		try {
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) {}
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Previous | click:div:previous");
-			safeClick("//LABEL[@id = '1']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create | commit:create");
-			safeClick("//LABEL[@id = '0']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
-			safeClick("//LABEL[@id = '2']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
-			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
-			driver.get("http://localhost:4000/");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
-			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT | user | input:user:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  | click:button:");
-			safeClick("//BUTTON[@title = 'Invite']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
-			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
-			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
-	}
-
-	@Test()
-	public void test042() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
-		driver.get(APP_URL);
-		adaptiveSleep(250);
-		try {
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) {}
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Previous | click:div:previous");
-			safeClick("//LABEL[@id = '1']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create | commit:create");
-			safeClick("//LABEL[@id = '0']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
-			safeClick("//LABEL[@id = '2']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
-			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
-			driver.get("http://localhost:4000/");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
-			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT | user | input:user:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  | click:button:");
-			safeClick("//BUTTON[@title = 'Invite']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
-			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Work  | click:span:work ");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/SPAN[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/SPAN[1] | " + e); markDriverBroken(e); }
-	}
-
-	@Test()
-	public void test043() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
-		driver.get(APP_URL);
-		adaptiveSleep(250);
-		try {
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) {}
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Previous | click:div:previous");
-			safeClick("//LABEL[@id = '1']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create | commit:create");
-			safeClick("//LABEL[@id = '0']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
-			safeClick("//LABEL[@id = '2']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
-			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
-			driver.get("http://localhost:4000/");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
-			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT | user | input:user:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  | click:button:");
-			safeClick("//BUTTON[@title = 'Invite']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
-			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Work remotely  | click:span:work remotely ");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/SPAN[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/SPAN[1] | " + e); markDriverBroken(e); }
-	}
-
-	@Test()
 	public void test044() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -8339,29 +8392,6 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  | click:button:");
-			safeClick("//BUTTON[@title = 'Invite']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
-		try {
 			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
@@ -8380,20 +8410,32 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
-			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
+			System.out.println("STEP: CLICK |  | click:button:");
+			safeClick("//BUTTON[@title = 'Invite']");
 			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: CLICK | Time off  | click:span:time off ");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/SPAN[1]");
+			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/SPAN[1] | " + e); markDriverBroken(e); }
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  | click:button:");
+			safeClick("//BUTTON[@title = 'Invite']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
 	}
 
 	@Test()
 	public void test045() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -8458,29 +8500,6 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  | click:button:");
-			safeClick("//BUTTON[@title = 'Invite']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
-		try {
 			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
@@ -8499,20 +8518,20 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
-			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
+			System.out.println("STEP: CLICK |  | click:button:");
+			safeClick("//BUTTON[@title = 'Invite']");
 			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: CLICK | Time off  | click:span:time off ");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/SPAN[1]/SPAN[1]");
+			System.out.println("STEP: CLICK |  Delete | crud_or_detail: delete");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
 			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/SPAN[1]/SPAN[1] | " + e); markDriverBroken(e); }
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
 	}
 
 	@Test()
 	public void test046() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -8577,29 +8596,6 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  | click:button:");
-			safeClick("//BUTTON[@title = 'Invite']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
-		try {
 			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
@@ -8618,20 +8614,38 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
-			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
+			System.out.println("STEP: CLICK |  | click:button:");
+			safeClick("//BUTTON[@title = 'Invite']");
 			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: CLICK | Work  | click:span:work ");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/SPAN[1]/SPAN[1]");
+			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/SPAN[1]/SPAN[1] | " + e); markDriverBroken(e); }
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Ok | click:button:ok");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Ok')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Ok')] | " + e); markDriverBroken(e); }
 	}
 
 	@Test()
 	public void test047() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -8695,29 +8709,6 @@ try {
 			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  | click:button:");
-			safeClick("//BUTTON[@title = 'Invite']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
 		try {
 			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
@@ -8732,717 +8723,6 @@ try {
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
 			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
-			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  | click:span:");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/SPAN[1]/SPAN[1]/SPAN[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/SPAN[1]/SPAN[1]/SPAN[1] | " + e); markDriverBroken(e); }
-	}
-
-	@Test()
-	public void test048() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
-		driver.get(APP_URL);
-		adaptiveSleep(250);
-		try {
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) {}
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Previous | click:div:previous");
-			safeClick("//LABEL[@id = '1']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create | commit:create");
-			safeClick("//LABEL[@id = '0']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
-			safeClick("//LABEL[@id = '2']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
-			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
-			driver.get("http://localhost:4000/");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
-			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT | user | input:user:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  | click:button:");
-			safeClick("//BUTTON[@title = 'Invite']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
-			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Delete | crud_or_detail: delete");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-	}
-
-	@Test()
-	public void test049() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
-		driver.get(APP_URL);
-		adaptiveSleep(250);
-		try {
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) {}
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Previous | click:div:previous");
-			safeClick("//LABEL[@id = '1']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create | commit:create");
-			safeClick("//LABEL[@id = '0']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
-			safeClick("//LABEL[@id = '2']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
-			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
-			driver.get("http://localhost:4000/");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
-			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT | user | input:user:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  | click:button:");
-			safeClick("//BUTTON[@title = 'Invite']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
-			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | menu | click:button:menu");
-			safeClick("//BUTTON[@id = 'crawljax-menu']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-menu'] | " + e); markDriverBroken(e); }
-	}
-
-	@Test()
-	public void test050() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
-		driver.get(APP_URL);
-		adaptiveSleep(250);
-		try {
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) {}
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Previous | click:div:previous");
-			safeClick("//LABEL[@id = '1']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create | commit:create");
-			safeClick("//LABEL[@id = '0']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
-			safeClick("//LABEL[@id = '2']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
-			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
-			driver.get("http://localhost:4000/");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
-			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT | user | input:user:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  | click:button:");
-			safeClick("//BUTTON[@title = 'Invite']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
-			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Work  | click:span:work ");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/SPAN[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/SPAN[1] | " + e); markDriverBroken(e); }
-	}
-
-	@Test()
-	public void test051() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
-		driver.get(APP_URL);
-		adaptiveSleep(250);
-		try {
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) {}
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Previous | click:div:previous");
-			safeClick("//LABEL[@id = '1']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create | commit:create");
-			safeClick("//LABEL[@id = '0']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
-			safeClick("//LABEL[@id = '2']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
-			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
-			driver.get("http://localhost:4000/");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
-			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT | user | input:user:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  | click:button:");
-			safeClick("//BUTTON[@title = 'Invite']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard");
-			safeClick("//BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-	}
-
-	@Test()
-	public void test052() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
-		driver.get(APP_URL);
-		adaptiveSleep(250);
-		try {
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) {}
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Previous | click:div:previous");
-			safeClick("//LABEL[@id = '1']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create | commit:create");
-			safeClick("//LABEL[@id = '0']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
-			safeClick("//LABEL[@id = '2']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
-			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
-			driver.get("http://localhost:4000/");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
-			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT | user | input:user:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  | click:button:");
-			safeClick("//BUTTON[@title = 'Invite']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  | click:button:");
-			safeClick("//BUTTON[@title = 'Invite']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
-	}
-
-	@Test()
-	public void test053() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
-		driver.get(APP_URL);
-		adaptiveSleep(250);
-		try {
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) {}
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Previous | click:div:previous");
-			safeClick("//LABEL[@id = '1']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create | commit:create");
-			safeClick("//LABEL[@id = '0']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
-			safeClick("//LABEL[@id = '2']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
-			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
-			driver.get("http://localhost:4000/");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
-			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT | user | input:user:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -9460,8 +8740,8 @@ try {
 	}
 
 	@Test()
-	public void test054() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+	public void test048() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -9526,19 +8806,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -9556,8 +8836,8 @@ try {
 	}
 
 	@Test()
-	public void test055() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+	public void test049() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -9622,19 +8902,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -9652,8 +8932,8 @@ try {
 	}
 
 	@Test()
-	public void test056() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+	public void test050() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -9718,211 +8998,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  | click:button:");
-			safeClick("//BUTTON[@title = 'Invite']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Time off  | click:span:time off ");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/SPAN[1]/SPAN[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/SPAN[1]/SPAN[1] | " + e); markDriverBroken(e); }
-	}
-
-	@Test()
-	public void test057() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
-		driver.get(APP_URL);
-		adaptiveSleep(250);
-		try {
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) {}
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Previous | click:div:previous");
-			safeClick("//LABEL[@id = '1']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create | commit:create");
-			safeClick("//LABEL[@id = '0']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
-			safeClick("//LABEL[@id = '2']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
-			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
-			driver.get("http://localhost:4000/");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
-			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT | user | input:user:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  | click:button:");
-			safeClick("//BUTTON[@title = 'Invite']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | menu | click:button:menu");
-			safeClick("//BUTTON[@id = 'crawljax-menu']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-menu'] | " + e); markDriverBroken(e); }
-	}
-
-	@Test()
-	public void test058() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
-		driver.get(APP_URL);
-		adaptiveSleep(250);
-		try {
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) {}
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Previous | click:div:previous");
-			safeClick("//LABEL[@id = '1']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create | commit:create");
-			safeClick("//LABEL[@id = '0']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
-			safeClick("//LABEL[@id = '2']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
-			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
-			driver.get("http://localhost:4000/");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
-			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT | user | input:user:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -9940,8 +9028,8 @@ try {
 	}
 
 	@Test()
-	public void test059() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+	public void test051() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -10006,19 +9094,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -10029,33 +9117,15 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:new work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "New Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			System.out.println("STEP: CLICK | menu | click:button:menu");
+			safeClick("//BUTTON[@id = 'crawljax-menu']");
 			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:new time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "New Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:new work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "New Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Ok | click:button:ok");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Ok')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Ok')] | " + e); markDriverBroken(e); }
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@id = 'crawljax-menu'] | " + e); markDriverBroken(e); }
 	}
 
 	@Test()
-	public void test060() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+	public void test052() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -10120,19 +9190,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -10150,8 +9220,8 @@ try {
 	}
 
 	@Test()
-	public void test061() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+	public void test053() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -10216,19 +9286,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -10246,8 +9316,8 @@ try {
 	}
 
 	@Test()
-	public void test062() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+	public void test054() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -10312,19 +9382,115 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK |  | click:button:");
+			safeClick("//BUTTON[@title = 'Invite']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Time off  | click:span:time off ");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/SPAN[1]/SPAN[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/SPAN[1]/SPAN[1] | " + e); markDriverBroken(e); }
+	}
+
+	@Test()
+	public void test055() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
+		driver.get(APP_URL);
+		adaptiveSleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Previous | click:div:previous");
+			safeClick("//LABEL[@id = '1']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create | commit:create");
+			safeClick("//LABEL[@id = '0']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
+			safeClick("//LABEL[@id = '2']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
+			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
+			driver.get("http://localhost:4000/");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
+			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT | user | input:user:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
+			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -10342,8 +9508,8 @@ try {
 	}
 
 	@Test()
-	public void test063() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+	public void test056() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -10408,19 +9574,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -10438,8 +9604,8 @@ try {
 	}
 
 	@Test()
-	public void test064() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+	public void test057() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -10504,115 +9670,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  | click:button:");
-			safeClick("//BUTTON[@title = 'Invite']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
-			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
-	}
-
-	@Test()
-	public void test065() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
-		driver.get(APP_URL);
-		adaptiveSleep(250);
-		try {
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) {}
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Previous | click:div:previous");
-			safeClick("//LABEL[@id = '1']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create | commit:create");
-			safeClick("//LABEL[@id = '0']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
-			safeClick("//LABEL[@id = '2']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
-			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
-			driver.get("http://localhost:4000/");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
-			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT | user | input:user:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -10630,8 +9700,8 @@ try {
 	}
 
 	@Test()
-	public void test066() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+	public void test058() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -10696,19 +9766,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -10719,15 +9789,15 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: CLICK |  | click:span:");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/SPAN[1]/SPAN[1]/SPAN[1]");
+			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
+			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
 			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/SPAN[1]/SPAN[1]/SPAN[1] | " + e); markDriverBroken(e); }
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
 	}
 
 	@Test()
-	public void test067() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+	public void test059() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -10792,115 +9862,19 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  | click:button:");
-			safeClick("//BUTTON[@title = 'Invite']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[@title = 'Invite'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK |  Delete | crud_or_detail: delete");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-	}
-
-	@Test()
-	public void test068() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
-		driver.get(APP_URL);
-		adaptiveSleep(250);
-		try {
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
-			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) {}
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Previous | click:div:previous");
-			safeClick("//LABEL[@id = '1']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create | commit:create");
-			safeClick("//LABEL[@id = '0']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
-			safeClick("//LABEL[@id = '2']");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
-			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
-			driver.get("http://localhost:4000/");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
-			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT | user | input:user:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
-			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: CLICK | Create a new session | add_or_open:create a new session");
-			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
-			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			System.out.println("STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
 			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
 			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
 			adaptiveSleep(250);
@@ -10931,8 +9905,8 @@ try {
 	}
 
 	@Test()
-	public void test069() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+	public void test060() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -10996,6 +9970,24 @@ try {
 			safeClick("//BUTTON[contains(normalize-space(.), 'Create a new session')]");
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Time off");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]", "Work remotely");
+			findVisibleElement("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]").sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
 			System.out.println("STEP: CLICK | menu | click:button:menu");
 			safeClick("//BUTTON[@id = 'crawljax-menu']");
@@ -11004,8 +9996,8 @@ try {
 	}
 
 	@Test()
-	public void test070() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+	public void test061() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -11095,8 +10087,8 @@ try {
 	}
 
 	@Test()
-	public void test071() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+	public void test062() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -11151,6 +10143,69 @@ try {
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
 		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
+			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
+	}
+
+	@Test()
+	public void test063() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
+		driver.get(APP_URL);
+		adaptiveSleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Previous | click:div:previous");
+			safeClick("//LABEL[@id = '1']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create | commit:create");
+			safeClick("//LABEL[@id = '0']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
+			safeClick("//LABEL[@id = '2']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
+			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
+			driver.get("http://localhost:4000/");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
+			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
+		try {
 			System.out.println("STEP: CLICK | Choose a language English English Choose a language English English | click:div:choose a language english english choose a language english english");
 			safeClick("//DIV[contains(normalize-space(.), 'Choose a language English English Choose a language English English')]");
 			adaptiveSleep(250);
@@ -11158,8 +10213,8 @@ try {
 	}
 
 	@Test()
-	public void test072() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+	public void test064() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -11216,8 +10271,8 @@ try {
 	}
 
 	@Test()
-	public void test073() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+	public void test065() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -11274,8 +10329,66 @@ try {
 	}
 
 	@Test()
-	public void test074() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+	public void test066() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
+		driver.get(APP_URL);
+		adaptiveSleep(250);
+		try {
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).clear();
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys("user");
+			driver.findElement(By.xpath("/HTML[1]/BODY/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]")).sendKeys(Keys.ENTER);
+			adaptiveSleep(250);
+		} catch (Exception e) {}
+		try {
+			System.out.println("STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user");
+			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Previous | click:div:previous");
+			safeClick("//LABEL[@id = '1']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '1'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Create | commit:create");
+			safeClick("//LABEL[@id = '0']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '0'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Advanced | click:div:advanced");
+			safeClick("//LABEL[@id = '2']");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //LABEL[@id = '2'] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | EnglishEnglish | click:div:englishenglish");
+			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html");
+			driver.get("http://localhost:4000/");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: NAVIGATE:http://localhost:4000/ | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Let's start | click:button:let's start");
+			safeClick("//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | " + e); markDriverBroken(e); }
+		try {
+			System.out.println("STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way");
+			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
+			adaptiveSleep(250);
+		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
+	}
+
+	@Test()
+	public void test067() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -11327,8 +10440,8 @@ try {
 	}
 
 	@Test()
-	public void test075() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+	public void test068() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -11380,8 +10493,8 @@ try {
 	}
 
 	@Test()
-	public void test076() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+	public void test069() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -11423,8 +10536,8 @@ try {
 	}
 
 	@Test()
-	public void test077() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+	public void test070() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -11466,8 +10579,8 @@ try {
 	}
 
 	@Test()
-	public void test078() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+	public void test071() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -11509,8 +10622,8 @@ try {
 	}
 
 	@Test()
-	public void test079() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+	public void test072() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -11552,8 +10665,8 @@ try {
 	}
 
 	@Test()
-	public void test080() throws Exception {
-		System.out.println("SCENARIO_REASON: To start the session by filling in the required user name and clicking the start button.");
+	public void test073() throws Exception {
+		System.out.println("SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -11590,8 +10703,8 @@ try {
 	}
 
 	@Test()
-	public void test081() throws Exception {
-		System.out.println("SCENARIO_REASON: To navigate to the next state by selecting the untried recorded transition and filling in the required input field.");
+	public void test074() throws Exception {
+		System.out.println("SCENARIO_REASON: To navigate to the next state after filling the required input for the user name.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {
@@ -11610,16 +10723,11 @@ try {
 			safeClick("//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]");
 			adaptiveSleep(250);
 		} catch (Exception e) { System.out.println("STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | " + e); markDriverBroken(e); }
-		try {
-			System.out.println("STEP: INPUT | user | input:user:user");
-			safeType("/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]", "user");
-			adaptiveSleep(250);
-		} catch (Exception e) { System.out.println("STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | " + e); markDriverBroken(e); }
 	}
 
 	@Test()
-	public void test082() throws Exception {
-		System.out.println("SCENARIO_REASON: The user needs to fill in the required input field for their name before proceeding to the next step in the application.");
+	public void test075() throws Exception {
+		System.out.println("SCENARIO_REASON: Fill the required input field for the user name before proceeding to the next step in the application.");
 		driver.get(APP_URL);
 		adaptiveSleep(250);
 		try {

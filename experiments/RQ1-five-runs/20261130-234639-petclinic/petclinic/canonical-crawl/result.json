@@ -1,0 +1,1138 @@
+{
+  "states" : {
+    "state31" : {
+      "name" : "state31",
+      "url" : "http://localhost:3000/petclinic/owners/1",
+      "candidateElements" : [ {
+        "top" : 322,
+        "left" : 454,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-DETAIL[1]/DIV[1]/DIV[1]/BUTTON[2]",
+        "width" : 103,
+        "height" : 36
+      }, {
+        "top" : 322,
+        "left" : 557,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-DETAIL[1]/DIV[1]/DIV[1]/BUTTON[3]",
+        "width" : 116,
+        "height" : 36
+      } ],
+      "fanIn" : 2,
+      "fanOut" : 2,
+      "id" : 31,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793492950154,
+      "nearestState" : "state30"
+    },
+    "state30" : {
+      "name" : "state30",
+      "url" : "http://localhost:3000/petclinic/owners",
+      "candidateElements" : [ {
+        "top" : 202,
+        "left" : 388,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-LIST[1]/DIV[1]/DIV[1]/DIV[1]/TABLE[1]/TBODY[1]/TR[1]/TD[1]/A[1]",
+        "width" : 243,
+        "height" : 16
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 30,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793492947124,
+      "nearestState" : "state29"
+    },
+    "state6" : {
+      "name" : "state6",
+      "url" : "http://localhost:3000/petclinic/welcome",
+      "candidateElements" : [ {
+        "top" : 4,
+        "left" : 461,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/A[1]",
+        "width" : 167,
+        "height" : 76
+      }, {
+        "top" : 86,
+        "left" : 462,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[1]/A[1]",
+        "width" : 158,
+        "height" : 76
+      }, {
+        "top" : 162,
+        "left" : 462,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[2]/A[1]",
+        "width" : 158,
+        "height" : 76
+      }, {
+        "top" : 4,
+        "left" : 628,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
+        "width" : 130,
+        "height" : 76
+      }, {
+        "top" : 4,
+        "left" : 758,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[5]/A[1]",
+        "width" : 143,
+        "height" : 76
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 2,
+      "id" : 6,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793492883978,
+      "nearestState" : "state4"
+    },
+    "state8" : {
+      "name" : "state8",
+      "url" : "http://localhost:3000/petclinic/pettypes",
+      "candidateElements" : [ {
+        "top" : 4,
+        "left" : 628,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
+        "width" : 130,
+        "height" : 76
+      }, {
+        "top" : 4,
+        "left" : 758,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[5]/A[1]",
+        "width" : 143,
+        "height" : 76
+      }, {
+        "top" : 200,
+        "left" : 1045,
+        "xpath" : "//TABLE[@id = 'pettypes']/TBODY[1]/TR[1]/TD[2]/BUTTON[1]",
+        "width" : 55,
+        "height" : 36
+      }, {
+        "top" : 200,
+        "left" : 1100,
+        "xpath" : "//TABLE[@id = 'pettypes']/TBODY[1]/TR[1]/TD[2]/BUTTON[2]",
+        "width" : 72,
+        "height" : 36
+      }, {
+        "top" : 264,
+        "left" : 449,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/APP-PETTYPE-LIST[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[2]",
+        "width" : 56,
+        "height" : 36
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 8,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793492888033,
+      "nearestState" : "state6"
+    },
+    "state4" : {
+      "name" : "state4",
+      "url" : "http://localhost:3000/petclinic/welcome",
+      "candidateElements" : [ {
+        "top" : 4,
+        "left" : 344,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/A[1]",
+        "width" : 117,
+        "height" : 76
+      }, {
+        "top" : 86,
+        "left" : 345,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[1]/A[1]",
+        "width" : 158,
+        "height" : 76
+      }, {
+        "top" : 162,
+        "left" : 345,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[2]/A[1]",
+        "width" : 158,
+        "height" : 76
+      }, {
+        "top" : 4,
+        "left" : 461,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/A[1]",
+        "width" : 167,
+        "height" : 76
+      }, {
+        "top" : 4,
+        "left" : 628,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
+        "width" : 130,
+        "height" : 76
+      }, {
+        "top" : 4,
+        "left" : 758,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[5]/A[1]",
+        "width" : 143,
+        "height" : 76
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 2,
+      "id" : 4,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793492879901,
+      "nearestState" : "index"
+    },
+    "state35" : {
+      "name" : "state35",
+      "url" : "http://localhost:3000/petclinic/owners/1",
+      "candidateElements" : [ {
+        "top" : 501,
+        "left" : 388,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-DETAIL[1]/DIV[1]/DIV[1]/TABLE[2]/TBODY[1]/TR[1]/APP-PET-LIST[1]/TABLE[1]/TBODY[1]/TR[1]/TD[1]/DL[1]/BUTTON[1]",
+        "width" : 81,
+        "height" : 36
+      }, {
+        "top" : 501,
+        "left" : 567,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-DETAIL[1]/DIV[1]/DIV[1]/TABLE[2]/TBODY[1]/TR[1]/APP-PET-LIST[1]/TABLE[1]/TBODY[1]/TR[1]/TD[1]/DL[1]/BUTTON[3]",
+        "width" : 90,
+        "height" : 36
+      } ],
+      "fanIn" : 2,
+      "fanOut" : 2,
+      "id" : 35,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793492960806,
+      "nearestState" : "state34"
+    },
+    "state34" : {
+      "name" : "state34",
+      "url" : "http://localhost:3000/petclinic/owners/1/pets/add",
+      "candidateElements" : [ {
+        "top" : 396,
+        "left" : 652,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/APP-PET-ADD[1]/DIV[1]/DIV[1]/FORM[1]/DIV[6]/DIV[1]/BUTTON[2]",
+        "width" : 86,
+        "height" : 36
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 34,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793492957279,
+      "nearestState" : "state32"
+    },
+    "state11" : {
+      "name" : "state11",
+      "url" : "http://localhost:3000/petclinic/pettypes",
+      "candidateElements" : [ {
+        "top" : 4,
+        "left" : 758,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[5]/A[1]",
+        "width" : 143,
+        "height" : 76
+      }, {
+        "top" : 200,
+        "left" : 1045,
+        "xpath" : "//TABLE[@id = 'pettypes']/TBODY[1]/TR[1]/TD[2]/BUTTON[1]",
+        "width" : 55,
+        "height" : 36
+      }, {
+        "top" : 200,
+        "left" : 1100,
+        "xpath" : "//TABLE[@id = 'pettypes']/TBODY[1]/TR[1]/TD[2]/BUTTON[2]",
+        "width" : 72,
+        "height" : 36
+      }, {
+        "top" : 264,
+        "left" : 449,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/APP-PETTYPE-LIST[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[2]",
+        "width" : 56,
+        "height" : 36
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 11,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793492895638,
+      "nearestState" : "state10"
+    },
+    "state10" : {
+      "name" : "state10",
+      "url" : "http://localhost:3000/petclinic/specialties",
+      "candidateElements" : [ {
+        "top" : 4,
+        "left" : 628,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
+        "width" : 130,
+        "height" : 76
+      }, {
+        "top" : 4,
+        "left" : 758,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[5]/A[1]",
+        "width" : 143,
+        "height" : 76
+      }, {
+        "top" : 200,
+        "left" : 1045,
+        "xpath" : "//TABLE[@id = 'specialties']/TBODY[1]/TR[1]/TD[2]/BUTTON[1]",
+        "width" : 55,
+        "height" : 36
+      }, {
+        "top" : 200,
+        "left" : 1100,
+        "xpath" : "//TABLE[@id = 'specialties']/TBODY[1]/TR[1]/TD[2]/BUTTON[2]",
+        "width" : 72,
+        "height" : 36
+      }, {
+        "top" : 264,
+        "left" : 449,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/APP-SPECIALTY-LIST[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[2]",
+        "width" : 56,
+        "height" : 36
+      } ],
+      "fanIn" : 2,
+      "fanOut" : 2,
+      "id" : 10,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793492892536,
+      "nearestState" : "state8"
+    },
+    "state32" : {
+      "name" : "state32",
+      "url" : "http://localhost:3000/petclinic/owners/1/edit",
+      "candidateElements" : [ {
+        "top" : 399,
+        "left" : 640,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-EDIT[1]/DIV[1]/DIV[1]/FORM[1]/DIV[7]/DIV[1]/BUTTON[2]",
+        "width" : 126,
+        "height" : 36
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 32,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793492953075,
+      "nearestState" : "state31"
+    },
+    "state17" : {
+      "name" : "state17",
+      "url" : "http://localhost:3000/petclinic/specialties",
+      "candidateElements" : [ {
+        "top" : 286,
+        "left" : 1081,
+        "xpath" : "//FORM[@id = 'specialty']/DIV[2]/DIV[1]/BUTTON[1]",
+        "width" : 60,
+        "height" : 36
+      }, {
+        "top" : 452,
+        "left" : 449,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/APP-SPECIALTY-LIST[1]/DIV[1]/DIV[1]/DIV[2]/BUTTON[2]",
+        "width" : 56,
+        "height" : 36
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 17,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793492910615,
+      "nearestState" : "state16"
+    },
+    "state39" : {
+      "name" : "state39",
+      "url" : "http://localhost:3000/petclinic/owners/1",
+      "candidateElements" : [ {
+        "top" : 478,
+        "left" : 1253,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-DETAIL[1]/DIV[1]/DIV[1]/TABLE[2]/TBODY[1]/TR[1]/APP-PET-LIST[1]/TABLE[1]/TBODY[1]/TR[1]/TD[2]/APP-VISIT-LIST[1]/TABLE[1]/TBODY[1]/TR[1]/TD[3]/BUTTON[1]",
+        "width" : 89,
+        "height" : 36
+      }, {
+        "top" : 478,
+        "left" : 1342,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-DETAIL[1]/DIV[1]/DIV[1]/TABLE[2]/TBODY[1]/TR[1]/APP-PET-LIST[1]/TABLE[1]/TBODY[1]/TR[1]/TD[2]/APP-VISIT-LIST[1]/TABLE[1]/TBODY[1]/TR[1]/TD[3]/BUTTON[2]",
+        "width" : 106,
+        "height" : 36
+      } ],
+      "fanIn" : 2,
+      "fanOut" : 2,
+      "id" : 39,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793492972272,
+      "nearestState" : "state38"
+    },
+    "state16" : {
+      "name" : "state16",
+      "url" : "http://localhost:3000/petclinic/specialties",
+      "candidateElements" : [ {
+        "top" : 212,
+        "left" : 449,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/APP-SPECIALTY-LIST[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[2]",
+        "width" : 56,
+        "height" : 36
+      } ],
+      "fanIn" : 2,
+      "fanOut" : 1,
+      "id" : 16,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793492907830,
+      "nearestState" : "state15"
+    },
+    "state38" : {
+      "name" : "state38",
+      "url" : "http://localhost:3000/petclinic/pets/1/visits/add",
+      "candidateElements" : [ {
+        "top" : 387,
+        "left" : 640,
+        "xpath" : "//FORM[@id = 'visit']/DIV[2]/DIV[1]/BUTTON[2]",
+        "width" : 90,
+        "height" : 36
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 38,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793492968920,
+      "nearestState" : "state36"
+    },
+    "state15" : {
+      "name" : "state15",
+      "url" : "http://localhost:3000/petclinic/specialties",
+      "candidateElements" : [ {
+        "top" : 200,
+        "left" : 1100,
+        "xpath" : "//TABLE[@id = 'specialties']/TBODY[1]/TR[1]/TD[2]/BUTTON[2]",
+        "width" : 72,
+        "height" : 36
+      }, {
+        "top" : 264,
+        "left" : 449,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/APP-SPECIALTY-LIST[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[2]",
+        "width" : 56,
+        "height" : 36
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 15,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793492904826,
+      "nearestState" : "state14"
+    },
+    "state14" : {
+      "name" : "state14",
+      "url" : "http://localhost:3000/petclinic/specialties/1/edit",
+      "candidateElements" : [ {
+        "top" : 154,
+        "left" : 1061,
+        "xpath" : "//FORM[@id = 'specialty']/DIV[2]/DIV[1]/BUTTON[1]",
+        "width" : 78,
+        "height" : 36
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 14,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793492901491,
+      "nearestState" : "state11"
+    },
+    "state36" : {
+      "name" : "state36",
+      "url" : "http://localhost:3000/petclinic/pets/1/edit",
+      "candidateElements" : [ {
+        "top" : 396,
+        "left" : 652,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/APP-PET-EDIT[1]/DIV[1]/DIV[1]/FORM[1]/DIV[6]/DIV[1]/BUTTON[2]",
+        "width" : 104,
+        "height" : 36
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 36,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793492964038,
+      "nearestState" : "state35"
+    },
+    "state42" : {
+      "name" : "state42",
+      "url" : "http://localhost:3000/petclinic/owners/1",
+      "candidateElements" : [ ],
+      "fanIn" : 1,
+      "fanOut" : 0,
+      "id" : 42,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793492980279,
+      "nearestState" : "state40"
+    },
+    "state40" : {
+      "name" : "state40",
+      "url" : "http://localhost:3000/petclinic/visits/1/edit",
+      "candidateElements" : [ {
+        "top" : 387,
+        "left" : 640,
+        "xpath" : "//FORM[@id = 'visit']/DIV[2]/DIV[1]/BUTTON[2]",
+        "width" : 112,
+        "height" : 36
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 40,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793492975773,
+      "nearestState" : "state39"
+    },
+    "index" : {
+      "name" : "index",
+      "url" : "http://localhost:3000/petclinic/welcome",
+      "candidateElements" : [ {
+        "top" : 16,
+        "left" : 15,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/DIV[1]/A[1]",
+        "width" : 229,
+        "height" : 46
+      }, {
+        "top" : 4,
+        "left" : 244,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[1]/A[1]",
+        "width" : 100,
+        "height" : 76
+      }, {
+        "top" : 4,
+        "left" : 344,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/A[1]",
+        "width" : 117,
+        "height" : 76
+      }, {
+        "top" : 4,
+        "left" : 461,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/A[1]",
+        "width" : 167,
+        "height" : 76
+      }, {
+        "top" : 4,
+        "left" : 628,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
+        "width" : 130,
+        "height" : 76
+      }, {
+        "top" : 4,
+        "left" : 758,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[5]/A[1]",
+        "width" : 143,
+        "height" : 76
+      } ],
+      "fanIn" : 2,
+      "fanOut" : 4,
+      "id" : 0,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793492870875,
+      "nearestState" : "null"
+    },
+    "state29" : {
+      "name" : "state29",
+      "url" : "http://localhost:3000/petclinic/owners/add",
+      "candidateElements" : [ {
+        "top" : 399,
+        "left" : 640,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-ADD[1]/DIV[1]/DIV[1]/FORM[1]/DIV[7]/DIV[1]/BUTTON[2]",
+        "width" : 104,
+        "height" : 36
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 29,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793492943723,
+      "nearestState" : "state28"
+    },
+    "state24" : {
+      "name" : "state24",
+      "url" : "http://localhost:3000/petclinic/specialties/2/edit",
+      "candidateElements" : [ {
+        "top" : 154,
+        "left" : 1061,
+        "xpath" : "//FORM[@id = 'specialty']/DIV[2]/DIV[1]/BUTTON[1]",
+        "width" : 78,
+        "height" : 36
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 24,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793492928942,
+      "nearestState" : "state23"
+    },
+    "state46" : {
+      "name" : "state46",
+      "url" : "http://localhost:3000/petclinic/vets",
+      "candidateElements" : [ {
+        "top" : 200,
+        "left" : 1110,
+        "xpath" : "//TABLE[@id = 'vets']/TBODY[1]/TR[1]/TD[3]/BUTTON[1]",
+        "width" : 81,
+        "height" : 36
+      }, {
+        "top" : 200,
+        "left" : 1191,
+        "xpath" : "//TABLE[@id = 'vets']/TBODY[1]/TR[1]/TD[3]/BUTTON[2]",
+        "width" : 98,
+        "height" : 36
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 0,
+      "id" : 46,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793492994418,
+      "nearestState" : "state45"
+    },
+    "state23" : {
+      "name" : "state23",
+      "url" : "http://localhost:3000/petclinic/specialties",
+      "candidateElements" : [ {
+        "top" : 200,
+        "left" : 1045,
+        "xpath" : "//TABLE[@id = 'specialties']/TBODY[1]/TR[1]/TD[2]/BUTTON[1]",
+        "width" : 55,
+        "height" : 36
+      }, {
+        "top" : 200,
+        "left" : 1100,
+        "xpath" : "//TABLE[@id = 'specialties']/TBODY[1]/TR[1]/TD[2]/BUTTON[2]",
+        "width" : 72,
+        "height" : 36
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 23,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793492925879,
+      "nearestState" : "state22"
+    },
+    "state45" : {
+      "name" : "state45",
+      "url" : "http://localhost:3000/petclinic/vets/add",
+      "candidateElements" : [ {
+        "top" : 321,
+        "left" : 652,
+        "xpath" : "//FORM[@id = 'vet']/DIV[5]/DIV[1]/BUTTON[2]",
+        "width" : 86,
+        "height" : 36
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 45,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793492991109,
+      "nearestState" : "state44"
+    },
+    "state22" : {
+      "name" : "state22",
+      "url" : "http://localhost:3000/petclinic/specialties",
+      "candidateElements" : [ {
+        "top" : 286,
+        "left" : 1081,
+        "xpath" : "//FORM[@id = 'specialty']/DIV[2]/DIV[1]/BUTTON[1]",
+        "width" : 60,
+        "height" : 36
+      }, {
+        "top" : 452,
+        "left" : 449,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/APP-SPECIALTY-LIST[1]/DIV[1]/DIV[1]/DIV[2]/BUTTON[2]",
+        "width" : 56,
+        "height" : 36
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 22,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793492922675,
+      "nearestState" : "state21"
+    },
+    "state44" : {
+      "name" : "state44",
+      "url" : "http://localhost:3000/petclinic/vets",
+      "candidateElements" : [ {
+        "top" : 212,
+        "left" : 449,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/APP-VET-LIST[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[2]",
+        "width" : 82,
+        "height" : 36
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 44,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793492988321,
+      "nearestState" : "state42"
+    },
+    "state21" : {
+      "name" : "state21",
+      "url" : "http://localhost:3000/petclinic/specialties",
+      "candidateElements" : [ {
+        "top" : 212,
+        "left" : 449,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/APP-SPECIALTY-LIST[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[2]",
+        "width" : 56,
+        "height" : 36
+      } ],
+      "fanIn" : 2,
+      "fanOut" : 1,
+      "id" : 21,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793492919949,
+      "nearestState" : "state17"
+    },
+    "state28" : {
+      "name" : "state28",
+      "url" : "http://localhost:3000/petclinic/owners",
+      "candidateElements" : [ {
+        "top" : 212,
+        "left" : 380,
+        "xpath" : "/HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-LIST[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]",
+        "width" : 104,
+        "height" : 36
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 28,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793492940905,
+      "nearestState" : "state25"
+    },
+    "state25" : {
+      "name" : "state25",
+      "url" : "http://localhost:3000/petclinic/specialties",
+      "candidateElements" : [ {
+        "top" : 200,
+        "left" : 1100,
+        "xpath" : "//TABLE[@id = 'specialties']/TBODY[1]/TR[1]/TD[2]/BUTTON[2]",
+        "width" : 72,
+        "height" : 36
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 25,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793492931879,
+      "nearestState" : "state24"
+    }
+  },
+  "edges" : [ {
+    "from" : "index",
+    "to" : "state4",
+    "text" : "Owners",
+    "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Owners, attributes={_ngcontent-c0=, aria-expanded=false, aria-haspopup=true, class=dropdown-toggle, data-toggle=dropdown, role=button}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state4",
+    "to" : "index",
+    "text" : "Owners",
+    "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Owners, attributes={_ngcontent-c0=, aria-expanded=true, aria-haspopup=true, class=dropdown-toggle, data-toggle=dropdown, role=button}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "index",
+    "to" : "state6",
+    "text" : "Veterinarians",
+    "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Veterinarians, attributes={_ngcontent-c0=, aria-expanded=false, aria-haspopup=true, class=dropdown-toggle, data-toggle=dropdown, role=button}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state6",
+    "to" : "index",
+    "text" : "Veterinarians",
+    "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Veterinarians, attributes={_ngcontent-c0=, aria-expanded=true, aria-haspopup=true, class=dropdown-toggle, data-toggle=dropdown, role=button}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "index",
+    "to" : "state8",
+    "text" : "Pet Types",
+    "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Pet Types, attributes={_ngcontent-c0=, href=/petclinic/pettypes, ng-reflect-router-link=/pettypes, ng-reflect-router-link-active=active, routerlink=/pettypes, routerlinkactive=active, title=pettypes}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state8",
+    "to" : "state10",
+    "text" : "Specialties",
+    "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[5]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Specialties, attributes={_ngcontent-c0=, href=/petclinic/specialties, ng-reflect-router-link=/specialties, ng-reflect-router-link-active=active, routerlink=/specialties, routerlinkactive=active, title=specialties}}",
+    "eventType" : "click",
+    "inputValues" : "id##0##HNqxUABu"
+  }, {
+    "from" : "state10",
+    "to" : "state11",
+    "text" : "Pet Types",
+    "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Pet Types, attributes={_ngcontent-c0=, class=, href=/petclinic/pettypes, ng-reflect-router-link=/pettypes, ng-reflect-router-link-active=active, routerlink=/pettypes, routerlinkactive=active, title=pettypes}}",
+    "eventType" : "click",
+    "inputValues" : "id##0##qAwNhXeU"
+  }, {
+    "from" : "state11",
+    "to" : "state10",
+    "text" : "Specialties",
+    "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[5]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Specialties, attributes={_ngcontent-c0=, class=, href=/petclinic/specialties, ng-reflect-router-link=/specialties, ng-reflect-router-link-active=active, routerlink=/specialties, routerlinkactive=active, title=specialties}}",
+    "eventType" : "click",
+    "inputValues" : "id##0##bLvMObyU"
+  }, {
+    "from" : "state10",
+    "to" : "state14",
+    "text" : "Edit",
+    "id" : "xpath //TABLE[@id = 'specialties']/TBODY[1]/TR[1]/TD[2]/BUTTON[1]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Edit, attributes={_ngcontent-c4=, class=btn btn-default}}",
+    "eventType" : "click",
+    "inputValues" : "id##0##rEiPTIsc"
+  }, {
+    "from" : "state14",
+    "to" : "state15",
+    "text" : "Update",
+    "id" : "xpath //FORM[@id = 'specialty']/DIV[2]/DIV[1]/BUTTON[1]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Update, attributes={_ngcontent-c6=, class=btn btn-default, type=submit}}",
+    "eventType" : "click",
+    "inputValues" : "id##name##PetUpdated39003"
+  }, {
+    "from" : "state15",
+    "to" : "state16",
+    "text" : "Delete",
+    "id" : "xpath //TABLE[@id = 'specialties']/TBODY[1]/TR[1]/TD[2]/BUTTON[2]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Delete, attributes={_ngcontent-c4=, class=btn btn-default}}",
+    "eventType" : "click",
+    "inputValues" : "id##0##JYWMfnfc"
+  }, {
+    "from" : "state16",
+    "to" : "state17",
+    "text" : "Add",
+    "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-SPECIALTY-LIST[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[2]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Add, attributes={_ngcontent-c4=, class=btn btn-default}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state17",
+    "to" : "state16",
+    "text" : "Add",
+    "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-SPECIALTY-LIST[1]/DIV[1]/DIV[1]/DIV[2]/BUTTON[2]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Add, attributes={_ngcontent-c4=, class=btn btn-default}}",
+    "eventType" : "click",
+    "inputValues" : "id##name##PetUpdated39003"
+  }, {
+    "from" : "index",
+    "to" : "state21",
+    "text" : "Specialties",
+    "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[5]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Specialties, attributes={_ngcontent-c0=, href=/petclinic/specialties, ng-reflect-router-link=/specialties, ng-reflect-router-link-active=active, routerlink=/specialties, routerlinkactive=active, title=specialties}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state21",
+    "to" : "state22",
+    "text" : "Add",
+    "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-SPECIALTY-LIST[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[2]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Add, attributes={_ngcontent-c2=, class=btn btn-default}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state22",
+    "to" : "state23",
+    "text" : "Save",
+    "id" : "xpath //FORM[@id = 'specialty']/DIV[2]/DIV[1]/BUTTON[1]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Save, attributes={_ngcontent-c3=, class=btn btn-default, type=submit}}",
+    "eventType" : "click",
+    "inputValues" : "id##name##PetUpdated39003"
+  }, {
+    "from" : "state23",
+    "to" : "state24",
+    "text" : "Edit",
+    "id" : "xpath //TABLE[@id = 'specialties']/TBODY[1]/TR[1]/TD[2]/BUTTON[1]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Edit, attributes={_ngcontent-c2=, class=btn btn-default}}",
+    "eventType" : "click",
+    "inputValues" : "id##0##TkyPSfFf"
+  }, {
+    "from" : "state24",
+    "to" : "state25",
+    "text" : "Update",
+    "id" : "xpath //FORM[@id = 'specialty']/DIV[2]/DIV[1]/BUTTON[1]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Update, attributes={_ngcontent-c4=, class=btn btn-default, type=submit}}",
+    "eventType" : "click",
+    "inputValues" : "id##name##PetUpdated39003"
+  }, {
+    "from" : "state25",
+    "to" : "state21",
+    "text" : "Delete",
+    "id" : "xpath //TABLE[@id = 'specialties']/TBODY[1]/TR[1]/TD[2]/BUTTON[2]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Delete, attributes={_ngcontent-c2=, class=btn btn-default}}",
+    "eventType" : "click",
+    "inputValues" : "id##0##fKlZtLzA"
+  }, {
+    "from" : "state4",
+    "to" : "state28",
+    "text" : "All",
+    "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[2]/UL[1]/LI[1]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=All, attributes={_ngcontent-c0=, href=/petclinic/owners, ng-reflect-router-link=/owners, routerlink=/owners}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state28",
+    "to" : "state29",
+    "text" : "Add Owner",
+    "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-LIST[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Add Owner, attributes={_ngcontent-c2=, class=btn btn-default}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state29",
+    "to" : "state30",
+    "text" : "Add Owner",
+    "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-ADD[1]/DIV[1]/DIV[1]/FORM[1]/DIV[7]/DIV[1]/BUTTON[2]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Add Owner, attributes={_ngcontent-c3=, class=btn btn-default, disabled=, type=submit}}",
+    "eventType" : "click",
+    "inputValues" : "id##firstName##RLMOwnerUpdated:id##lastName##Updated39003:id##address##Updated Automation Street:id##city##Manisa:id##telephone##5552839035"
+  }, {
+    "from" : "state30",
+    "to" : "state31",
+    "text" : "RLMOwnerUpdated Updated39003",
+    "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-LIST[1]/DIV[1]/DIV[1]/DIV[1]/TABLE[1]/TBODY[1]/TR[1]/TD[1]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=RLMOwnerUpdated Updated39003, attributes={_ngcontent-c2=, href=/petclinic/owners/1, ng-reflect-router-link=/owners/1, ng-reflect-router-link-active=active, routerlinkactive=active}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state31",
+    "to" : "state32",
+    "text" : "Edit Owner",
+    "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-DETAIL[1]/DIV[1]/DIV[1]/BUTTON[2]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Edit Owner, attributes={_ngcontent-c4=, class=btn btn-default}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state32",
+    "to" : "state31",
+    "text" : "Update Owner",
+    "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-EDIT[1]/DIV[1]/DIV[1]/FORM[1]/DIV[7]/DIV[1]/BUTTON[2]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Update Owner, attributes={_ngcontent-c6=, class=btn btn-default, type=submit}}",
+    "eventType" : "click",
+    "inputValues" : "id##firstName##RLMOwnerUpdated:id##lastName##Updated39003:id##address##Updated Automation Street:id##city##Manisa:id##telephone##5552839035"
+  }, {
+    "from" : "state31",
+    "to" : "state34",
+    "text" : "Add New Pet",
+    "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-DETAIL[1]/DIV[1]/DIV[1]/BUTTON[3]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Add New Pet, attributes={_ngcontent-c4=, class=btn btn-default}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state34",
+    "to" : "state35",
+    "text" : "Save Pet",
+    "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-PET-ADD[1]/DIV[1]/DIV[1]/FORM[1]/DIV[6]/DIV[1]/BUTTON[2]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Save Pet, attributes={_ngcontent-c7=, class=btn btn-default, type=submit}}",
+    "eventType" : "click",
+    "inputValues" : "id##owner_name##YyFFLUKd:id##name##PetUpdated39003:name##birthDate##2026/04/08:id##type##BootstrapType39003"
+  }, {
+    "from" : "state35",
+    "to" : "state36",
+    "text" : "Edit Pet",
+    "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-DETAIL[1]/DIV[1]/DIV[1]/TABLE[2]/TBODY[1]/TR[1]/APP-PET-LIST[1]/TABLE[1]/TBODY[1]/TR[1]/TD[1]/DL[1]/BUTTON[1]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Edit Pet, attributes={_ngcontent-c5=, class=btn btn-default}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state36",
+    "to" : "state35",
+    "text" : "Update Pet",
+    "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-PET-EDIT[1]/DIV[1]/DIV[1]/FORM[1]/DIV[6]/DIV[1]/BUTTON[2]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Update Pet, attributes={_ngcontent-c11=, class=btn btn-default, type=submit}}",
+    "eventType" : "click",
+    "inputValues" : "id##owner_name##WBdaafkq:id##name##PetUpdated39003:name##birthDate##2026/04/08:id##type1##vkCWpFSq:id##type##BootstrapType39003"
+  }, {
+    "from" : "state35",
+    "to" : "state38",
+    "text" : "Add Visit",
+    "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-DETAIL[1]/DIV[1]/DIV[1]/TABLE[2]/TBODY[1]/TR[1]/APP-PET-LIST[1]/TABLE[1]/TBODY[1]/TR[1]/TD[1]/DL[1]/BUTTON[3]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Add Visit, attributes={_ngcontent-c5=, class=btn btn-default}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state38",
+    "to" : "state39",
+    "text" : "Add Visit",
+    "id" : "xpath //FORM[@id = 'visit']/DIV[2]/DIV[1]/BUTTON[2]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Add Visit, attributes={_ngcontent-c12=, class=btn btn-default, type=submit}}",
+    "eventType" : "click",
+    "inputValues" : "xpath##/HTML[1]/BODY[1]/APP-ROOT[1]/APP-VISIT-ADD[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]##2026/07/24:id##description##RLM updated examination"
+  }, {
+    "from" : "state39",
+    "to" : "state40",
+    "text" : "Edit Visit",
+    "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-DETAIL[1]/DIV[1]/DIV[1]/TABLE[2]/TBODY[1]/TR[1]/APP-PET-LIST[1]/TABLE[1]/TBODY[1]/TR[1]/TD[2]/APP-VISIT-LIST[1]/TABLE[1]/TBODY[1]/TR[1]/TD[3]/BUTTON[1]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Edit Visit, attributes={_ngcontent-c10=, class=btn btn-default}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state40",
+    "to" : "state39",
+    "text" : "Update Visit",
+    "id" : "xpath //FORM[@id = 'visit']/DIV[2]/DIV[1]/BUTTON[2]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Update Visit, attributes={_ngcontent-c13=, class=btn btn-default, type=submit}}",
+    "eventType" : "click",
+    "inputValues" : "xpath##/HTML[1]/BODY[1]/APP-ROOT[1]/APP-VISIT-EDIT[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]##2026/07/10:id##description##RLM updated examination"
+  }, {
+    "from" : "state39",
+    "to" : "state42",
+    "text" : "Delete Visit",
+    "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-OWNER-DETAIL[1]/DIV[1]/DIV[1]/TABLE[2]/TBODY[1]/TR[1]/APP-PET-LIST[1]/TABLE[1]/TBODY[1]/TR[1]/TD[2]/APP-VISIT-LIST[1]/TABLE[1]/TBODY[1]/TR[1]/TD[3]/BUTTON[2]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Delete Visit, attributes={_ngcontent-c10=, class=btn btn-default}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state6",
+    "to" : "state44",
+    "text" : "All",
+    "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/DIV[1]/NAV[1]/DIV[1]/UL[1]/LI[3]/UL[1]/LI[1]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=All, attributes={_ngcontent-c0=, href=/petclinic/vets, ng-reflect-router-link=/vets, routerlink=/vets}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state44",
+    "to" : "state45",
+    "text" : "Add Vet",
+    "id" : "xpath /HTML[1]/BODY[1]/APP-ROOT[1]/APP-VET-LIST[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[2]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Add Vet, attributes={_ngcontent-c2=, class=btn btn-default}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state45",
+    "to" : "state46",
+    "text" : "Save Vet",
+    "id" : "xpath //FORM[@id = 'vet']/DIV[5]/DIV[1]/BUTTON[2]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Save Vet, attributes={_ngcontent-c3=, class=btn btn-default, type=submit}}",
+    "eventType" : "click",
+    "inputValues" : "id##firstName##RLMOwnerUpdated:id##lastName##Updated39003:id##specialties##BootstrapSpecialty39003"
+  } ],
+  "statistics" : {
+    "duration" : "9 minutes 43 seconds",
+    "crawlPaths" : 3,
+    "averageDomSize" : "362.564 kB",
+    "edges" : 37,
+    "startDate" : "2026-11-01 03:27:19 TRT",
+    "stateStats" : {
+      "leastFanOut" : {
+        "id" : "state42",
+        "count" : 0
+      },
+      "leastFanIn" : {
+        "id" : "state30",
+        "count" : 1
+      },
+      "mostFanOut" : {
+        "id" : "index",
+        "count" : 4
+      },
+      "mostFanIn" : {
+        "id" : "state31",
+        "count" : 2
+      },
+      "totalNumberOfStates" : 30,
+      "urls" : {
+        "http://localhost:3000/petclinic/owners/1" : [ "state31", "state35", "state39", "state42" ],
+        "http://localhost:3000/petclinic/owners" : [ "state30", "state28" ],
+        "http://localhost:3000/petclinic/welcome" : [ "state6", "state4", "index" ],
+        "http://localhost:3000/petclinic/pettypes" : [ "state8", "state11" ],
+        "http://localhost:3000/petclinic/owners/1/pets/add" : [ "state34" ],
+        "http://localhost:3000/petclinic/specialties" : [ "state10", "state17", "state16", "state15", "state23", "state22", "state21", "state25" ],
+        "http://localhost:3000/petclinic/owners/1/edit" : [ "state32" ],
+        "http://localhost:3000/petclinic/pets/1/visits/add" : [ "state38" ],
+        "http://localhost:3000/petclinic/specialties/1/edit" : [ "state14" ],
+        "http://localhost:3000/petclinic/pets/1/edit" : [ "state36" ],
+        "http://localhost:3000/petclinic/visits/1/edit" : [ "state40" ],
+        "http://localhost:3000/petclinic/owners/add" : [ "state29" ],
+        "http://localhost:3000/petclinic/specialties/2/edit" : [ "state24" ],
+        "http://localhost:3000/petclinic/vets" : [ "state46", "state44" ],
+        "http://localhost:3000/petclinic/vets/add" : [ "state45" ]
+      }
+    },
+    "failedEvents" : 0
+  },
+  "exitStatus" : "MAX_TIME"
+}

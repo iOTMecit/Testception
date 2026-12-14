@@ -1,0 +1,12 @@
+app=petclinic
+runs=5
+mode=--full --reuse-crawl --fast (manifest_runner defaults to headless)
+testception_wait_scale=0.20
+testception_visual_highlight=false
+llm_model=openrouter/openai/gpt-4o-mini
+canonical_crawl_sha256=d26dfdb4ac57148b90d024e5a50a749adb3082195cebc3037b7caf30b1e4ff24
+started_at=2026-11-30T23:46:39+03:00
+git_sha=90da17b28d3a12c0806a80d4e692f391afce0243
+git_dirty=true
+docker_cleanup=petclinic_containers_only
+named_volume_and_database_reset=UNVERIFIED_without_app_specific_proof

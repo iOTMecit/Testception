@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "method": "independent_raw_v8_snapshot_reconstruction",
+  "checks": [
+    {
+      "check": "at_least_two_tests",
+      "status": "PASS",
+      "detail": {
+        "tests": 2
+      }
+    },
+    {
+      "check": "two_snapshots_per_test",
+      "status": "PASS",
+      "detail": {
+        "snapshots": 4,
+        "tests": 2,
+        "expected": 4
+      }
+    },
+    {
+      "check": "continuous_snapshot_sequence",
+      "status": "PASS",
+      "detail": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "check": "properly_nested_v8_ranges",
+      "status": "PASS",
+      "detail": {
+        "unexpected_end_events": 0
+      }
+    },
+    {
+      "check": "script_url_set",
+      "status": "PASS",
+      "detail": {
+        "report_urls": [
+          "http://localhost:4000/assets/app.0.10.0.js"
+        ],
+        "raw_snapshot_urls": [
+          "http://localhost:4000/assets/app.0.10.0.js"
+        ]
+      }
+    },
+    {
+      "check": "suite_raw_range_union_exact",
+      "status": "PASS",
+      "detail": {
+        "script_count": 1,
+        "mismatching_scripts": 0
+      }
+    },
+    {
+      "check": "suite_raw_byte_totals",
+      "status": "PASS",
+      "detail": {
+        "expected_known": 3170747,
+        "computed_known": 3170747,
+        "expected_covered": 1993707,
+        "computed_covered": 1993707
+      }
+    }
+  ],
+  "limitations": [
+    "Same-CDP-payload independent interval calculation, NOT Chrome DevTools UI export equivalence.",
+    "Does not independently check source-map attribution.",
+    "Browser-session count inferred from runner recycle log; session IDs are not present in raw snapshot files."
+  ],
+  "test_snapshots": [
+    {
+      "test": "tests.GeneratedTestSuiteFiredTest#test000",
+      "status": "PASSED",
+      "baseline_file": "raw-cdp-snapshot-000.json",
+      "end_file": "raw-cdp-snapshot-001.json",
+      "end_raw_covered_bytes": 1993707,
+      "baseline_covered_excluded": true
+    },
+    {
+      "test": "tests.GeneratedTestSuiteFiredTest#test001",
+      "status": "PASSED",
+      "baseline_file": "raw-cdp-snapshot-002.json",
+      "end_file": "raw-cdp-snapshot-003.json",
+      "end_raw_covered_bytes": 1810524,
+      "baseline_covered_excluded": true
+    }
+  ],
+  "per_script": [
+    {
+      "url": "http://localhost:4000/assets/app.0.10.0.js",
+      "expected_known_bytes": 3170747,
+      "independent_known_bytes": 3170747,
+      "expected_covered_bytes": 1993707,
+      "independent_covered_bytes": 1993707,
+      "known_range_symmetric_difference_bytes": 0,
+      "covered_range_symmetric_difference_bytes": 0,
+      "pass": true
+    }
+  ],
+  "browser_rebind_evidence": {
+    "log_mentions_across_two_passes": 2,
+    "note": "One or more rebinding events support browser recycling but do not prove script content identity."
+  }
+}

@@ -1,0 +1,456 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261130T221536Z-petclinic-full",
+  "app": "petclinic",
+  "started_utc": "2026-11-30T22:15:36.110080+00:00",
+  "status": "COMPLETED",
+  "command": [
+    "/home/mecit/workspace/Testception-github/run-testception.sh",
+    "petclinic",
+    "--full",
+    "--reuse-crawl",
+    "--headless",
+    "--fast"
+  ],
+  "root": "/home/mecit/workspace/Testception-github",
+  "mode": "full",
+  "reuse_crawl": true,
+  "host": {
+    "os": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "java": "openjdk version \"25.0.5.0.3\" 2026-10-24\nOpenJDK Runtime Environment (build 25.0.5.0.3+1-3-26.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 25.0.5.0.3+1-3-26.04.1-Ubuntu, mixed mode, sharing)",
+    "maven": "\u001b[1mApache Maven 3.9.12\u001b[m\nMaven home: /usr/share/maven\nJava version: 25.0.5.0.3, vendor: Ubuntu, runtime: /usr/lib/jvm/java-25-openjdk-amd64\nDefault locale: en_US, platform encoding: UTF-8\nOS name: \"linux\", version: \"7.0.0-43-generic\", arch: \"amd64\", family: \"unix\"",
+    "browser": "Google Chrome 154.0.8037.97",
+    "docker_server": "29.1.3"
+  },
+  "git": {
+    "available": true,
+    "commit": "90da17b28d3a12c0806a80d4e692f391afce0243",
+    "branch": "selenium4-rlm",
+    "dirty": true,
+    "tracked_changes": [
+      "M README.md",
+      " M Testception/rlm_project/mentor_orchestrator.py",
+      " M Testception/rlm_project/worker_agent.py",
+      " D apply-llm-comparison-fixes-v1.py",
+      " D apply-llm-resource-metrics-v1.py",
+      " M crawljax/core/src/main/java/com/crawljax/browser/WebDriverBrowserBuilder.java",
+      " M dante/applications/dimeshift/localhost/crawl-with-inputs/alchemyGraph.json",
+      " M dante/applications/dimeshift/localhost/crawl-with-inputs/index.html",
+      " M dante/applications/dimeshift/localhost/crawl-with-inputs/result.json",
+      " M dante/applications/dimeshift/testsuite-dimeshift-selenium4/src/test/java/tests/GeneratedTestSuiteFiredTest.java",
+      " M dante/applications/dimeshift/testsuite-dimeshift/src/main/java/tests/GeneratedTestSuiteFired.java",
+      " M dante/applications/dimeshift/testsuite-dimeshift/src/main/java/tests/GeneratedTestSuiteFiredCoverage.java",
+      " M dante/applications/dimeshift/testsuite-dimeshift/src/main/resources/app.properties",
+      " M dante/applications/petclinic/localhost/crawl-with-inputs/alchemyGraph.json",
+      " M dante/applications/petclinic/localhost/crawl-with-inputs/config.json",
+      " M dante/applications/petclinic/localhost/crawl-with-inputs/index.html",
+      " M dante/applications/petclinic/localhost/crawl-with-inputs/result.json",
+      " M dante/applications/petclinic/testsuite-petclinic-selenium4/src/test/java/tests/GeneratedTestSuiteFiredTest.java",
+      " M dante/applications/petclinic/testsuite-petclinic/src/main/java/tests/GeneratedTestSuiteFired.java",
+      " M dante/applications/petclinic/testsuite-petclinic/src/main/java/tests/GeneratedTestSuiteFiredCoverage.java",
+      " M dante/applications/phoenix/localhost/crawl-with-inputs/alchemyGraph.json",
+      " M dante/applications/phoenix/localhost/crawl-with-inputs/config.json",
+      " M dante/applications/phoenix/localhost/crawl-with-inputs/index.html",
+      " M dante/applications/phoenix/localhost/crawl-with-inputs/result.json",
+      " M dante/applications/phoenix/testsuite-phoenix-selenium4/src/test/java/tests/GeneratedTestSuiteFiredTest.java",
+      " M dante/applications/phoenix/testsuite-phoenix/src/main/java/tests/GeneratedTestSuiteChecked.java",
+      " M dante/applications/phoenix/testsuite-phoenix/src/main/java/tests/GeneratedTestSuiteCheckedCoverage.java",
+      " M dante/applications/retroboard/localhost/crawl-with-inputs/alchemyGraph.json",
+      " M dante/applications/retroboard/localhost/crawl-with-inputs/index.html",
+      " M dante/applications/retroboard/localhost/crawl-with-inputs/result.json",
+      " M dante/applications/retroboard/testsuite-retroboard-selenium4/scripts/coverage_postprocessor.py",
+      " M dante/applications/retroboard/testsuite-retroboard-selenium4/src/test/java/tests/GeneratedTestSuiteFiredTest.java",
+      " M dante/applications/retroboard/testsuite-retroboard/src/main/java/tests/GeneratedTestSuiteFired.java",
+      " M dante/applications/retroboard/testsuite-retroboard/src/main/java/tests/GeneratedTestSuiteFiredCoverage.java",
+      " M dante/applications/splittypie/localhost/crawl-with-inputs/alchemyGraph.json",
+      " M dante/applications/splittypie/localhost/crawl-with-inputs/config.json",
+      " M dante/applications/splittypie/localhost/crawl-with-inputs/index.html",
+      " M dante/applications/splittypie/localhost/crawl-with-inputs/result.json",
+      " M dante/applications/splittypie/testsuite-splittypie-selenium4/scripts/run-three-coverage.sh",
+      " M dante/applications/splittypie/testsuite-splittypie-selenium4/src/test/java/tests/GeneratedTestSuiteFiredTest.java",
+      " M dante/applications/splittypie/testsuite-splittypie/src/main/java/tests/GeneratedTestSuiteChecked.java",
+      " M dante/applications/splittypie/testsuite-splittypie/src/main/java/tests/GeneratedTestSuiteCheckedCoverage.java",
+      " M dante/run-crawling.sh",
+      " D experiments/five-runs/20260921-124600/five-runs-summary.csv",
+      " D experiments/five-runs/20260921-124600/five-runs-summary.tsv",
+      " D experiments/five-runs/20260921-124600/retroboard/run-1/GeneratedTestSuiteFired.java",
+      " D experiments/five-runs/20260921-124600/retroboard/run-1/GeneratedTestSuiteFiredTest.java",
+      " D experiments/five-runs/20260921-124600/retroboard/run-1/exit-code.txt",
+      " D experiments/five-runs/20260921-124600/retroboard/run-1/wall-clock-seconds.txt",
+      " D experiments/five-runs/20260921-124600/retroboard/run-2/GeneratedTestSuiteFired.java",
+      " D experiments/five-runs/20260921-124600/retroboard/run-2/GeneratedTestSuiteFiredTest.java",
+      " D experiments/five-runs/20260921-124600/retroboard/run-2/exit-code.txt",
+      " D experiments/five-runs/20260921-124600/retroboard/run-2/wall-clock-seconds.txt",
+      " D experiments/five-runs/20260921-124600/retroboard/run-3/GeneratedTestSuiteFired.java",
+      " D experiments/five-runs/20260921-124600/retroboard/run-3/GeneratedTestSuiteFiredTest.java",
+      " D experiments/five-runs/20260921-124600/retroboard/run-3/exit-code.txt",
+      " D experiments/five-runs/20260921-124600/retroboard/run-3/wall-clock-seconds.txt",
+      " D experiments/five-runs/20260921-124600/retroboard/run-4/GeneratedTestSuiteFired.java",
+      " D experiments/five-runs/20260921-124600/retroboard/run-4/GeneratedTestSuiteFiredTest.java",
+      " D experiments/five-runs/20260921-124600/retroboard/run-4/exit-code.txt",
+      " D experiments/five-runs/20260921-124600/retroboard/run-4/wall-clock-seconds.txt",
+      " D experiments/five-runs/20260921-124600/retroboard/run-5/GeneratedTestSuiteFired.java",
+      " D experiments/five-runs/20260921-124600/retroboard/run-5/GeneratedTestSuiteFiredTest.java",
+      " D experiments/five-runs/20260921-124600/retroboard/run-5/exit-code.txt",
+      " D experiments/five-runs/20260921-124600/retroboard/run-5/wall-clock-seconds.txt",
+      " D experiments/petclinic/llm-comparison/20260902-202046/runs/claude-haiku-4.5/llm-calls.jsonl",
+      " D experiments/petclinic/llm-comparison/20260902-202046/runs/deepseek-v3.2/llm-calls.jsonl",
+      " D experiments/retroboard-five-runs/20260922-164414/run-1/GeneratedTestSuiteFired.java",
+      " D experiments/retroboard-five-runs/20260922-164414/run-1/GeneratedTestSuiteFiredTest.java",
+      " D experiments/retroboard-five-runs/20260922-164414/run-1/coverage/coverage-summary.csv",
+      " D experiments/retroboard-five-runs/20260922-164414/run-1/coverage/coverage-summary.json",
+      " D experiments/retroboard-five-runs/20260922-164414/run-1/coverage/coverage-summary.md",
+      " D experiments/retroboard-five-runs/20260922-164414/run-1/coverage/dante-compatible-coverage.json",
+      " D experiments/retroboard-five-runs/20260922-164414/run-1/coverage/dante-compatible-run/suite-coverage.csv",
+      " D experiments/retroboard-five-runs/20260922-164414/run-1/coverage/dante-compatible-run/suite-coverage.json",
+      " D experiments/retroboard-five-runs/20260922-164414/run-1/coverage/dante-compatible-run/test-results.csv",
+      " D experiments/retroboard-five-runs/20260922-164414/run-1/coverage/modern-application-coverage.csv",
+      " D experiments/retroboard-five-runs/20260922-164414/run-1/coverage/modern-application-coverage.json",
+      " D experiments/retroboard-five-runs/20260922-164414/run-1/coverage/modern-raw-run/suite-coverage.csv",
+      " D experiments/retroboard-five-runs/20260922-164414/run-1/coverage/modern-raw-run/suite-coverage.json",
+      " D experiments/retroboard-five-runs/20260922-164414/run-1/coverage/modern-raw-run/test-results.csv",
+      " D experiments/retroboard-five-runs/20260922-164414/run-1/coverage/raw-bundle-coverage.json",
+      " D experiments/retroboard-five-runs/20260922-164414/run-1/exit-code.txt",
+      " D experiments/retroboard-five-runs/20260922-164414/run-1/generated-tests.txt",
+      " D experiments/retroboard-five-runs/20260922-164414/run-1/status.txt",
+      " D experiments/retroboard-five-runs/20260922-164414/run-1/wall-clock-seconds.txt",
+      " D experiments/retroboard-five-runs/20260922-164414/run-2/GeneratedTestSuiteFired.java",
+      " D experiments/retroboard-five-runs/20260922-164414/run-2/GeneratedTestSuiteFiredTest.java",
+      " D experiments/retroboard-five-runs/20260922-164414/run-2/coverage/coverage-summary.csv",
+      " D experiments/retroboard-five-runs/20260922-164414/run-2/coverage/coverage-summary.json",
+      " D experiments/retroboard-five-runs/20260922-164414/run-2/coverage/coverage-summary.md",
+      " D experiments/retroboard-five-runs/20260922-164414/run-2/coverage/dante-compatible-coverage.json",
+      " D experiments/retroboard-five-runs/20260922-164414/run-2/coverage/dante-compatible-run/suite-coverage.csv",
+      " D experiments/retroboard-five-runs/20260922-164414/run-2/coverage/dante-compatible-run/suite-coverage.json",
+      " D experiments/retroboard-five-runs/20260922-164414/run-2/coverage/dante-compatible-run/test-results.csv",
+      " D experiments/retroboard-five-runs/20260922-164414/run-2/coverage/modern-application-coverage.csv",
+      " D experiments/retroboard-five-runs/20260922-164414/run-2/coverage/modern-application-coverage.json",
+      " D experiments/retroboard-five-runs/20260922-164414/run-2/coverage/modern-raw-run/suite-coverage.csv",
+      " D experiments/retroboard-five-runs/20260922-164414/run-2/coverage/modern-raw-run/suite-coverage.json",
+      " D experiments/retroboard-five-runs/20260922-164414/run-2/coverage/modern-raw-run/test-results.csv",
+      " D experiments/retroboard-five-runs/20260922-164414/run-2/coverage/raw-bundle-coverage.json",
+      " D experiments/retroboard-five-runs/20260922-164414/run-2/exit-code.txt",
+      " D experiments/retroboard-five-runs/20260922-164414/run-2/generated-tests.txt",
+      " D experiments/retroboard-five-runs/20260922-164414/run-2/status.txt",
+      " D experiments/retroboard-five-runs/20260922-164414/run-2/wall-clock-seconds.txt",
+      " D experiments/retroboard-five-runs/20260922-164414/run-3/GeneratedTestSuiteFired.java",
+      " D experiments/retroboard-five-runs/20260922-164414/run-3/GeneratedTestSuiteFiredTest.java",
+      " D experiments/retroboard-five-runs/20260922-164414/run-3/coverage/coverage-summary.csv",
+      " D experiments/retroboard-five-runs/20260922-164414/run-3/coverage/coverage-summary.json",
+      " D experiments/retroboard-five-runs/20260922-164414/run-3/coverage/coverage-summary.md",
+      " D experiments/retroboard-five-runs/20260922-164414/run-3/coverage/dante-compatible-coverage.json",
+      " D experiments/retroboard-five-runs/20260922-164414/run-3/coverage/dante-compatible-run/suite-coverage.csv",
+      " D experiments/retroboard-five-runs/20260922-164414/run-3/coverage/dante-compatible-run/suite-coverage.json",
+      " D experiments/retroboard-five-runs/20260922-164414/run-3/coverage/dante-compatible-run/test-results.csv",
+      " D experiments/retroboard-five-runs/20260922-164414/run-3/coverage/modern-application-coverage.csv",
+      " D experiments/retroboard-five-runs/20260922-164414/run-3/coverage/modern-application-coverage.json",
+      " D experiments/retroboard-five-runs/20260922-164414/run-3/coverage/modern-raw-run/suite-coverage.csv",
+      " D experiments/retroboard-five-runs/20260922-164414/run-3/coverage/modern-raw-run/suite-coverage.json",
+      " D experiments/retroboard-five-runs/20260922-164414/run-3/coverage/modern-raw-run/test-results.csv",
+      " D experiments/retroboard-five-runs/20260922-164414/run-3/coverage/raw-bundle-coverage.json",
+      " D experiments/retroboard-five-runs/20260922-164414/run-3/exit-code.txt",
+      " D experiments/retroboard-five-runs/20260922-164414/run-3/generated-tests.txt",
+      " D experiments/retroboard-five-runs/20260922-164414/run-3/status.txt",
+      " D experiments/retroboard-five-runs/20260922-164414/run-3/wall-clock-seconds.txt",
+      " D experiments/retroboard-five-runs/20260922-164414/run-4/GeneratedTestSuiteFired.java",
+      " D experiments/retroboard-five-runs/20260922-164414/run-4/GeneratedTestSuiteFiredTest.java",
+      " D experiments/retroboard-five-runs/20260922-164414/run-4/coverage/coverage-summary.csv",
+      " D experiments/retroboard-five-runs/20260922-164414/run-4/coverage/coverage-summary.json",
+      " D experiments/retroboard-five-runs/20260922-164414/run-4/coverage/coverage-summary.md",
+      " D experiments/retroboard-five-runs/20260922-164414/run-4/coverage/dante-compatible-coverage.json",
+      " D experiments/retroboard-five-runs/20260922-164414/run-4/coverage/dante-compatible-run/suite-coverage.csv",
+      " D experiments/retroboard-five-runs/20260922-164414/run-4/coverage/dante-compatible-run/suite-coverage.json",
+      " D experiments/retroboard-five-runs/20260922-164414/run-4/coverage/dante-compatible-run/test-results.csv",
+      " D experiments/retroboard-five-runs/20260922-164414/run-4/coverage/modern-application-coverage.csv",
+      " D experiments/retroboard-five-runs/20260922-164414/run-4/coverage/modern-application-coverage.json",
+      " D experiments/retroboard-five-runs/20260922-164414/run-4/coverage/modern-raw-run/suite-coverage.csv",
+      " D experiments/retroboard-five-runs/20260922-164414/run-4/coverage/modern-raw-run/suite-coverage.json",
+      " D experiments/retroboard-five-runs/20260922-164414/run-4/coverage/modern-raw-run/test-results.csv",
+      " D experiments/retroboard-five-runs/20260922-164414/run-4/coverage/raw-bundle-coverage.json",
+      " D experiments/retroboard-five-runs/20260922-164414/run-4/exit-code.txt",
+      " D experiments/retroboard-five-runs/20260922-164414/run-4/generated-tests.txt",
+      " D experiments/retroboard-five-runs/20260922-164414/run-4/status.txt",
+      " D experiments/retroboard-five-runs/20260922-164414/run-4/wall-clock-seconds.txt",
+      " D experiments/retroboard-five-runs/20260922-164414/run-5/GeneratedTestSuiteFired.java",
+      " D experiments/retroboard-five-runs/20260922-164414/run-5/GeneratedTestSuiteFiredTest.java",
+      " D experiments/retroboard-five-runs/20260922-164414/run-5/coverage/coverage-summary.csv",
+      " D experiments/retroboard-five-runs/20260922-164414/run-5/coverage/coverage-summary.json",
+      " D experiments/retroboard-five-runs/20260922-164414/run-5/coverage/coverage-summary.md",
+      " D experiments/retroboard-five-runs/20260922-164414/run-5/coverage/dante-compatible-coverage.json",
+      " D experiments/retroboard-five-runs/20260922-164414/run-5/coverage/dante-compatible-run/suite-coverage.csv",
+      " D experiments/retroboard-five-runs/20260922-164414/run-5/coverage/dante-compatible-run/suite-coverage.json",
+      " D experiments/retroboard-five-runs/20260922-164414/run-5/coverage/dante-compatible-run/test-results.csv",
+      " D experiments/retroboard-five-runs/20260922-164414/run-5/coverage/modern-application-coverage.csv",
+      " D experiments/retroboard-five-runs/20260922-164414/run-5/coverage/modern-application-coverage.json",
+      " D experiments/retroboard-five-runs/20260922-164414/run-5/coverage/modern-raw-run/suite-coverage.csv",
+      " D experiments/retroboard-five-runs/20260922-164414/run-5/coverage/modern-raw-run/suite-coverage.json",
+      " D experiments/retroboard-five-runs/20260922-164414/run-5/coverage/modern-raw-run/test-results.csv",
+      " D experiments/retroboard-five-runs/20260922-164414/run-5/coverage/raw-bundle-coverage.json",
+      " D experiments/retroboard-five-runs/20260922-164414/run-5/exit-code.txt",
+      " D experiments/retroboard-five-runs/20260922-164414/run-5/generated-tests.txt",
+      " D experiments/retroboard-five-runs/20260922-164414/run-5/status.txt",
+      " D experiments/retroboard-five-runs/20260922-164414/run-5/wall-clock-seconds.txt",
+      " M run-history-smoke.sh",
+      " M run-testception.sh"
+    ]
+  },
+  "crawl_sha256_before_run": "ca3cb80a10671a5983293ba0c307704bfdfc0ca61ccf0bddd1b42a64356c6d2d",
+  "application_revision_declared": null,
+  "environment": {
+    "TESTCEPTION_LLM_MODEL": "openrouter/openai/gpt-4o-mini",
+    "TESTCEPTION_WAIT_SCALE": "0.20"
+  },
+  "application_containers_before": {
+    "available": true,
+    "containers": [
+      {
+        "ID": "c13acd0370c6",
+        "Names": "retroboard-manual",
+        "Image": "dockercontainervm/retroboard:dev",
+        "Status": "Up 10 hours",
+        "docker_image_id": "sha256:a08136d3dccc9e7ffbfb1789c7a3e31de5e55b031c221b4d67025611fe970161",
+        "repo_digests": [
+          "dockercontainervm/retroboard@sha256:a08136d3dccc9e7ffbfb1789c7a3e31de5e55b031c221b4d67025611fe970161"
+        ]
+      }
+    ]
+  },
+  "source_files_before": [
+    {
+      "path": "run-testception.sh",
+      "sha256": "73bcd78167e19fd4c2a187b1670e03ec2600451d7f4508f09737ba280851ef4f",
+      "size_bytes": 27346
+    },
+    {
+      "path": "scripts/prepare-selenium4-suite.py",
+      "sha256": "d17cc325f95ba29a7eea9c810b6a318894109a44f941aa1fddfd514b17469707",
+      "size_bytes": 18626
+    },
+    {
+      "path": "Testception/rlm_project/mentor_orchestrator.py",
+      "sha256": "91038c4e3b737cea93e352b2522be48228bd42b986ea18faca0281bc9ef5c2fa",
+      "size_bytes": 111583
+    },
+    {
+      "path": "Testception/rlm_project/worker_agent.py",
+      "sha256": "687729323bcfd015bfedf3b5c9452ce792f2ddbe69c4b3109d9192f5d16a0f5e",
+      "size_bytes": 38021
+    },
+    {
+      "path": "Testception/rlm_project/dante_suite_generator.py",
+      "sha256": "8bfb524cb242d7e5c3cd28ee5d15af273d4b05a1f0cb3207ffded70efc26b484",
+      "size_bytes": 25758
+    },
+    {
+      "path": "dante/applications/petclinic/testsuite-petclinic-selenium4/scripts/run-three-coverage.sh",
+      "sha256": "cb18f5ffa0835d08467105969955363c701e4778b7b8d84c15d4d2b1bf738be0",
+      "size_bytes": 4934
+    },
+    {
+      "path": "dante/src/main/java/com/dante/subjects/config/PetclinicConfig.java",
+      "sha256": "9b2e12e1ae63789b323777a4b19c98879e3c838be14c39a12db112a0917e3c8b",
+      "size_bytes": 37251
+    },
+    {
+      "path": "dante/applications/petclinic/testsuite-petclinic-selenium4/scripts/coverage_postprocessor.py",
+      "sha256": "b16ad9b58f60f4c5daf9f5e7613acdb559413cbc7b45509f459106a62a5b3bbd",
+      "size_bytes": 36491
+    },
+    {
+      "path": "dante/applications/petclinic/testsuite-petclinic-selenium4/src/test/java/coverage/Selenium4JsCoverage.java",
+      "sha256": "e2d522b32239302c95cd45ef2b30ddb5e5b6b88ba0a70fbbf37f745c06048127",
+      "size_bytes": 45486
+    },
+    {
+      "path": "dante/applications/petclinic/testsuite-petclinic-selenium4/src/test/java/tests/GeneratedTestSuiteFiredTest.java",
+      "sha256": "9eec9e482b329f92a5870c7994735f80733d768249992b4b93edd0d6a6b996c6",
+      "size_bytes": 1943692
+    },
+    {
+      "path": "dante/applications/petclinic/testsuite-petclinic/src/main/resources/app.properties",
+      "sha256": "6d5dbb5aa8dee69188a70f9b802e8d9233c08bb0218a6f98d27d524ea74921d9",
+      "size_bytes": 2467
+    },
+    {
+      "path": "dante/applications/petclinic/testsuite-petclinic/src/main/java/tests/GeneratedTestSuiteFired.java",
+      "sha256": "de3c195c0d09cca86118c7813494be2bc0d36244ba8c8aac2efad870fac40327",
+      "size_bytes": 1786580
+    }
+  ],
+  "ended_utc": "2026-11-30T23:42:02.716342+00:00",
+  "runner_return_code": 0,
+  "log_sha256": "4b5de46a7de50f584ffd52b3be688f1c8f3d809ff4ea51dcd5fe51b98ed947e9",
+  "log_summary": {
+    "llm_model": "openrouter/openai/gpt-4o-mini",
+    "source_map_url": "http://localhost:3000/main.js.map",
+    "reset_command_recorded": true,
+    "reset_command_sha256": "ecda6cb5fbc7532a5edeaac64ec6e86f085a3059cbd2b213e9c797900fe75542",
+    "headless": "true",
+    "coverage_mode": "sourcemap",
+    "generated_tests": "201",
+    "dante_compatible_pct": "71.4010",
+    "modern_application_pct": "78.009259",
+    "raw_bundle_pct": "63.385430"
+  },
+  "application_containers_after": {
+    "available": true,
+    "containers": [
+      {
+        "ID": "c0c8241c04e5",
+        "Names": "petclinic-selenium4-client",
+        "Image": "dockercontainervm/petclinic-angular2:empty-db",
+        "Status": "Up 34 minutes",
+        "docker_image_id": "sha256:03c6f5666fdd0b20a81d81fd3592e886efd9ef4b4f38f5e42a61f4524c7bbc29",
+        "repo_digests": [
+          "dockercontainervm/petclinic-angular2@sha256:03c6f5666fdd0b20a81d81fd3592e886efd9ef4b4f38f5e42a61f4524c7bbc29"
+        ]
+      },
+      {
+        "ID": "a42f6152bac6",
+        "Names": "petclinic-selenium4-server",
+        "Image": "dockercontainervm/petclinic-angular2:empty-db",
+        "Status": "Up 34 minutes",
+        "docker_image_id": "sha256:03c6f5666fdd0b20a81d81fd3592e886efd9ef4b4f38f5e42a61f4524c7bbc29",
+        "repo_digests": [
+          "dockercontainervm/petclinic-angular2@sha256:03c6f5666fdd0b20a81d81fd3592e886efd9ef4b4f38f5e42a61f4524c7bbc29"
+        ]
+      },
+      {
+        "ID": "c13acd0370c6",
+        "Names": "retroboard-manual",
+        "Image": "dockercontainervm/retroboard:dev",
+        "Status": "Up 12 hours",
+        "docker_image_id": "sha256:a08136d3dccc9e7ffbfb1789c7a3e31de5e55b031c221b4d67025611fe970161",
+        "repo_digests": [
+          "dockercontainervm/retroboard@sha256:a08136d3dccc9e7ffbfb1789c7a3e31de5e55b031c221b4d67025611fe970161"
+        ]
+      }
+    ]
+  },
+  "source_files_after": [
+    {
+      "path": "run-testception.sh",
+      "sha256": "73bcd78167e19fd4c2a187b1670e03ec2600451d7f4508f09737ba280851ef4f",
+      "size_bytes": 27346
+    },
+    {
+      "path": "scripts/prepare-selenium4-suite.py",
+      "sha256": "d17cc325f95ba29a7eea9c810b6a318894109a44f941aa1fddfd514b17469707",
+      "size_bytes": 18626
+    },
+    {
+      "path": "Testception/rlm_project/mentor_orchestrator.py",
+      "sha256": "91038c4e3b737cea93e352b2522be48228bd42b986ea18faca0281bc9ef5c2fa",
+      "size_bytes": 111583
+    },
+    {
+      "path": "Testception/rlm_project/worker_agent.py",
+      "sha256": "687729323bcfd015bfedf3b5c9452ce792f2ddbe69c4b3109d9192f5d16a0f5e",
+      "size_bytes": 38021
+    },
+    {
+      "path": "Testception/rlm_project/dante_suite_generator.py",
+      "sha256": "8bfb524cb242d7e5c3cd28ee5d15af273d4b05a1f0cb3207ffded70efc26b484",
+      "size_bytes": 25758
+    },
+    {
+      "path": "dante/applications/petclinic/testsuite-petclinic-selenium4/scripts/run-three-coverage.sh",
+      "sha256": "cb18f5ffa0835d08467105969955363c701e4778b7b8d84c15d4d2b1bf738be0",
+      "size_bytes": 4934
+    },
+    {
+      "path": "dante/src/main/java/com/dante/subjects/config/PetclinicConfig.java",
+      "sha256": "9b2e12e1ae63789b323777a4b19c98879e3c838be14c39a12db112a0917e3c8b",
+      "size_bytes": 37251
+    },
+    {
+      "path": "dante/applications/petclinic/testsuite-petclinic-selenium4/scripts/coverage_postprocessor.py",
+      "sha256": "b16ad9b58f60f4c5daf9f5e7613acdb559413cbc7b45509f459106a62a5b3bbd",
+      "size_bytes": 36491
+    },
+    {
+      "path": "dante/applications/petclinic/testsuite-petclinic-selenium4/src/test/java/coverage/Selenium4JsCoverage.java",
+      "sha256": "e2d522b32239302c95cd45ef2b30ddb5e5b6b88ba0a70fbbf37f745c06048127",
+      "size_bytes": 45486
+    },
+    {
+      "path": "dante/applications/petclinic/testsuite-petclinic-selenium4/src/test/java/tests/GeneratedTestSuiteFiredTest.java",
+      "sha256": "803246cdf4df6384f0e20d0bc0475c38b0240fa698ff45da973a3e48462381bd",
+      "size_bytes": 2061471
+    },
+    {
+      "path": "dante/applications/petclinic/testsuite-petclinic/src/main/resources/app.properties",
+      "sha256": "6d5dbb5aa8dee69188a70f9b802e8d9233c08bb0218a6f98d27d524ea74921d9",
+      "size_bytes": 2467
+    },
+    {
+      "path": "dante/applications/petclinic/testsuite-petclinic/src/main/java/tests/GeneratedTestSuiteFired.java",
+      "sha256": "8e8e8be7238e7f823be35cb41f1288f23c419e0b2fc71750efac93fabda8dd5b",
+      "size_bytes": 1895598
+    }
+  ],
+  "changed_source_files_during_run": [
+    "dante/applications/petclinic/testsuite-petclinic-selenium4/src/test/java/tests/GeneratedTestSuiteFiredTest.java",
+    "dante/applications/petclinic/testsuite-petclinic/src/main/java/tests/GeneratedTestSuiteFired.java"
+  ],
+  "collector_devtools_patch_marker_present": true,
+  "crawl": {
+    "available": true,
+    "result_json_sha256": "ca3cb80a10671a5983293ba0c307704bfdfc0ca61ccf0bddd1b42a64356c6d2d",
+    "result_json_size_bytes": 41158,
+    "dom_count": 30,
+    "archive": "crawl-artifacts.tar.gz",
+    "archive_sha256": "173844507d7223e35abec4b0ea70c93987be99bf2d2d25437e2161a66f87a571"
+  },
+  "coverage_archive": "coverage/",
+  "source_assets": {
+    "captured_at": "post_run",
+    "assets": [
+      {
+        "kind": "source_map",
+        "url": "http://localhost:3000/main.js.map",
+        "file": "source-assets/source-map.json",
+        "sha256": "80c5e319dc47bd41fc00ce29b4c5e75908ea2bc9a1be6c666810c7c10d370079",
+        "size_bytes": 232153
+      },
+      {
+        "kind": "bundle",
+        "url": "http://localhost:3000/main.js",
+        "file": "source-assets/application-bundle.js",
+        "sha256": "85fa3c028e9451a45b7e096d514dea4e8d9c836acbe0684d5ee0e16679941e74",
+        "size_bytes": 306199
+      }
+    ]
+  },
+  "coverage_may_be_partial_or_stale": false,
+  "coverage_validation": {
+    "status": "STATIC_CHECKS_PASSED_WITH_UNVERIFIED_ITEMS",
+    "counts": {
+      "PASS": 13,
+      "WARN": 0,
+      "FAIL": 0,
+      "UNVERIFIED": 3
+    },
+    "measurements": {
+      "modern_application": {
+        "metric": "source_map_mapped_application_line_coverage",
+        "known": 1296,
+        "covered": 1011,
+        "percent": 78.009259,
+        "source_file_count": 93
+      },
+      "modern_raw_suite": {
+        "scripts": 6,
+        "known_bytes": 9443014,
+        "covered_bytes": 5985495
+      },
+      "raw_bundle": {
+        "metric": "raw_all_bundle_v8_detailed_byte_coverage",
+        "coveragePercent": 63.38543,
+        "knownBytes": 9443014,
+        "coveredBytes": 5985495
+      }
+    }
+  }
+}

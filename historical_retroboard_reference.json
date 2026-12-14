@@ -1,0 +1,29 @@
+{
+  "kind": "HISTORICAL_LOG_AND_CSV_RECONCILIATION_NOT_NEW_EXECUTION",
+  "application": "retroboard",
+  "files": {
+    "run(20261124-073606).log": "c1c571078abaef52c2a145f50e777287f64a500c65600ba3ad40d6b4ee77c609",
+    "test-results(20261124-073639).csv": "3304d28983baec23c518fce4c0aad80b54cea05a758cf115f72aa3e3f5c51ad6"
+  },
+  "csv": {
+    "rows": 90,
+    "unique_test_ids": 90,
+    "status_counts": {
+      "PASSED": 90
+    }
+  },
+  "log_progress": {
+    "executed": 180,
+    "planned": 180,
+    "skipped": 1188
+  },
+  "coverage_percent": {
+    "dante": 38.6477,
+    "modern": 93.542977,
+    "raw": 60.367226
+  },
+  "notes": [
+    "This is a consistency check over the previously uploaded November 24 log/CSV, not a fresh crawler/Selenium run.",
+    "The original CDP range artifacts and manual Chrome DevTools comparison are not included; collector parity is unverified."
+  ]
+}

@@ -1,0 +1,4 @@
+metric,coverage_percent,covered,total,unit
+raw_bundle_coverage,70.646426,3357636,4752733,generated_bundle_bytes
+modern_application_coverage,80.523683,2737,3399,source_mapped_lines
+dante_compatible_coverage,71.8000,195665,272514,historical_character_units

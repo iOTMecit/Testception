@@ -1,0 +1,230 @@
+Resetting application before dante-compatible coverage...
+Port app: 4000
+Port db: 5432
+Production: yes
+Container name: phoenix-testception-coverage
+206add57a9674e9ca50dfe7b6432e7ce6d7c0ee8caa6fc5a46c5f3da1dd1e66e
+TESTCEPTION_APP_READY: http://localhost:4000/
+Application readiness 1/36: HTTP 200
+============================================================
+Running dante-compatible coverage
+mode=dante
+include=^http://localhost:4000/(?:.*/)?application\.js(?:\?.*)?$
+============================================================
+Picked up JAVA_TOOL_OPTIONS: -Dwebdriver.chrome.driver=/home/mecit/bin/chromedriver
+[[1;34mINFO[m] Scanning for projects...
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m-------------< [0;36mcom.testception:petclinic-selenium4-suite[0;1m >--------------[m
+[[1;34mINFO[m] [1mBuilding petclinic-selenium4-suite 1.0-SNAPSHOT[m
+[[1;34mINFO[m]   from pom.xml
+[[1;34mINFO[m] [1m--------------------------------[ jar ]---------------------------------[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mresources:3.3.1:resources[m [1m(default-resources)[m @ [36mpetclinic-selenium4-suite[0;1m ---[m
+[[1;34mINFO[m] skip non existing resourceDirectory /home/mecit/workspace/Testception-github/dante/applications/phoenix/testsuite-phoenix-selenium4/src/main/resources
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mcompiler:3.13.0:compile[m [1m(default-compile)[m @ [36mpetclinic-selenium4-suite[0;1m ---[m
+[[1;34mINFO[m] No sources to compile
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mresources:3.3.1:testResources[m [1m(default-testResources)[m @ [36mpetclinic-selenium4-suite[0;1m ---[m
+[[1;34mINFO[m] skip non existing resourceDirectory /home/mecit/workspace/Testception-github/dante/applications/phoenix/testsuite-phoenix-selenium4/src/test/resources
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mcompiler:3.13.0:testCompile[m [1m(default-testCompile)[m @ [36mpetclinic-selenium4-suite[0;1m ---[m
+[[1;34mINFO[m] Nothing to compile - all classes are up to date.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32msurefire:3.5.4:test[m [1m(default-test)[m @ [36mpetclinic-selenium4-suite[0;1m ---[m
+[[1;34mINFO[m] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[[1;34mINFO[m] 
+[[1;34mINFO[m] -------------------------------------------------------
+[[1;34mINFO[m]  T E S T S
+[[1;34mINFO[m] -------------------------------------------------------
+Picked up JAVA_TOOL_OPTIONS: -Dwebdriver.chrome.driver=/home/mecit/bin/chromedriver
+[[1;34mINFO[m] Running tests.[1mGeneratedTestSuiteFiredTest[m
+Nov 04, 2026 10:00:02 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 154, returning the closest version; found: 150; Please update to a Selenium version that supports CDP version 154
+SELENIUM4_COVERAGE_STARTED | mode=DANTE | include=^http://localhost:4000/(?:.*/)?application\.js(?:\?.*)?$ | exclude=(?!) | output=/home/mecit/workspace/Testception-github/coverage-results/phoenix/selenium4-three-metrics/dante-compatible-run
+SELENIUM4_BROWSER_RECYCLE_EVERY=1
+SELENIUM4_COVERAGE_TEST_START: tests.GeneratedTestSuiteFiredTest#test000
+SCENARIO_REASON: Testing the public Create new account / Sign up flow.
+STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:ucwwcrft
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]
+STEP: CLICK | Let's start | click:button:let's start
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]
+STEP: CLICK | Create a new session | add_or_open:create a new session
+STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | java.lang.RuntimeException: Element not found: //BUTTON[contains(normalize-space(.), 'Create a new session')]
+SELENIUM4_COVERAGE_TEST_END: tests.GeneratedTestSuiteFiredTest#test000 | status=PASSED | covered=1045790 | total=2037812 | percent=51.3193
+SELENIUM4_BROWSER_RECYCLE_START | reason=PER_TEST_ISOLATION | testsStarted=1
+Nov 04, 2026 10:00:05 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 154, returning the closest version; found: 150; Please update to a Selenium version that supports CDP version 154
+SELENIUM4_COVERAGE_REBOUND_TO_NEW_DRIVER | mode=DANTE
+SELENIUM4_BROWSER_RECYCLE_DONE | reason=PER_TEST_ISOLATION
+SELENIUM4_COVERAGE_TEST_START: tests.GeneratedTestSuiteFiredTest#test001
+SCENARIO_REASON: Testing the public Create new account / Sign up flow.
+STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:ucwwcrft
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]
+STEP: CLICK | Let's start | click:button:let's start
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]
+STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way
+STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | java.lang.RuntimeException: Element not found: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]
+SELENIUM4_COVERAGE_TEST_END: tests.GeneratedTestSuiteFiredTest#test001 | status=PASSED | covered=1135449 | total=2037812 | percent=55.7190
+SELENIUM4_BROWSER_RECYCLE_START | reason=PER_TEST_ISOLATION | testsStarted=2
+Nov 04, 2026 10:00:07 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 154, returning the closest version; found: 150; Please update to a Selenium version that supports CDP version 154
+SELENIUM4_COVERAGE_REBOUND_TO_NEW_DRIVER | mode=DANTE
+SELENIUM4_BROWSER_RECYCLE_DONE | reason=PER_TEST_ISOLATION
+SELENIUM4_COVERAGE_TEST_START: tests.GeneratedTestSuiteFiredTest#test002
+SCENARIO_REASON: Testing the public Create new account / Sign up flow.
+STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:ucwwcrft
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]
+STEP: CLICK | Let's start | click:button:let's start
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]
+STEP: NAVIGATE | GRAPH GAP RESUME state12.html -> state13.html | graph_gap_resume:state12.html->state13.html
+STEP: CLICK | Create a new session | add_or_open:create a new session
+STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | java.lang.RuntimeException: Element not found: //BUTTON[contains(normalize-space(.), 'Create a new session')]
+SELENIUM4_COVERAGE_TEST_END: tests.GeneratedTestSuiteFiredTest#test002 | status=PASSED | covered=1049958 | total=2037812 | percent=51.5238
+SELENIUM4_BROWSER_RECYCLE_START | reason=PER_TEST_ISOLATION | testsStarted=3
+Nov 04, 2026 10:00:08 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 154, returning the closest version; found: 150; Please update to a Selenium version that supports CDP version 154
+SELENIUM4_COVERAGE_REBOUND_TO_NEW_DRIVER | mode=DANTE
+SELENIUM4_BROWSER_RECYCLE_DONE | reason=PER_TEST_ISOLATION
+SELENIUM4_COVERAGE_TEST_START: tests.GeneratedTestSuiteFiredTest#test003
+SCENARIO_REASON: Testing the public Create new account / Sign up flow.
+STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:ucwwcrft
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]
+STEP: CLICK | Let's start | click:button:let's start
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]
+STEP: NAVIGATE | GRAPH GAP RESUME state12.html -> state13.html | graph_gap_resume:state12.html->state13.html
+STEP: NAVIGATE | GRAPH GAP RESUME state13.html -> state14.html | graph_gap_resume:state13.html->state14.html
+STEP: CLICK | Create a new session | add_or_open:create a new session
+STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | java.lang.RuntimeException: Element not found: //BUTTON[contains(normalize-space(.), 'Create a new session')]
+SELENIUM4_COVERAGE_TEST_END: tests.GeneratedTestSuiteFiredTest#test003 | status=PASSED | covered=1076780 | total=2037812 | percent=52.8400
+SELENIUM4_BROWSER_RECYCLE_START | reason=PER_TEST_ISOLATION | testsStarted=4
+Nov 04, 2026 10:00:10 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 154, returning the closest version; found: 150; Please update to a Selenium version that supports CDP version 154
+SELENIUM4_COVERAGE_REBOUND_TO_NEW_DRIVER | mode=DANTE
+SELENIUM4_BROWSER_RECYCLE_DONE | reason=PER_TEST_ISOLATION
+SELENIUM4_COVERAGE_TEST_START: tests.GeneratedTestSuiteFiredTest#test004
+SCENARIO_REASON: Navigating to the next state by clicking the recorded untried link.
+STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:ucwwcrft
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]
+STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way
+STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | java.lang.RuntimeException: Element not found: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]
+STEP: INPUT | uCWwcrfT | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:makbgbvd
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]
+STEP: CLICK | Let's start | click:button:let's start
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]
+STEP: CLICK | Create a new session | add_or_open:create a new session
+STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | java.lang.RuntimeException: Element not found: //BUTTON[contains(normalize-space(.), 'Create a new session')]
+STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:kdnmznaj
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]
+STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:seujiwwb
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]
+STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:xwtpvvfy
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]
+STEP: CLICK |  | click:button:
+STEP_SKIPPED: //BUTTON[@title = 'Invite'] | java.lang.RuntimeException: Element not found: //BUTTON[@title = 'Invite']
+STEP: INPUT | kdnMZnAJ | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:vskovlon
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]
+STEP: INPUT | sEUjIWWB | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:irrzowzx
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]
+STEP: INPUT | XWTpVvfy | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:llvydchb
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]
+STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard
+STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | java.lang.RuntimeException: Element not found: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]
+STEP: INPUT | vskOVLon | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:kwtbubjc
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]
+STEP: INPUT | IrRzOwzx | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:vhbadlxf
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]
+STEP: INPUT | LlvYdcHb | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:tmipzvot
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]
+STEP: CLICK | Ok | click:button:ok
+STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Ok')] | java.lang.RuntimeException: Element not found: //BUTTON[contains(normalize-space(.), 'Ok')]
+STEP: INPUT | KWTbuBJC | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:eclirktd
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]
+STEP: INPUT | vHbaDLXf | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:afdzojmi
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]
+STEP: INPUT | tmiPzVOT | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:rarfuepx
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]
+STEP: CLICK | menu | click:button:menu
+STEP_SKIPPED: //BUTTON[@id = 'crawljax-menu'] | java.lang.RuntimeException: Element not found: //BUTTON[@id = 'crawljax-menu']
+STEP: INPUT | EcLIrKTD | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:hmzuzojx
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]
+STEP: INPUT | aFDzOJmi | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:leiqnvle
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]
+STEP: INPUT | rArfUePx | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:axuetiee
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]
+STEP: CLICK |  Leave | click:button: leave
+STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Leave')] | java.lang.RuntimeException: Element not found: //BUTTON[contains(normalize-space(.), ' Leave')]
+STEP: CLICK |  Logout | click:button: logout
+STEP_SKIPPED: //BUTTON[@id = 'crawljax-logout'] | java.lang.RuntimeException: Element not found: //BUTTON[@id = 'crawljax-logout']
+STEP: CLICK |  Logout | click:button: logout
+STEP_SKIPPED: //BUTTON[@id = 'crawljax-logout'] | java.lang.RuntimeException: Element not found: //BUTTON[@id = 'crawljax-logout']
+SELENIUM4_COVERAGE_TEST_END: tests.GeneratedTestSuiteFiredTest#test004 | status=PASSED | covered=1135449 | total=2037812 | percent=55.7190
+SELENIUM4_BROWSER_RECYCLE_START | reason=PER_TEST_ISOLATION | testsStarted=5
+Nov 04, 2026 10:00:12 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 154, returning the closest version; found: 150; Please update to a Selenium version that supports CDP version 154
+SELENIUM4_COVERAGE_REBOUND_TO_NEW_DRIVER | mode=DANTE
+SELENIUM4_BROWSER_RECYCLE_DONE | reason=PER_TEST_ISOLATION
+SELENIUM4_COVERAGE_TEST_START: tests.GeneratedTestSuiteFiredTest#test005
+SCENARIO_REASON: Navigating to the next state by clicking the recorded untried link.
+STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:ucwwcrft
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]
+STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way
+STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | java.lang.RuntimeException: Element not found: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]
+STEP: INPUT | uCWwcrfT | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:makbgbvd
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]
+STEP: CLICK | Let's start | click:button:let's start
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]
+STEP: CLICK | Create a new session | add_or_open:create a new session
+STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Create a new session')] | java.lang.RuntimeException: Element not found: //BUTTON[contains(normalize-space(.), 'Create a new session')]
+STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:kdnmznaj
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]
+STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:seujiwwb
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]
+STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:xwtpvvfy
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]
+STEP: CLICK |  | click:button:
+STEP_SKIPPED: //BUTTON[@title = 'Invite'] | java.lang.RuntimeException: Element not found: //BUTTON[@title = 'Invite']
+STEP: INPUT | kdnMZnAJ | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:vskovlon
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]
+STEP: INPUT | sEUjIWWB | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:irrzowzx
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]
+STEP: INPUT | XWTpVvfy | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:llvydchb
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]
+STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard
+STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | java.lang.RuntimeException: Element not found: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]
+STEP: INPUT | vskOVLon | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:kwtbubjc
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]
+STEP: INPUT | IrRzOwzx | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:vhbadlxf
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]
+STEP: INPUT | LlvYdcHb | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:tmipzvot
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]
+STEP: CLICK | Ok | click:button:ok
+STEP_SKIPPED: //BUTTON[contains(normalize-space(.), 'Ok')] | java.lang.RuntimeException: Element not found: //BUTTON[contains(normalize-space(.), 'Ok')]
+STEP: INPUT | KWTbuBJC | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:eclirktd
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]
+STEP: INPUT | vHbaDLXf | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:afdzojmi
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]
+STEP: INPUT | tmiPzVOT | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:rarfuepx
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]
+STEP: CLICK | menu | click:button:menu
+STEP_SKIPPED: //BUTTON[@id = 'crawljax-menu'] | java.lang.RuntimeException: Element not found: //BUTTON[@id = 'crawljax-menu']
+STEP: INPUT | EcLIrKTD | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:hmzuzojx
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]
+STEP: INPUT | aFDzOJmi | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:leiqnvle
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]
+STEP: INPUT | rArfUePx | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:axuetiee
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]
+STEP: CLICK |  Leave | click:button: leave
+STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Leave')] | java.lang.RuntimeException: Element not found: //BUTTON[contains(normalize-space(.), ' Leave')]
+STEP: CLICK |  Logout | click:button: logout
+STEP_SKIPPED: //BUTTON[@id = 'crawljax-logout'] | java.lang.RuntimeException: Element not found: //BUTTON[@id = 'crawljax-logout']
+STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way
+STEP_SKIPPED: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')] | java.lang.RuntimeException: Element not found: //A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]
+SELENIUM4_COVERAGE_TEST_END: tests.GeneratedTestSuiteFiredTest#test005 | status=PASSED | covered=1135449 | total=2037812 | percent=55.7190
+SELENIUM4_BROWSER_RECYCLE_START | reason=PER_TEST_ISOLATION | testsStarted=6
+Nov 04, 2026 10:00:15 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 154, returning the closest version; found: 150; Please update to a Selenium version that supports CDP version 154
+SELENIUM4_COVERAGE_REBOUND_TO_NEW_DRIVER | mode=DANTE
+SELENIUM4_BROWSER_RECYCLE_DONE | reason=PER_TEST_ISOLATION
+SELENIUM4_COVERAGE_TEST_START: tests.GeneratedTestSuiteFiredTest#test006
+SCENARIO_REASON: Navigating to the next state by clicking the recorded untried link.

@@ -134,11 +134,11 @@ def load_json(path: Path) -> dict[str, Any]:
 
 def fetch_text(location: str) -> str:
     if location.startswith("file://"):
-        return Path(location[7:]).read_text(encoding="utf-8")
+        return Path(location[7:]).read_bytes().decode("utf-8")
 
     path = Path(location)
     if path.exists():
-        return path.read_text(encoding="utf-8")
+        return path.read_bytes().decode("utf-8")
 
     with urllib.request.urlopen(location, timeout=30) as response:
         raw = response.read()

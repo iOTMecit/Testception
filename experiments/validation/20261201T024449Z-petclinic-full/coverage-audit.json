@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "application": "petclinic",
+  "coverage_root": "/home/mecit/workspace/Testception-github/experiments/validation/20261201T024449Z-petclinic-full/coverage",
+  "checked_at_utc": "2026-12-01T03:39:41.441050+00:00",
+  "checks": [
+    {
+      "status": "FAIL",
+      "check": "file:modern_raw_suite",
+      "message": "Missing expected report: suite-coverage.json"
+    },
+    {
+      "status": "PASS",
+      "check": "file:dante_suite",
+      "message": "Present"
+    },
+    {
+      "status": "FAIL",
+      "check": "file:modern_app",
+      "message": "Missing expected report: modern-application-coverage.json"
+    },
+    {
+      "status": "FAIL",
+      "check": "file:raw_bundle",
+      "message": "Missing expected report: raw-bundle-coverage.json"
+    },
+    {
+      "status": "PASS",
+      "check": "execution_pass:dante",
+      "message": "Found marker=True"
+    },
+    {
+      "status": "WARN",
+      "check": "execution_pass:modern",
+      "message": "Found marker=False"
+    },
+    {
+      "status": "UNVERIFIED",
+      "check": "devtools_numeric_parity",
+      "message": "Requires a same-browser, same-timeline manual DevTools export and matching raw CDP dump"
+    },
+    {
+      "status": "UNVERIFIED",
+      "check": "source_map_ground_truth",
+      "message": "Requires independent mapping tests with controlled JavaScript/source-map fixture"
+    },
+    {
+      "status": "UNVERIFIED",
+      "check": "cross_session_aggregation_parity",
+      "message": "Requires per-session raw CDP range dumps or an independent multi-session fixture"
+    }
+  ],
+  "measurements": {},
+  "audit_status": "FAIL",
+  "counts": {
+    "PASS": 2,
+    "WARN": 1,
+    "FAIL": 3,
+    "UNVERIFIED": 3
+  }
+}

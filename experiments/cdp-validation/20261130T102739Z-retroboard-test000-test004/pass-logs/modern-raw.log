@@ -1,0 +1,115 @@
+[[1;34mINFO[m] Scanning for projects...
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m-------------< [0;36mcom.testception:petclinic-selenium4-suite[0;1m >--------------[m
+[[1;34mINFO[m] [1mBuilding petclinic-selenium4-suite 1.0-SNAPSHOT[m
+[[1;34mINFO[m]   from pom.xml
+[[1;34mINFO[m] [1m--------------------------------[ jar ]---------------------------------[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mresources:3.3.1:resources[m [1m(default-resources)[m @ [36mpetclinic-selenium4-suite[0;1m ---[m
+[[1;34mINFO[m] skip non existing resourceDirectory /home/mecit/workspace/Testception-github/dante/applications/retroboard/testsuite-retroboard-selenium4/src/main/resources
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mcompiler:3.13.0:compile[m [1m(default-compile)[m @ [36mpetclinic-selenium4-suite[0;1m ---[m
+[[1;34mINFO[m] No sources to compile
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mresources:3.3.1:testResources[m [1m(default-testResources)[m @ [36mpetclinic-selenium4-suite[0;1m ---[m
+[[1;34mINFO[m] skip non existing resourceDirectory /home/mecit/workspace/Testception-github/dante/applications/retroboard/testsuite-retroboard-selenium4/src/test/resources
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mcompiler:3.13.0:testCompile[m [1m(default-testCompile)[m @ [36mpetclinic-selenium4-suite[0;1m ---[m
+[[1;34mINFO[m] Nothing to compile - all classes are up to date.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32msurefire:3.5.4:test[m [1m(default-test)[m @ [36mpetclinic-selenium4-suite[0;1m ---[m
+[[1;34mINFO[m] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[[1;34mINFO[m] 
+[[1;34mINFO[m] -------------------------------------------------------
+[[1;34mINFO[m]  T E S T S
+[[1;34mINFO[m] -------------------------------------------------------
+[[1;34mINFO[m] Running tests.[1mGeneratedTestSuiteFiredTest[m
+Nov 30, 2026 1:28:44 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 154, returning the closest version; found: 150; Please update to a Selenium version that supports CDP version 154
+SELENIUM4_COVERAGE_STARTED | mode=MODERN_RAW | include=^http://localhost:4000/.*\.js(?:\?.*)?$ | exclude=(?!) | output=/home/mecit/workspace/Testception-github/experiments/cdp-validation/20261130T102739Z-retroboard-test000-test004/coverage-data/retroboard/cdp-validation/modern-raw-run
+SELENIUM4_BROWSER_RECYCLE_EVERY=1
+SELENIUM4_RAW_CDP_SNAPSHOT_WRITTEN: /home/mecit/workspace/Testception-github/experiments/cdp-validation/20261130T102739Z-retroboard-test000-test004/coverage-data/retroboard/cdp-validation/modern-raw-run/raw-cdp-snapshot-000.json
+SELENIUM4_COVERAGE_TEST_START: tests.GeneratedTestSuiteFiredTest#test000
+SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.
+STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]
+STEP: CLICK | Let's start | click:button:let's start
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]
+STEP: CLICK | Previous | click:div:previous
+STEP: CLICK | Create | commit:create
+STEP: CLICK | Advanced | click:div:advanced
+STEP_SKIPPED: //LABEL[@id = '2'] | java.lang.RuntimeException: Element not found: //LABEL[@id = '2']
+STEP: CLICK | EnglishEnglish | click:div:englishenglish
+STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | java.lang.RuntimeException: Element not found: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]
+STEP: CLICK | Create Previous Advanced Choose a language English English Choose a language English English  Logout | click:div:create previous advanced choose a language english english choose a language english english  logout
+SELENIUM4_RAW_CDP_SNAPSHOT_WRITTEN: /home/mecit/workspace/Testception-github/experiments/cdp-validation/20261130T102739Z-retroboard-test000-test004/coverage-data/retroboard/cdp-validation/modern-raw-run/raw-cdp-snapshot-001.json
+SELENIUM4_COVERAGE_TEST_END: tests.GeneratedTestSuiteFiredTest#test000 | status=PASSED | covered=1993707 | total=3170747 | percent=62.8781
+SELENIUM4_BROWSER_RECYCLE_START | reason=PER_TEST_ISOLATION | testsStarted=1
+Nov 30, 2026 1:28:53 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 154, returning the closest version; found: 150; Please update to a Selenium version that supports CDP version 154
+SELENIUM4_COVERAGE_REBOUND_TO_NEW_DRIVER | mode=MODERN_RAW
+SELENIUM4_BROWSER_RECYCLE_DONE | reason=PER_TEST_ISOLATION
+SELENIUM4_RAW_CDP_SNAPSHOT_WRITTEN: /home/mecit/workspace/Testception-github/experiments/cdp-validation/20261130T102739Z-retroboard-test000-test004/coverage-data/retroboard/cdp-validation/modern-raw-run/raw-cdp-snapshot-002.json
+SELENIUM4_COVERAGE_TEST_START: tests.GeneratedTestSuiteFiredTest#test004
+SCENARIO_REASON: To initiate the session by filling in the required user name and clicking the start button.
+STEP: INPUT |  | input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]
+STEP: CLICK | Let's start | click:button:let's start
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]
+STEP: CLICK | Previous | click:div:previous
+STEP: CLICK | Create | commit:create
+STEP: CLICK | Advanced | click:div:advanced
+STEP_SKIPPED: //LABEL[@id = '2'] | java.lang.RuntimeException: Element not found: //LABEL[@id = '2']
+STEP: CLICK | EnglishEnglish | click:div:englishenglish
+STEP_SKIPPED: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1] | java.lang.RuntimeException: Element not found: //DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]
+STEP: NAVIGATE | GRAPH GAP RESUME state24.html -> state25.html | graph_gap_resume:state24.html->state25.html
+STEP: CLICK | Retrospected A good way of ranting in an Agile way | crud_or_detail:retrospected a good way of ranting in an agile way
+STEP: INPUT | user | input:user:user
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1]
+STEP: CLICK | Let's start | click:button:let's start
+STEP_SKIPPED: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1] | java.lang.RuntimeException: Element not found: /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]
+STEP: CLICK | Create a new session | add_or_open:create a new session
+STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work
+STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off
+STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely
+STEP: CLICK |  | click:button:
+STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work
+STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off
+STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely
+STEP: CLICK |  Copy URL to Clipboard | crud_or_detail: copy url to clipboard
+STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')] | java.lang.RuntimeException: Element not found: //BUTTON[contains(normalize-space(.), ' Copy URL to Clipboard')]
+STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work
+STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off
+STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely
+STEP: CLICK | Ok | click:button:ok
+STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work
+STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off
+STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely
+STEP: CLICK | menu | click:button:menu
+STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/input[1]:work
+STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/input[1]:time off
+STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/input[1]:work remotely
+STEP: CLICK |  Leave | click:button: leave
+STEP_SKIPPED: //BUTTON[contains(normalize-space(.), ' Leave')] | java.lang.RuntimeException: Element not found: //BUTTON[contains(normalize-space(.), ' Leave')]
+STEP: CLICK |  Logout | click:button: logout
+STEP: INPUT |  | edge_replay:input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user
+STEP: CLICK | EnglishEnglish | click:div:englishenglish
+STEP: INPUT | user | input:user:user
+STEP: CLICK | Recorded transition to state16.html | click:span:recorded transition to state16.html
+STEP: INPUT | user | input:user:user
+STEP: CLICK | Let's start | click:button:let's start
+SELENIUM4_RAW_CDP_SNAPSHOT_WRITTEN: /home/mecit/workspace/Testception-github/experiments/cdp-validation/20261130T102739Z-retroboard-test000-test004/coverage-data/retroboard/cdp-validation/modern-raw-run/raw-cdp-snapshot-003.json
+SELENIUM4_COVERAGE_TEST_END: tests.GeneratedTestSuiteFiredTest#test004 | status=PASSED | covered=2113600 | total=3170747 | percent=66.6594
+SELENIUM4_COVERAGE_SUITE: mode=MODERN_RAW | covered=2114241 | total=3170747 | percent=66.6796 | scripts=1 | output=/home/mecit/workspace/Testception-github/experiments/cdp-validation/20261130T102739Z-retroboard-test000-test004/coverage-data/retroboard/cdp-validation/modern-raw-run
+[[1;34mINFO[m] [1;32mTests run: [0;1;32m2[m, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 55.08 s -- in tests.[1mGeneratedTestSuiteFiredTest[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] Results:
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1;32mTests run: 2, Failures: 0, Errors: 0, Skipped: 0[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] [1;32mBUILD SUCCESS[m
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] Total time:  56.250 s
+[[1;34mINFO[m] Finished at: 2026-11-30T13:29:39+03:00
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m

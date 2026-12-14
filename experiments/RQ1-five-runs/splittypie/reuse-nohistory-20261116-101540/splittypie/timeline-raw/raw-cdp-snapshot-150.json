@@ -1,0 +1,5 @@
+{
+  "mode": "MODERN_RAW",
+  "rangeResolver": "puppeteer_disjoint_endpoint_sweep",
+  "scripts": []
+}

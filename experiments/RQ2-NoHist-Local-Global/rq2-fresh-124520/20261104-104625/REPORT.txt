@@ -1,0 +1,18 @@
+RQ2 FRESH CONTROLLED EXPERIMENT - 124520 BASE
+==============================================================================
+
+dimeshift  NOHISTORY PASS tests= 378 ALC= 37.209317 calls= 694 cost=$0.650654 history_mean=0.0 stale=0/0 revisit=31/31
+dimeshift  LOCAL     PASS tests= 183 ALC= 37.127329 calls= 302 cost=$0.948536 history_mean=25926.5 stale=0/257 revisit=31/31
+dimeshift  GLOBAL    PASS tests=  22 ALC= 36.971429 calls= 223 cost=$3.344876 history_mean=106911.4 stale=18/222 revisit=9/14
+petclinic  NOHISTORY FAIL tests=   0 ALC=           calls= 442 cost=$0.278113 history_mean=0.0 stale=0/0 revisit=27/28
+petclinic  LOCAL     FAIL tests=   0 ALC=           calls= 316 cost=$0.675984 history_mean=19420.8 stale=0/286 revisit=26/28
+petclinic  GLOBAL    FAIL tests=   0 ALC=           calls= 305 cost=$4.619832 history_mean=107697.4 stale=29/304 revisit=15/28
+phoenix    NOHISTORY PASS tests= 133 ALC= 65.912519 calls= 327 cost=$0.259171 history_mean=0.0 stale=0/0 revisit=18/21
+phoenix    LOCAL     PASS tests=  11 ALC= 60.080442 calls=  72 cost=$0.120967 history_mean=24127.2 stale=0/26 revisit=3/3
+phoenix    GLOBAL    PASS tests=   2 ALC= 76.068376 calls=  49 cost=$0.080728 history_mean=65801.3 stale=0/23 revisit=1/1
+retroboard NOHISTORY FAIL tests=   0 ALC=           calls=  69 cost=$0.048823 history_mean=0.0 stale=0/0 revisit=2/3
+retroboard LOCAL     FAIL tests=   0 ALC=           calls=  33 cost=$0.021316 history_mean=5515.5 stale=0/5 revisit=1/1
+retroboard GLOBAL    FAIL tests=   0 ALC=           calls=   5 cost=$0.000972 history_mean=2024.8 stale=0/1 revisit=0/0
+splittypie NOHISTORY PASS tests=   1 ALC= 38.599588 calls=   2 cost=$0.000000 history_mean=0.0 stale=0/0 revisit=0/0
+splittypie LOCAL     PASS tests=  14 ALC= 51.779935 calls=  24 cost=$0.020095 history_mean=5929.8 stale=0/12 revisit=0/0
+splittypie GLOBAL    PASS tests=  11 ALC= 45.219182 calls=  12 cost=$0.011559 history_mean=12270.8 stale=0/9 revisit=0/0

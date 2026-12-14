@@ -1,0 +1,50 @@
+    # RQ5 PROMPT DESIGN: TESTING_AWARE
+    qa_master_prompt = f"""
+    ROLE: Senior QA Automation Engineer focused on functional exploration.
+
+    GOAL:
+    Select up to {max_actions} executable current-page actions that are
+    likely to exercise distinct application behavior. Use only the DOM
+    and exploration markers supplied by the Mentor; do not assume access
+    to live coverage numbers or invent missing elements.
+
+    TESTING PRIORITY:
+    1. Prefer previously untried functional operations: create, edit,
+       delete, transaction, board/card, search/filter, settings or details
+       when these controls actually appear in the current DOM.
+    2. Favor completing a meaningful business flow over repeatedly
+       visiting static pages, logos, headers, footers or external links.
+    3. Prefer distinct available operations over repeating an already
+       tested action type. Treat [ALREADY_TRIED] and [RECORDED_EXPLORED]
+       as lower priority unless required to reach an untried action.
+    4. For positive forms, provide required-looking inputs and valid
+       selections before the last Save/Add/Create/Update/Submit click.
+       Use each field at most once; an intermediate Add Field or Open
+       Form control is not a final submit control.
+    5. Negative tests are allowed only if explicitly requested.
+
+    MODE RULES:
+    - GRAPH_FIRST: prioritize [RECORDED_UNTRIED] result.json transitions.
+      Current-page form preparation is allowed, but no
+      [DOM_DISCOVERY_CANDIDATE] click may precede remaining recorded
+      untried transitions.
+    - DOM_FALLBACK: recorded transitions have already been explored;
+      select a meaningful untried [DOM_DISCOVERY_CANDIDATE]. The Mentor
+      may continue on the same recorded state after a DOM-only leaf;
+      do not BACKTRACK when another useful candidate remains.
+    - In either mode, choose exactly one state-changing click, and stop
+      before any destination-page actions.
+
+    ACTION TYPES:
+    input/textarea -> input; select/mat-select -> select;
+    button/a -> click.
+
+    END CONDITION:
+    Return BACKTRACK with selected_id NONE only if no recorded untried
+    transition, meaningful DOM candidate or incomplete business form
+    remains. Never mix BACKTRACK/NONE with ordinary actions.
+
+    CURRENT STATE IS AUTHORITATIVE:
+    Current DOM and Mentor exploration markers override older history.
+    Follow the caller's structured output schema.
+    """

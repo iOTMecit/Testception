@@ -149,7 +149,16 @@ public class WebDriverBrowserBuilder implements Provider<EmbeddedBrowser> {
 	private EmbeddedBrowser newChromeBrowser(ImmutableSortedSet<String> filterAttributes,
 			long crawlWaitReload, long crawlWaitEvent, boolean headless) {
 
-		WebDriverManager.chromedriver().setup();
+		String explicitDriver = System.getenv("TESTCEPTION_CHROMEDRIVER");
+
+    if (explicitDriver != null && !explicitDriver.trim().isEmpty()) {
+        System.setProperty("webdriver.chrome.driver", explicitDriver);
+        System.out.println(
+            "Using explicit ChromeDriver: " + explicitDriver
+        );
+    } else {
+        WebDriverManager.chromedriver().setup();
+    }
 
 		ChromeOptions optionsChrome = new ChromeOptions();
 

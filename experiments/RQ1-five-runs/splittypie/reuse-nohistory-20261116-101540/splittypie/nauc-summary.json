@@ -1,0 +1,8 @@
+{
+  "final_delta_alc_pp": 49.390862944162436,
+  "nauc_exec_pp": 48.050940759229064,
+  "relative_nauc_pct": 97.28710513430755,
+  "execution_seconds": 5219.626572683,
+  "points": 189,
+  "source": "single NOHISTORY profiling run on reused crawl, not RQ1 five-run median"
+}

@@ -1,0 +1,2 @@
+application,variant,exit_code,log_file,metrics_file,coverage_status
+splittypie,temp08-retry3,0,experiments/RQ5/splittypie-temp08-retry3.log,experiments/RQ5/splittypie-temp08-retry3-llm-calls.jsonl,summary

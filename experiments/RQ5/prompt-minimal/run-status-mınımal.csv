@@ -1,0 +1,6 @@
+application,variant,exit_code,log_file,metrics_file,coverage_status
+dimeshift,prompt-minimal,0,experiments/RQ5/dimeshift-prompt-minimal.log,experiments/RQ5/dimeshift-prompt-minimal-llm-calls.jsonl,summary
+petclinic,prompt-minimal,1,experiments/RQ5/petclinic-prompt-minimal.log,experiments/RQ5/petclinic-prompt-minimal-llm-calls.jsonl,not-copied
+phoenix,prompt-minimal,0,experiments/RQ5/phoenix-prompt-minimal.log,experiments/RQ5/phoenix-prompt-minimal-llm-calls.jsonl,summary
+retroboard,prompt-minimal,1,experiments/RQ5/retroboard-prompt-minimal.log,experiments/RQ5/retroboard-prompt-minimal-llm-calls.jsonl,not-copied
+splittypie,prompt-minimal,0,experiments/RQ5/splittypie-prompt-minimal.log,experiments/RQ5/splittypie-prompt-minimal-llm-calls.jsonl,summary

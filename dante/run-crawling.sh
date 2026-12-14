@@ -1,3 +1,4 @@
+# TESTCEPTION_RQ2_CRAWLER_SAFE_FINALIZE_V3
 #!/bin/bash
 
 DANTE_ROOT="$(
@@ -71,45 +72,215 @@ function runJavaMainClass() {
     local application_name_local=$1
     local main_class_name_local=$2
     local crawling_max_runtime_local=$3
-    local stdout_log="$LOG_DIR/logs_${main_class_name_local}_${application_name_local}.txt"
-    local stderr_log="$LOG_DIR/errors_${main_class_name_local}_${application_name_local}.txt"
 
-    echo "Standard output log: $stdout_log"
-    echo "Standard error log: $stderr_log"
+    local stdout_log="${TESTCEPTION_LOG_DIR:-$HOME/Desktop}/logs_${main_class_name_local}_${application_name_local}.txt"
+    local stderr_log="${TESTCEPTION_LOG_DIR:-$HOME/Desktop}/errors_${main_class_name_local}_${application_name_local}.txt"
+
+    mkdir -p "$(dirname "$stdout_log")"
+    mkdir -p "$(dirname "$stderr_log")"
 
     java -cp "$classpath" \
         "com.dante.crawling.$main_class_name_local" \
-            > "$stdout_log" \
-            2> "$stderr_log" &
-    # Sometimes Crawljax does not terminate the crawling after the timeout even if the results are saved
-    # exactly when the timeout expires. For this reason we terminate the java process after the
-    # scheduled timeout. On the other hand, if the crawling stops before the timeout (EXHAUSTED) we proceed
-    # without waiting any further.
+        > "$stdout_log" \
+        2> "$stderr_log" &
+
     local pid=$!
-    echo PID of running java process: $pid
-    echo Timeout: $crawling_max_runtime_local m
-    local timeout=$(($crawling_max_runtime_local * 60))
-    local sleep_time=0
-    while [ $sleep_time -le $timeout ]; do
-      sleep 30
-      sleep_time=$(($sleep_time + 30))
-      echo "Sleep time: $sleep_time"
-      if ps -p $pid > /dev/null; then
-        echo Java process with pid $pid still active
-      else
-        break
-      fi
-    done
-    if [ $sleep_time -gt $timeout ]; then
-        echo Timeout expired, killing the process: $pid
-        kill -9 $pid
-        # kill all Google Chrome process that could be hanging
-        if [[ $os == "Darwin" ]]; then
-            top -l 1 | grep "Google Chrome" | awk '{print $1}' | xargs kill -9
-        else
-            ps -A | grep -w chrome | awk '{print $1}' | xargs kill -9
+
+    echo "Standard output log: $stdout_log"
+    echo "Standard error log: $stderr_log"
+    echo "PID of running java process: $pid"
+    echo "Timeout: $crawling_max_runtime_local m"
+
+    local timeout=$((crawling_max_runtime_local * 60))
+
+    local poll_seconds="${TESTCEPTION_CRAWL_POLL_SECONDS:-30}"
+
+    # Crawljax has its own internal max runtime.
+    # This extra window is only for post-crawl finalization:
+    # result.json, plugins, screenshots, generated metadata, etc.
+    local grace_seconds="${TESTCEPTION_CRAWL_GRACE_SECONDS:-300}"
+
+    local elapsed=0
+
+    local result_file="$DANTE_ROOT/applications/$application_name_local/localhost/crawl0/result.json"
+
+
+    # --------------------------------------------------------
+    # Normal crawl runtime
+    # --------------------------------------------------------
+
+    while \
+        kill -0 "$pid" >/dev/null 2>&1 \
+        && [ "$elapsed" -lt "$timeout" ]
+    do
+        sleep "$poll_seconds"
+
+        elapsed=$((elapsed + poll_seconds))
+
+        echo "Sleep time: $elapsed"
+
+        if kill -0 "$pid" >/dev/null 2>&1; then
+            echo "Java process with pid $pid still active"
         fi
+    done
+
+
+    # Crawljax already exited normally.
+    if ! kill -0 "$pid" >/dev/null 2>&1; then
+        wait "$pid" 2>/dev/null || true
+
+        echo "Crawljax JVM exited normally."
+
+        return 0
     fi
+
+
+    # --------------------------------------------------------
+    # Crawljax internal max runtime reached.
+    #
+    # IMPORTANT:
+    # Do NOT SIGKILL immediately.
+    # Crawljax may still be executing post-crawl plugins and
+    # writing result.json.
+    # --------------------------------------------------------
+
+    echo
+    echo "Scheduled crawl runtime reached."
+    echo "Waiting up to ${grace_seconds}s for Crawljax finalization/result.json..."
+
+    local grace_elapsed=0
+
+
+    while \
+        kill -0 "$pid" >/dev/null 2>&1 \
+        && [ "$grace_elapsed" -lt "$grace_seconds" ]
+    do
+
+        if [ -s "$result_file" ]; then
+            echo
+            echo "result.json detected during finalization grace period:"
+            echo "  $result_file"
+            break
+        fi
+
+        sleep 10
+
+        grace_elapsed=$((grace_elapsed + 10))
+
+        if [ $((grace_elapsed % 30)) -eq 0 ]; then
+            echo \
+                "Finalization grace: ${grace_elapsed}/${grace_seconds}s"
+        fi
+    done
+
+
+    # result.json is present.
+    # Give remaining plugins/files a short final window.
+    if \
+        [ -s "$result_file" ] \
+        && kill -0 "$pid" >/dev/null 2>&1
+    then
+        echo \
+            "Crawl result exists; allowing 15s for companion artifacts."
+
+        sleep 15
+    fi
+
+
+    # --------------------------------------------------------
+    # Graceful stop first
+    # --------------------------------------------------------
+
+    if kill -0 "$pid" >/dev/null 2>&1; then
+
+        if [ -s "$result_file" ]; then
+            echo \
+                "Requesting graceful JVM termination after result finalization."
+        else
+            echo \
+                "Grace period expired without result.json; requesting graceful JVM termination."
+        fi
+
+        kill -TERM "$pid" >/dev/null 2>&1 || true
+
+        local term_wait=0
+
+        while \
+            kill -0 "$pid" >/dev/null 2>&1 \
+            && [ "$term_wait" -lt 30 ]
+        do
+            sleep 2
+
+            term_wait=$((term_wait + 2))
+        done
+    fi
+
+
+    # --------------------------------------------------------
+    # SIGKILL only as last resort
+    # --------------------------------------------------------
+
+    if kill -0 "$pid" >/dev/null 2>&1; then
+
+        echo \
+            "JVM did not terminate after TERM; sending KILL."
+
+        kill -KILL "$pid" >/dev/null 2>&1 || true
+    fi
+
+
+    wait "$pid" 2>/dev/null || true
+
+
+    # --------------------------------------------------------
+    # Clean hanging Chrome processes safely
+    # --------------------------------------------------------
+
+    if [[ "$os" == "Darwin" ]]; then
+
+        top -l 1 \
+            | grep "Google Chrome" \
+            | awk '{print $1}' \
+            | xargs -r kill -9 \
+            || true
+
+    else
+
+        ps -A \
+            | grep -w chrome \
+            | awk '{print $1}' \
+            | xargs -r kill -9 \
+            || true
+
+    fi
+
+
+    # --------------------------------------------------------
+    # Final result validation
+    # --------------------------------------------------------
+
+    if [ -s "$result_file" ]; then
+
+        echo
+        echo "Crawljax result finalized successfully:"
+        echo "  $result_file"
+
+        return 0
+    fi
+
+
+    echo
+    echo "ERROR: Crawljax did not produce result.json."
+
+    echo
+    echo "Crawler stdout tail:"
+    tail -80 "$stdout_log" 2>/dev/null || true
+
+    echo
+    echo "Crawler stderr tail:"
+    tail -80 "$stderr_log" 2>/dev/null || true
+
+    return 1
 }
 
 function setApplicationName(){

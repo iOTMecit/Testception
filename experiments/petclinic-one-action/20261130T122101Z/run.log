@@ -1,0 +1,148 @@
+Resetting application before dante-compatible coverage...
+Port app: 3000
+Port db: 3306
+Port tomcat: 9966
+Production: yes
+Container name: petclinic-selenium4
+cf4563910033e42b027b1923c0c1097d97dc54e7096970cad4ce9b7c7b1c7235
+392e8aefa0a155dea9d1b1050d77b1734db28422715894e4deff37b053312c80
+Application readiness 1/36: HTTP 000
+Application readiness 2/36: HTTP 200
+============================================================
+Running dante-compatible coverage
+mode=dante
+include=^http://localhost:3000/(?:.*/)?main\.js(?:\?.*)?$
+============================================================
+[[1;34mINFO[m] Scanning for projects...
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m-------------< [0;36mcom.testception:petclinic-selenium4-suite[0;1m >--------------[m
+[[1;34mINFO[m] [1mBuilding petclinic-selenium4-suite 1.0-SNAPSHOT[m
+[[1;34mINFO[m]   from pom.xml
+[[1;34mINFO[m] [1m--------------------------------[ jar ]---------------------------------[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mresources:3.3.1:resources[m [1m(default-resources)[m @ [36mpetclinic-selenium4-suite[0;1m ---[m
+[[1;34mINFO[m] skip non existing resourceDirectory /home/mecit/workspace/Testception-github/dante/applications/petclinic/testsuite-petclinic-selenium4/src/main/resources
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mcompiler:3.13.0:compile[m [1m(default-compile)[m @ [36mpetclinic-selenium4-suite[0;1m ---[m
+[[1;34mINFO[m] No sources to compile
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mresources:3.3.1:testResources[m [1m(default-testResources)[m @ [36mpetclinic-selenium4-suite[0;1m ---[m
+[[1;34mINFO[m] skip non existing resourceDirectory /home/mecit/workspace/Testception-github/dante/applications/petclinic/testsuite-petclinic-selenium4/src/test/resources
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mcompiler:3.13.0:testCompile[m [1m(default-testCompile)[m @ [36mpetclinic-selenium4-suite[0;1m ---[m
+[[1;34mINFO[m] Recompiling the module because of [1mchanged source code[m.
+[[1;34mINFO[m] Compiling 4 source files with javac [debug release 17] to target/test-classes
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32msurefire:3.5.4:test[m [1m(default-test)[m @ [36mpetclinic-selenium4-suite[0;1m ---[m
+[[1;34mINFO[m] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[[1;34mINFO[m] 
+[[1;34mINFO[m] -------------------------------------------------------
+[[1;34mINFO[m]  T E S T S
+[[1;34mINFO[m] -------------------------------------------------------
+[[1;34mINFO[m] Running tests.[1mGeneratedTestSuiteFiredTest[m
+Nov 30, 2026 3:21:34 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 154, returning the closest version; found: 150; Please update to a Selenium version that supports CDP version 154
+SELENIUM4_COVERAGE_STARTED | mode=DANTE | include=^http://localhost:3000/(?:.*/)?main\.js(?:\?.*)?$ | exclude=(?!) | output=/home/mecit/workspace/Testception-github/experiments/petclinic-one-action/20261130T122101Z/coverage-data/petclinic/one-action/dante-compatible-run
+SELENIUM4_BROWSER_RECYCLE_EVERY=1
+SELENIUM4_COVERAGE_TEST_START: tests.GeneratedTestSuiteFiredTest#test998
+PETCLINIC_PILOT_READY: http://localhost:3000/petclinic/
+STEP: CLICK | Owners | petclinic_single_action
+PETCLINIC_ONE_ACTION_POSTCONDITION: PASS | All visible
+SELENIUM4_RAW_CDP_SNAPSHOT_WRITTEN: /home/mecit/workspace/Testception-github/experiments/petclinic-one-action/20261130T122101Z/coverage-data/petclinic/one-action/dante-compatible-run/raw-cdp-snapshot-000.json
+SELENIUM4_COVERAGE_TEST_END: tests.GeneratedTestSuiteFiredTest#test998 | status=PASSED | covered=261768 | total=306199 | percent=85.4895
+SELENIUM4_COVERAGE_SUITE: mode=DANTE | covered=261768 | total=306199 | percent=85.4895 | scripts=1 | output=/home/mecit/workspace/Testception-github/experiments/petclinic-one-action/20261130T122101Z/coverage-data/petclinic/one-action/dante-compatible-run
+[[1;34mINFO[m] [1;32mTests run: [0;1;32m1[m, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.448 s -- in tests.[1mGeneratedTestSuiteFiredTest[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] Results:
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1;32mTests run: 1, Failures: 0, Errors: 0, Skipped: 0[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] [1;32mBUILD SUCCESS[m
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] Total time:  8.769 s
+[[1;34mINFO[m] Finished at: 2026-11-30T15:21:38+03:00
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+Resetting application before modern-raw coverage...
+petclinic-selenium4-client
+petclinic-selenium4-server
+Port app: 3000
+Port db: 3306
+Port tomcat: 9966
+Production: yes
+Container name: petclinic-selenium4
+314081e173d96e2f62b916ca155348595b1a2c3a7358e0dceac8d04dd45b02fc
+a90ebee43b18eb3b0a1d7089265cd051ba3a7d5587094b544aaf7124f0123046
+Application readiness 1/36: HTTP 000
+Application readiness 2/36: HTTP 200
+============================================================
+Running modern-raw coverage
+mode=modern_raw
+include=^http://localhost:3000/.*\.js(?:\?.*)?$
+============================================================
+[[1;34mINFO[m] Scanning for projects...
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m-------------< [0;36mcom.testception:petclinic-selenium4-suite[0;1m >--------------[m
+[[1;34mINFO[m] [1mBuilding petclinic-selenium4-suite 1.0-SNAPSHOT[m
+[[1;34mINFO[m]   from pom.xml
+[[1;34mINFO[m] [1m--------------------------------[ jar ]---------------------------------[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mresources:3.3.1:resources[m [1m(default-resources)[m @ [36mpetclinic-selenium4-suite[0;1m ---[m
+[[1;34mINFO[m] skip non existing resourceDirectory /home/mecit/workspace/Testception-github/dante/applications/petclinic/testsuite-petclinic-selenium4/src/main/resources
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mcompiler:3.13.0:compile[m [1m(default-compile)[m @ [36mpetclinic-selenium4-suite[0;1m ---[m
+[[1;34mINFO[m] No sources to compile
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mresources:3.3.1:testResources[m [1m(default-testResources)[m @ [36mpetclinic-selenium4-suite[0;1m ---[m
+[[1;34mINFO[m] skip non existing resourceDirectory /home/mecit/workspace/Testception-github/dante/applications/petclinic/testsuite-petclinic-selenium4/src/test/resources
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mcompiler:3.13.0:testCompile[m [1m(default-testCompile)[m @ [36mpetclinic-selenium4-suite[0;1m ---[m
+[[1;34mINFO[m] Nothing to compile - all classes are up to date.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32msurefire:3.5.4:test[m [1m(default-test)[m @ [36mpetclinic-selenium4-suite[0;1m ---[m
+[[1;34mINFO[m] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[[1;34mINFO[m] 
+[[1;34mINFO[m] -------------------------------------------------------
+[[1;34mINFO[m]  T E S T S
+[[1;34mINFO[m] -------------------------------------------------------
+[[1;34mINFO[m] Running tests.[1mGeneratedTestSuiteFiredTest[m
+Nov 30, 2026 3:22:06 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 154, returning the closest version; found: 150; Please update to a Selenium version that supports CDP version 154
+SELENIUM4_COVERAGE_STARTED | mode=MODERN_RAW | include=^http://localhost:3000/.*\.js(?:\?.*)?$ | exclude=(?!) | output=/home/mecit/workspace/Testception-github/experiments/petclinic-one-action/20261130T122101Z/coverage-data/petclinic/one-action/modern-raw-run
+SELENIUM4_BROWSER_RECYCLE_EVERY=1
+SELENIUM4_RAW_CDP_SNAPSHOT_WRITTEN: /home/mecit/workspace/Testception-github/experiments/petclinic-one-action/20261130T122101Z/coverage-data/petclinic/one-action/modern-raw-run/raw-cdp-snapshot-000.json
+SELENIUM4_COVERAGE_TEST_START: tests.GeneratedTestSuiteFiredTest#test998
+PETCLINIC_PILOT_READY: http://localhost:3000/petclinic/
+STEP: CLICK | Owners | petclinic_single_action
+PETCLINIC_ONE_ACTION_POSTCONDITION: PASS | All visible
+SELENIUM4_RAW_CDP_SNAPSHOT_WRITTEN: /home/mecit/workspace/Testception-github/experiments/petclinic-one-action/20261130T122101Z/coverage-data/petclinic/one-action/modern-raw-run/raw-cdp-snapshot-001.json
+SELENIUM4_COVERAGE_TEST_END: tests.GeneratedTestSuiteFiredTest#test998 | status=PASSED | covered=5635962 | total=9443014 | percent=59.6839
+SELENIUM4_COVERAGE_SUITE: mode=MODERN_RAW | covered=5635962 | total=9443014 | percent=59.6839 | scripts=6 | output=/home/mecit/workspace/Testception-github/experiments/petclinic-one-action/20261130T122101Z/coverage-data/petclinic/one-action/modern-raw-run
+[[1;34mINFO[m] [1;32mTests run: [0;1;32m1[m, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.544 s -- in tests.[1mGeneratedTestSuiteFiredTest[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] Results:
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1;32mTests run: 1, Failures: 0, Errors: 0, Skipped: 0[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] [1;32mBUILD SUCCESS[m
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] Total time:  10.735 s
+[[1;34mINFO[m] Finished at: 2026-11-30T15:22:16+03:00
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+
+Running coverage post-processing...
+THREE_COVERAGE_RESULTS
+DANTE-compatible : 62.7693%
+Modern application: 62.422840%
+Raw bundle       : 59.683931%
+Output           : /home/mecit/workspace/Testception-github/experiments/petclinic-one-action/20261130T122101Z/coverage-data/petclinic/one-action
+
+Final reports:
+coverage-summary.csv
+coverage-summary.json
+coverage-summary.md
+dante-compatible-coverage.json
+modern-application-coverage.csv
+modern-application-coverage.json
+raw-bundle-coverage.json

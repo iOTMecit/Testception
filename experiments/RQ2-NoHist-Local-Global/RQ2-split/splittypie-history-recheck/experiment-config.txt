@@ -1,0 +1,12 @@
+app=splittypie
+modes=LOCAL,GLOBAL
+model=openrouter/openai/gpt-4o-mini
+worker_max_tokens=2200
+state_iterations=20
+max_depth=0
+runner_flags=--full --reuse-crawl --fast --progress --headless
+canonical_crawl_sha256=c424cddf1efba58922c48f7d7c109a55ee4725a7ab14d4beaa4b86a533d04566
+started=2026-11-15T23:48:30+03:00
+NOTE=Worker prompt and temperature are NOT modified by this script.
+NOTE=Run on the same current code/crawl used in the revised reference configuration.
+git_commit=90da17b28d3a12c0806a80d4e692f391afce0243

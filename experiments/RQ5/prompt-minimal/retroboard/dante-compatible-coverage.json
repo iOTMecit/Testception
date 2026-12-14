@@ -1,0 +1,236 @@
+{
+  "metric": "dante_compatible_source_map_filtered_main_js_character_coverage",
+  "scriptSelection": "(?:^|/)app\\.0\\.10\\.0\\.js(?:\\?.*)?$",
+  "sourceMapSelectedGeneratedLines": 3988,
+  "sourceMapParserDiagnostics": {
+    "srcCodeFolder": "app",
+    "rawSrcCodeFilesToExclude": "i18n:__tests__",
+    "parsedExclusionTokens": [
+      "i18n",
+      "__tests__"
+    ],
+    "emptyExclusionBehavior": "java",
+    "matchedSourceFiles": 50,
+    "lineRanges": [
+      {
+        "start": 1592,
+        "end": 1652
+      },
+      {
+        "start": 2098,
+        "end": 2119
+      },
+      {
+        "start": 4319,
+        "end": 4364
+      },
+      {
+        "start": 4519,
+        "end": 4541
+      },
+      {
+        "start": 6794,
+        "end": 6821
+      },
+      {
+        "start": 9245,
+        "end": 9259
+      },
+      {
+        "start": 9275,
+        "end": 9372
+      },
+      {
+        "start": 12637,
+        "end": 12685
+      },
+      {
+        "start": 17561,
+        "end": 17678
+      },
+      {
+        "start": 33077,
+        "end": 33145
+      },
+      {
+        "start": 37983,
+        "end": 38068
+      },
+      {
+        "start": 38089,
+        "end": 38122
+      },
+      {
+        "start": 38138,
+        "end": 38173
+      },
+      {
+        "start": 41094,
+        "end": 41147
+      },
+      {
+        "start": 42964,
+        "end": 43204
+      },
+      {
+        "start": 43246,
+        "end": 43287
+      },
+      {
+        "start": 63700,
+        "end": 63800
+      },
+      {
+        "start": 68850,
+        "end": 68990
+      },
+      {
+        "start": 69636,
+        "end": 69881
+      },
+      {
+        "start": 84074,
+        "end": 84161
+      },
+      {
+        "start": 84336,
+        "end": 84411
+      },
+      {
+        "start": 84424,
+        "end": 84484
+      },
+      {
+        "start": 84499,
+        "end": 84684
+      },
+      {
+        "start": 84697,
+        "end": 84793
+      },
+      {
+        "start": 84806,
+        "end": 84958
+      },
+      {
+        "start": 84973,
+        "end": 85125
+      },
+      {
+        "start": 85152,
+        "end": 85197
+      },
+      {
+        "start": 85210,
+        "end": 85372
+      },
+      {
+        "start": 85394,
+        "end": 85570
+      },
+      {
+        "start": 85592,
+        "end": 85697
+      },
+      {
+        "start": 85717,
+        "end": 85804
+      },
+      {
+        "start": 85817,
+        "end": 85893
+      },
+      {
+        "start": 85906,
+        "end": 85978
+      },
+      {
+        "start": 85991,
+        "end": 86058
+      },
+      {
+        "start": 86071,
+        "end": 86097
+      },
+      {
+        "start": 86116,
+        "end": 86232
+      },
+      {
+        "start": 86252,
+        "end": 86408
+      },
+      {
+        "start": 86652,
+        "end": 86656
+      },
+      {
+        "start": 86668,
+        "end": 86671
+      },
+      {
+        "start": 86684,
+        "end": 86746
+      },
+      {
+        "start": 86765,
+        "end": 86847
+      },
+      {
+        "start": 87188,
+        "end": 87211
+      },
+      {
+        "start": 98719,
+        "end": 98754
+      },
+      {
+        "start": 98767,
+        "end": 98784
+      },
+      {
+        "start": 98797,
+        "end": 98809
+      },
+      {
+        "start": 98822,
+        "end": 98834
+      },
+      {
+        "start": 98846,
+        "end": 98880
+      },
+      {
+        "start": 98892,
+        "end": 99043
+      },
+      {
+        "start": 99407,
+        "end": 99481
+      },
+      {
+        "start": 99668,
+        "end": 99711
+      }
+    ],
+    "flattenedLineRangeUnits": 3988,
+    "emptyLineRangesMeanAllMainJsLines": false,
+    "generatedLineIndexing": "Atlassian mapping lines are zero-based; values are intentionally compared unchanged with ScriptRangeCoverage's one-based i+1 line numbers to reproduce the supplied implementation."
+  },
+  "totalCoverageUnits": 116915,
+  "coveredCoverageUnits": 45185,
+  "coveragePercent": 38.6477,
+  "successfulTestsInUnion": 93,
+  "acceptedRanges": 18634,
+  "rejectedRanges": 632389,
+  "wholeFileRangesExcluded": 0,
+  "historicalSemantics": {
+    "callCount": false,
+    "detailed": false,
+    "rangeEnd": "inclusive after CoverageRangeWrapper.flattenRange()",
+    "zeroAndWholeFileRangesExcluded": true,
+    "nestedFunctionHeuristic": "ported from ScriptRangeCoverage.getOverlappingCoverageObjects",
+    "denominator": "selected generated main.js line character ranges, matching PercentageCovered"
+  },
+  "compatibilityNote": "SourceMapParser.java is now ported explicitly: source-name filtering, per-source inclusive min/max generated-line ranges, zero-based generated line values, and the supplied implementation's empty-exclusion behavior are represented. With an empty src_code_files_to_exclude value and emptyExclusionBehavior=java, no source file matches and DANTE falls back to all main.js lines because ScriptRangeCoverage treats an empty line-range set as unfiltered. Use ignore_empty only when reproducing a known patched historical runtime."
+}

@@ -1,0 +1,4 @@
+metric,coverage_percent,covered,total,unit
+DANTE-compatible,21.1966,32011,159342,historical per-script character units; final arithmetic mean
+Modern application,37.421739,60249,161000,direct application JS bytes
+Raw bundle,54.618752,304298,557131,same-origin JS bytes

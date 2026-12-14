@@ -1,0 +1,948 @@
+
+============================================================
+ Checking system requirements
+============================================================
+Repository : /home/mecit/workspace/Testception-github
+Application: splittypie
+Strategy   : Checked
+Mode       : full
+Headless   : true
+Crawl mode : reuse existing
+
+============================================================
+ Checking LLM configuration
+============================================================
+LLM backend : remote
+LLM model   : openrouter/deepseek/deepseek-v3.2
+API key     : configured
+
+============================================================
+ Preparing Python RLM environment
+============================================================
+Requirement already satisfied: beautifulsoup4==4.15.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from -r /home/mecit/workspace/Testception-github/requirements.txt (line 1)) (4.15.0)
+Requirement already satisfied: instructor==1.15.4 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from -r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (1.15.4)
+Requirement already satisfied: litellm==1.94.1 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from -r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (1.94.1)
+Requirement already satisfied: pydantic==2.13.4 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from -r /home/mecit/workspace/Testception-github/requirements.txt (line 4)) (2.13.4)
+Requirement already satisfied: soupsieve>=1.6.1 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from beautifulsoup4==4.15.0->-r /home/mecit/workspace/Testception-github/requirements.txt (line 1)) (2.10)
+Requirement already satisfied: typing-extensions>=4.0.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from beautifulsoup4==4.15.0->-r /home/mecit/workspace/Testception-github/requirements.txt (line 1)) (4.16.0)
+Requirement already satisfied: aiohttp<4.0.0,>=3.9.1 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (3.14.3)
+Requirement already satisfied: docstring-parser<1.0,>=0.16 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (0.18.0)
+Requirement already satisfied: jinja2<4.0.0,>=3.1.4 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (3.1.6)
+Requirement already satisfied: jiter<0.15,>=0.6.1 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (0.14.0)
+Requirement already satisfied: openai<3.0.0,>=2.0.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (2.54.0)
+Requirement already satisfied: pydantic-core<3.0.0,>=2.18.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (2.46.4)
+Requirement already satisfied: requests<3.0.0,>=2.32.3 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (2.34.2)
+Requirement already satisfied: rich<15.0.0,>=13.7.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (14.3.4)
+Requirement already satisfied: tenacity<10.0.0,>=8.2.3 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (9.1.4)
+Requirement already satisfied: typer<1.0.0,>=0.9.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (0.27.2)
+Requirement already satisfied: annotated-types>=0.6.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from pydantic==2.13.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 4)) (0.8.0)
+Requirement already satisfied: typing-inspection>=0.4.2 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from pydantic==2.13.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 4)) (0.4.4)
+Requirement already satisfied: fastuuid<1.0,>=0.14.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (0.14.0)
+Requirement already satisfied: httpx<1.0,>=0.28.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (0.28.1)
+Requirement already satisfied: python-dotenv<2.0,>=1.0.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (1.2.4)
+Requirement already satisfied: tiktoken<1.0,>=0.8.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (0.14.0)
+Requirement already satisfied: importlib-metadata<9.0,>=8.0.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (8.9.0)
+Requirement already satisfied: tokenizers<1.0,>=0.21.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (0.23.2)
+Requirement already satisfied: click<9.0,>=8.0.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (8.5.0)
+Requirement already satisfied: jsonschema<5.0,>=4.0.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (4.26.0)
+Requirement already satisfied: aiohappyeyeballs>=2.5.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from aiohttp<4.0.0,>=3.9.1->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (2.7.1)
+Requirement already satisfied: aiosignal>=1.4.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from aiohttp<4.0.0,>=3.9.1->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (1.4.0)
+Requirement already satisfied: attrs>=17.3.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from aiohttp<4.0.0,>=3.9.1->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (26.1.0)
+Requirement already satisfied: frozenlist>=1.1.1 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from aiohttp<4.0.0,>=3.9.1->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (1.8.0)
+Requirement already satisfied: multidict<7.0,>=4.5 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from aiohttp<4.0.0,>=3.9.1->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (6.9.1)
+Requirement already satisfied: propcache>=0.2.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from aiohttp<4.0.0,>=3.9.1->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (0.5.4)
+Requirement already satisfied: yarl<2.0,>=1.17.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from aiohttp<4.0.0,>=3.9.1->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (1.25.1)
+Requirement already satisfied: anyio in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from httpx<1.0,>=0.28.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (4.15.1)
+Requirement already satisfied: certifi in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from httpx<1.0,>=0.28.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (2026.7.22)
+Requirement already satisfied: httpcore==1.* in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from httpx<1.0,>=0.28.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (1.0.9)
+Requirement already satisfied: idna in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from httpx<1.0,>=0.28.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (3.20)
+Requirement already satisfied: h11>=0.16 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from httpcore==1.*->httpx<1.0,>=0.28.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (0.16.0)
+Requirement already satisfied: zipp>=3.20 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from importlib-metadata<9.0,>=8.0.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (4.1.1)
+Requirement already satisfied: MarkupSafe>=2.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from jinja2<4.0.0,>=3.1.4->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (3.0.4)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from jsonschema<5.0,>=4.0.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (2025.9.1)
+Requirement already satisfied: referencing>=0.28.4 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from jsonschema<5.0,>=4.0.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (0.37.0)
+Requirement already satisfied: rpds-py>=0.25.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from jsonschema<5.0,>=4.0.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (2026.9.1)
+Requirement already satisfied: distro<2,>=1.7.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from openai<3.0.0,>=2.0.0->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (1.9.0)
+Requirement already satisfied: sniffio in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from openai<3.0.0,>=2.0.0->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tqdm>4 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from openai<3.0.0,>=2.0.0->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (4.70.1)
+Requirement already satisfied: charset_normalizer<4,>=2 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from requests<3.0.0,>=2.32.3->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (3.5.2)
+Requirement already satisfied: urllib3<3,>=1.26 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from requests<3.0.0,>=2.32.3->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (2.8.0)
+Requirement already satisfied: markdown-it-py>=2.2.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from rich<15.0.0,>=13.7.0->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (4.2.0)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from rich<15.0.0,>=13.7.0->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (2.21.0)
+Requirement already satisfied: regex in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from tiktoken<1.0,>=0.8.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (2026.9.29)
+Requirement already satisfied: huggingface-hub<2.0,>=0.16.4 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from tokenizers<1.0,>=0.21.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (1.33.0)
+Requirement already satisfied: filelock>=3.10.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from huggingface-hub<2.0,>=0.16.4->tokenizers<1.0,>=0.21.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (4.0.11)
+Requirement already satisfied: fsspec>=2023.5.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from huggingface-hub<2.0,>=0.16.4->tokenizers<1.0,>=0.21.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (2026.9.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.6.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from huggingface-hub<2.0,>=0.16.4->tokenizers<1.0,>=0.21.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (1.6.0)
+Requirement already satisfied: packaging>=20.9 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from huggingface-hub<2.0,>=0.16.4->tokenizers<1.0,>=0.21.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (26.3)
+Requirement already satisfied: pyyaml>=5.1 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from huggingface-hub<2.0,>=0.16.4->tokenizers<1.0,>=0.21.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (6.0.3)
+Requirement already satisfied: shellingham>=1.3.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from typer<1.0.0,>=0.9.0->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (1.5.4)
+Requirement already satisfied: annotated-doc>=0.0.2 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from typer<1.0.0,>=0.9.0->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (0.0.5)
+Requirement already satisfied: mdurl~=0.1 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from markdown-it-py>=2.2.0->rich<15.0.0,>=13.7.0->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (0.1.2)
+
+============================================================
+ Preparing Java 8 for Crawljax and DANTE
+============================================================
+
+============================================================
+ Building legacy Crawljax
+============================================================
+
+============================================================
+ Building legacy DANTE
+============================================================
+
+============================================================
+ Reusing existing Crawljax exploration
+============================================================
+Crawl directory      : /home/mecit/workspace/Testception-github/dante/applications/splittypie/localhost/crawl-with-inputs
+result.json SHA-256  : 0b7ee0a7dd4350a226d3965d3f541ef5b3014ed405e11407bd7add361b9a020b
+Crawl input SHA-256  : db4130c9ec439a74d8f6ed253b75d54ebcf31555c63753606251456f17b76420
+DOM snapshots        : 36
+Crawljax execution   : skipped
+
+============================================================
+ Running Recursive LLM test generation
+============================================================
+API call failed on attempt 1: litellm.RateLimitError: RateLimitError: OpenrouterException - {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"deepseek/deepseek-v3.2 is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.","previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"SiliconFlow","raw":"deepseek/deepseek-v3.2 is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"user_3KdTCPKCKpCxIOhrbMJgwqJIo9S"}
+Max retries exceeded. Total attempts: 1, Last error: litellm.RateLimitError: RateLimitError: OpenrouterException - {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"deepseek/deepseek-v3.2 is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.","previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"SiliconFlow","raw":"deepseek/deepseek-v3.2 is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"user_3KdTCPKCKpCxIOhrbMJgwqJIo9S"}
+
+🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀 LLM-CENTRIC RLM TEST MOTORU BAŞLATILDI 🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀
+⌨️ Enter-after-input metadata: 0 field(s) | source=/home/mecit/workspace/Testception-github/dante/src/main/java/com/dante/subjects/config/SplittypieConfig.java
+✅ result.json haritası yüklendi: 32 yol tanımlandı. DOM states=36, redirected_missing_targets=0, unresolved_missing_targets=0
+🚦 index state'i geçişsiz; yine de index'ten başlanacak. fanOut=0 olduğunda sequential graph-gap recovery devreye girecek.
+🚀 Mentor başlangıç state'i: index.html
+♾️ Depth mode: UNLIMITED — traversal stops on graph/DOM exploration exhaustion.
+🧭 Initial unique unexplored result.json edges: 32
+
+[1. DERİNLİK] Mentor: 'index.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=17
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 TESTCEPTION_HISTORY_MODE=NOHISTORY | history_policy=adaptive_token_budget | context_limit=128000 | context_source=fallback | safety_tokens=2560
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=0.031 | mode=NOHISTORY | state=index | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=14.182 | mode=NOHISTORY | state=index | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=17
+🧠 LLM Senaryo: Test the main business entry point "Create New Event" from the landing page. This is the highest priority flow for expense splitting app - creating a new event with participants and transactions.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=index.html, text='Create New Event', xpath=//A[contains(normalize-space(.), 'Create New Event')]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[1. DERİNLİK] Mentor: 'index.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=17
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=14.188 | mode=NOHISTORY | state=index | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=25.860 | mode=NOHISTORY | state=index | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=17
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. Need to choose a meaningful untried DOM discovery candidate. The 'New Event' link (el_9) is a business action that creates a new event - this is a core business flow that should be tested. It's marked as DOM_DISCOVERY_CANDIDATE and hasn't been tried yet (el_11 was tried but that's a different element). This follows the priority to test Create New Event flows over static links.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=index.html, text='New Event', xpath=//A[@title = 'Create New Event']
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[1. DERİNLİK] Mentor: 'index.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=17
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=25.866 | mode=NOHISTORY | state=index | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=34.779 | mode=NOHISTORY | state=index | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=17
+🧠 LLM Senaryo: Test the 'About' page navigation to verify informational content is accessible and functional, as it's a meaningful business-related link that hasn't been explored yet in DOM_FALLBACK mode.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=index.html, text='About', xpath=//A[@title = 'About']
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[1. DERİNLİK] Mentor: 'index.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=17
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=34.785 | mode=NOHISTORY | state=index | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=40.558 | mode=NOHISTORY | state=index | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=17
+🧠 LLM Senaryo: Test the "Features" link to explore application functionality documentation, which is a meaningful business-related action that hasn't been tested yet in DOM_FALLBACK mode.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=index.html, text='Features', xpath=//A[@title = 'Features']
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[1. DERİNLİK] Mentor: 'index.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=17
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=40.570 | mode=NOHISTORY | state=index | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=48.590 | mode=NOHISTORY | state=index | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=17
+🧠 LLM Senaryo: Test the "New Event" business flow from the landing page. This is the main business entry point for creating an expense splitting event, which should lead to the event creation form where we can test the complete CRUD flow for events.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=index.html, text='New Event', xpath=//A[contains(normalize-space(.), 'New Event')]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[1. DERİNLİK] Mentor: 'index.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=17
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=48.596 | mode=NOHISTORY | state=index | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=58.357 | mode=NOHISTORY | state=index | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=17
+🧠 LLM Senaryo: Test the "Source Code" link from the navigation menu to verify it opens the GitHub repository page, which is a meaningful business-related action (though lower priority than event creation). This follows DOM_FALLBACK exploration since all recorded transitions have been explored and we need to test remaining DOM discovery candidates.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=index.html, text='Source', xpath=/HTML[1]/BODY[1]/DIV[1]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/UL[1]/LI[3]/A[1]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[1. DERİNLİK] Mentor: 'index.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=17
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=58.364 | mode=NOHISTORY | state=index | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=68.203 | mode=NOHISTORY | state=index | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=17
+🧠 LLM Senaryo: Test the "Events" navigation link to explore the main events listing page, which is a core business flow for viewing existing events and accessing event management features.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=index.html, text='Events New Event Source Code Cowbell Labs ver. 1.0.0+9b243d38', xpath=//DIV[contains(normalize-space(.), 'Events New Event Source Code Cowbell Labs ver. 1.0.0+9b243d38')]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[1. DERİNLİK] Mentor: 'index.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=17
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=68.211 | mode=NOHISTORY | state=index | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=80.660 | mode=NOHISTORY | state=index | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=17
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. Need to select a meaningful untried DOM_DISCOVERY_CANDIDATE that represents a business action. The "SplittyPie Home Page" link (el_1) is a navigation element that could lead to the main application interface and potentially reveal new business flows. This is a meaningful business navigation action that hasn't been tried yet.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=index.html, text='SplittyPie Home Page', xpath=//A[@title = 'SplittyPie Home Page']
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[1. DERİNLİK] Mentor: 'index.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=17
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=80.665 | mode=NOHISTORY | state=index | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=90.429 | mode=NOHISTORY | state=index | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=17
+🧠 LLM Senaryo: Test the 'Source Code' link in the footer to verify it opens the GitHub repository page. This is a DOM discovery action in DOM_FALLBACK mode, exploring external links after main business flows have been tested.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=index.html, text='Source Code', xpath=//A[contains(normalize-space(.), 'Source Code')]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[1. DERİNLİK] Mentor: 'index.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=17
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=90.436 | mode=NOHISTORY | state=index | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=98.930 | mode=NOHISTORY | state=index | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=17
+🧠 LLM Senaryo: Test the 'Cowbell Labs' link to explore external author/corporate page. This is a DOM discovery candidate that hasn't been tried yet and represents a meaningful external link that could lead to additional application context or information about the developers.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=index.html, text='Cowbell Labs', xpath=//A[contains(normalize-space(.), 'Cowbell Labs')]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[1. DERİNLİK] Mentor: 'index.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=17
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=98.936 | mode=NOHISTORY | state=index | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=107.109 | mode=NOHISTORY | state=index | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=17
+🧠 LLM Senaryo: Test the side menu toggle button to explore potential navigation options that might reveal additional business functionality. This is a DOM discovery action since all recorded transitions have been explored. The side menu toggle could reveal hidden navigation elements or provide access to different sections of the application.
+⚠️ Geçersiz locator atlandı: 
+⚠️ Uygulanabilir yeni LLM aksiyonu kalmadı.
+🌉 CRAWL GRAPH GAP RESUME: index.html --NAVIGATE(http://localhost:4200/)--> state1.html
+
+[2. DERİNLİK] Mentor: 'state1.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=2, explored_json=0, dom_discovery=15
+🧭 Exploration mode: GRAPH_FIRST | unexplored_result_edges=1
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=107.116 | mode=NOHISTORY | state=state1 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=114.210 | mode=NOHISTORY | state=state1 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=17
+🧠 LLM Senaryo: GRAPH_FIRST mode: Prioritize untried recorded transition 'New Event' to navigate to event creation page. This is the main business entry point for expense splitting app.
+➡️ JSON edge bulundu: state=state1, xpath=/html[1]/body[1]/div[1]/div[3]/nav[1]/div[1]/div[2]/ul[1]/li[4]/a[1], next=state4.html (original=state4.html, resolve=exact_dom), inputValues=0
+⏩ State-changing edge bulundu; kalan LLM aksiyonları atlanacak. state1.html -> state4.html
+
+[3. DERİNLİK] Mentor: 'state4.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=1, explored_json=0, dom_discovery=17
+🧭 Exploration mode: GRAPH_FIRST | unexplored_result_edges=1
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=114.215 | mode=NOHISTORY | state=state4 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=126.807 | mode=NOHISTORY | state=state4 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=5 | history_referenced_actions=0 | history_signatures=0 | current_signatures=18
+🧠 LLM Senaryo: GRAPH_FIRST mode: Prioritize untried recorded transition 'Add Participant' to add a new participant field. This is a business action that expands the participant list before final event creation. Fill the visible form fields first to ensure valid data.
+   ✅ LLM Adım: INPUT -> Example: Trip to Barcelona | //INPUT[@placeholder = 'Example: Trip to Barcelona'] | value='Team Dinner' | feature=input:example: trip to barcelona:team dinner
+   ✅ LLM Adım: SELECT -> Select currency... United States dollar (USD) Euro (EUR) Pound sterling (GBP) Polish złoty (PLN) Swiss franc (CHF) Czech koruna (CZK) Croatian kuna (HRK) Romanian leu (RON) Bulgari | /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SELECT[1] | value='Euro (EUR)' | feature=select:select currency... united states dollar (usd) euro (eur) pound sterling (gbp) polish złoty (pln) swiss franc (chf) czech koruna (czk) croatian kuna (hrk) romanian leu (ron) bulgari:euro (eur)
+   ✅ LLM Adım: INPUT -> Your name | //INPUT[@placeholder = 'Your name'] | value='Alice' | feature=input:your name:alice
+   ✅ LLM Adım: INPUT -> Your friend's name | //INPUT[@placeholder = "Your friend's name"] | value='Bob' | feature=input:your friend's name:bob
+➡️ JSON edge bulundu: state=state4, xpath=/html[1]/body[1]/div[1]/div[3]/main[1]/div[1]/div[1]/form[1]/div[1]/div[1]/div[3]/button[1], next=state5.html (original=state5.html, resolve=exact_dom), inputValues=4
+   🔁 result.json inputValues replay: INPUT -> /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] value='Trip to Paris'
+   🔁 result.json inputValues replay: INPUT -> /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/UL[1]/LI[1]/DIV[1]/DIV[1]/INPUT[1] value='Jhon'
+   🔁 result.json inputValues replay: INPUT -> /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/UL[1]/LI[2]/DIV[1]/DIV[1]/INPUT[1] value='Jane'
+⏩ State-changing edge bulundu; kalan LLM aksiyonları atlanacak. state4.html -> state5.html
+
+[4. DERİNLİK] Mentor: 'state5.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=2, explored_json=0, dom_discovery=19
+🧭 Exploration mode: GRAPH_FIRST | unexplored_result_edges=1
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=126.813 | mode=NOHISTORY | state=state5 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=146.355 | mode=NOHISTORY | state=state5 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=3 | history_referenced_actions=0 | history_signatures=0 | current_signatures=21
+🧠 LLM Senaryo: GRAPH_FIRST mode: There is an untried recorded transition 'Save' (el_20) that leads to state6.html. This is the main business action for event creation. We need to fill the remaining required form fields (currency selection and the newly added participant field) before clicking Save. The form already has event name and two participants filled, but we need to select a currency and fill the third participant field that was added via 'Add Participant' click.
+   ✅ LLM Adım: SELECT -> Select currency... United States dollar (USD) Euro (EUR) Pound sterling (GBP) Polish złoty (PLN) Swiss franc (CHF) Czech koruna (CZK) Croatian kuna (HRK) Romanian leu (RON) Bulgari | /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SELECT[1] | value='Euro (EUR)' | feature=select:select currency... united states dollar (usd) euro (eur) pound sterling (gbp) polish złoty (pln) swiss franc (chf) czech koruna (czk) croatian kuna (hrk) romanian leu (ron) bulgari:euro (eur)
+   ✅ LLM Adım: INPUT -> Your friend's name | //INPUT[@placeholder = "Your friend's name"] | value='Charlie' | feature=input:your friend's name:charlie
+➡️ JSON edge bulundu: state=state5, xpath=/html[1]/body[1]/div[1]/div[3]/main[1]/div[1]/div[1]/form[1]/div[2]/button[1], next=state6.html (original=state6.html, resolve=exact_dom), inputValues=5
+   🔁 result.json inputValues replay: INPUT -> /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] value='Trip to Paris'
+   🔁 result.json inputValues replay: INPUT -> /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/UL[1]/LI[1]/DIV[1]/DIV[1]/INPUT[1] value='Jhon'
+   🔁 result.json inputValues replay: INPUT -> /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/UL[1]/LI[2]/DIV[1]/DIV[1]/INPUT[1] value='Jane'
+   🔁 result.json inputValues replay: INPUT -> /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/UL[1]/LI[3]/DIV[1]/DIV[1]/INPUT[1] value='GvfxaaZl'
+⏩ State-changing edge bulundu; kalan LLM aksiyonları atlanacak. state5.html -> state6.html
+
+[5. DERİNLİK] Mentor: 'state6.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=22
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=146.364 | mode=NOHISTORY | state=state6 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=172.039 | mode=NOHISTORY | state=state6 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=6 | history_referenced_actions=0 | history_signatures=0 | current_signatures=22
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. We're on the event creation form page with a partially filled form. The form has event name, currency selection, and participant fields. We need to complete the form by filling the remaining participant fields and then click Save to create the event. This is a core business flow (event creation) that should be tested before exploring other navigation options.
+   ✅ LLM Adım: INPUT -> Example: Trip to Barcelona | //INPUT[@placeholder = 'Example: Trip to Barcelona'] | value='Team Offsite' | feature=input:example: trip to barcelona:team offsite
+   ✅ LLM Adım: SELECT -> Select currency... United States dollar (USD) Euro (EUR) Pound sterling (GBP) Polish złoty (PLN) Swiss franc (CHF) Czech koruna (CZK) Croatian kuna (HRK) Romanian leu (RON) Bulgari | /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SELECT[1] | value='Euro (EUR)' | feature=select:select currency... united states dollar (usd) euro (eur) pound sterling (gbp) polish złoty (pln) swiss franc (chf) czech koruna (czk) croatian kuna (hrk) romanian leu (ron) bulgari:euro (eur)
+   ✅ LLM Adım: INPUT -> Your name | //INPUT[@placeholder = 'Your name'] | value='Alice' | feature=input:your name:alice
+   ✅ LLM Adım: INPUT -> Your friend's name | //INPUT[@placeholder = "Your friend's name"] | value='Bob' | feature=input:your friend's name:bob
+⚠️ Aynı LLM cevabı içinde tekrar eden aksiyon atlandı: INPUT //INPUT[@placeholder = "Your friend's name"]
+⏭️ Commit/Register/Save ertelendi; happy-path için eksik alanlar var: ['el_17']
+↪️ Input/Select sonrası aynı state üzerinde LLM ile devam ediliyor.
+
+[5. DERİNLİK] Mentor: 'state6.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=22
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=172.045 | mode=NOHISTORY | state=state6 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=185.727 | mode=NOHISTORY | state=state6 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=2 | history_referenced_actions=0 | history_signatures=0 | current_signatures=22
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. We're on the event creation form page with a partially filled form. The form has event name, currency selection, and participant fields already filled. We need to complete the form by filling the remaining participant field (el_17) and then click Save (el_21) to create the event. This is a core business flow (event creation) that should be tested before exploring other navigation options.
+   ✅ LLM Adım: INPUT -> Your friend's name | //INPUT[@placeholder = "Your friend's name"] | value='Charlie' | feature=input:your friend's name:charlie
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state6.html, text='Save', xpath=/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[5. DERİNLİK] Mentor: 'state6.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=22
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=185.735 | mode=NOHISTORY | state=state6 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=210.881 | mode=NOHISTORY | state=state6 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=22
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. We need to choose a meaningful untried DOM discovery candidate. The 'Delete' buttons for participants are business actions that allow removing participants from the event creation form. Testing the delete functionality for a participant is a meaningful business flow that validates the UI's ability to remove participants before saving the event.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state6.html, text='Delete', xpath=/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/UL[1]/LI[1]/DIV[1]/DIV[1]/SPAN[1]/BUTTON[1]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[5. DERİNLİK] Mentor: 'state6.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=22
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=210.886 | mode=NOHISTORY | state=state6 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=228.391 | mode=NOHISTORY | state=state6 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=2 | history_referenced_actions=0 | history_signatures=0 | current_signatures=22
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. We need to choose a meaningful untried DOM discovery candidate. The current state shows an event creation form with participants already filled and saved. The most meaningful business action available is to test the "Delete" button for a participant to verify participant removal functionality before final event creation. We'll delete the second participant (Bob) and then click Save to commit the changes.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state6.html, text='Delete', xpath=/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/UL[1]/LI[2]/DIV[1]/DIV[1]/SPAN[1]/BUTTON[1]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[5. DERİNLİK] Mentor: 'state6.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=22
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=228.400 | mode=NOHISTORY | state=state6 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=240.785 | mode=NOHISTORY | state=state6 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=22
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. We need to choose a meaningful untried DOM discovery candidate. The 'Delete' button for the third participant (el_19) is a business action that hasn't been tested yet. This tests the participant removal functionality in the event creation form, which is a CRUD operation (Delete). We'll click the Delete button to remove the third participant.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state6.html, text='Delete', xpath=/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/UL[1]/LI[3]/DIV[1]/DIV[1]/SPAN[1]/BUTTON[1]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[5. DERİNLİK] Mentor: 'state6.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=22
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=240.795 | mode=NOHISTORY | state=state6 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=260.677 | mode=NOHISTORY | state=state6 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=3 | history_referenced_actions=0 | history_signatures=0 | current_signatures=22
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. We need to choose a meaningful untried DOM discovery candidate. The current state appears to be an event creation form with some fields already filled. The most meaningful business action would be to test the "Add Participant" button (el_20) to add a new participant field, then fill it, and finally click the Save button (el_21) to complete the event creation. This follows the happy-path form sequence: fill required inputs, select valid options, click final Save control.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state6.html, text='Add Participant', xpath=//BUTTON[contains(normalize-space(.), 'Add Participant')]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[5. DERİNLİK] Mentor: 'state6.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=22
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=260.683 | mode=NOHISTORY | state=state6 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=273.822 | mode=NOHISTORY | state=state6 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=22
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. We need to choose a meaningful untried DOM discovery candidate. The current state appears to be an event creation form with participants already added. Looking at the available untried DOM_DISCOVERY_CANDIDATE elements, we have several business-relevant options: 'Trip to Paris' (el_2) which likely navigates to an existing event, 'Delete' buttons for participants (el_12, el_15, el_18), and the top 'Save' button (el_8). Since we're in a form context and have already tested participant deletion and addition, the most meaningful business action would be to test the 'Trip to Paris' link which likely navigates to an existing event overview page - this is a core business flow (viewing existing events).
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state6.html, text='Trip to Paris', xpath=//A[contains(normalize-space(.), 'Trip to Paris')]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[5. DERİNLİK] Mentor: 'state6.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=22
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=273.832 | mode=NOHISTORY | state=state6 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=290.512 | mode=NOHISTORY | state=state6 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=22
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. We need to select a meaningful untried DOM discovery candidate. The "Save" button in the navbar (el_8) is a business action that appears to be a submit control for the event creation form. Since we're on a form page and have already tested the main Save button (el_21), this navbar Save button might be an alternative submit control. Testing this would verify if there are multiple ways to save the event form.
+⏭️ Commit/Register/Save ertelendi; happy-path için eksik alanlar var: ['el_10', 'el_11', 'el_14', 'el_17', 'el_9']
+⚠️ Uygulanabilir yeni LLM aksiyonu kalmadı.
+🌉 CRAWL GRAPH GAP RESUME: state6.html --NAVIGATE(http://localhost:4200/)--> state7.html
+
+[6. DERİNLİK] Mentor: 'state7.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=2, explored_json=0, dom_discovery=20
+🧭 Exploration mode: GRAPH_FIRST | unexplored_result_edges=1
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=290.526 | mode=NOHISTORY | state=state7 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=307.046 | mode=NOHISTORY | state=state7 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=22
+🧠 LLM Senaryo: GRAPH_FIRST mode: There is an untried recorded transition 'New Event' (el_11) that leads to state12.html. This is a business flow action for creating a new event, which aligns with the app's main functionality. We should click this element to navigate to the event creation form.
+➡️ JSON edge bulundu: state=state7, xpath=/html[1]/body[1]/div[1]/div[3]/nav[1]/div[1]/div[2]/ul[1]/li[5]/a[1], next=state12.html (original=state12.html, resolve=exact_dom), inputValues=0
+⏩ State-changing edge bulundu; kalan LLM aksiyonları atlanacak. state7.html -> state12.html
+
+[7. DERİNLİK] Mentor: 'state12.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=1, explored_json=0, dom_discovery=18
+🧭 Exploration mode: GRAPH_FIRST | unexplored_result_edges=1
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=307.051 | mode=NOHISTORY | state=state12 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=330.195 | mode=NOHISTORY | state=state12 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=5 | history_referenced_actions=0 | history_signatures=0 | current_signatures=19
+🧠 LLM Senaryo: GRAPH_FIRST mode: There is an untried recorded transition 'Add Participant' (el_17) that leads to state13.html. This is a business flow action for adding more participants to the event creation form. We should fill the required form fields (event name, currency, and participant names) before clicking 'Add Participant' to test this recorded transition.
+   ✅ LLM Adım: INPUT -> Example: Trip to Barcelona | //INPUT[@placeholder = 'Example: Trip to Barcelona'] | value='Trip to Paris' | feature=input:example: trip to barcelona:trip to paris
+   ✅ LLM Adım: SELECT -> Select currency... Euro (EUR) United States dollar (USD) Pound sterling (GBP) Polish złoty (PLN) Swiss franc (CHF) Czech koruna (CZK) Croatian kuna (HRK) Romanian leu (RON) Bulgari | /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SELECT[1] | value='Euro (EUR)' | feature=select:select currency... euro (eur) united states dollar (usd) pound sterling (gbp) polish złoty (pln) swiss franc (chf) czech koruna (czk) croatian kuna (hrk) romanian leu (ron) bulgari:euro (eur)
+   ✅ LLM Adım: INPUT -> Your name | //INPUT[@placeholder = 'Your name'] | value='Jhon' | feature=input:your name:jhon
+   ✅ LLM Adım: INPUT -> Your friend's name | //INPUT[@placeholder = "Your friend's name"] | value='Jane' | feature=input:your friend's name:jane
+➡️ JSON edge bulundu: state=state12, xpath=/html[1]/body[1]/div[1]/div[3]/main[1]/div[1]/div[1]/form[1]/div[1]/div[1]/div[3]/button[1], next=state13.html (original=state13.html, resolve=exact_dom), inputValues=4
+   🔁 result.json inputValues replay: INPUT -> /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] value='Trip to Paris'
+   🔁 result.json inputValues replay: INPUT -> /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/UL[1]/LI[1]/DIV[1]/DIV[1]/INPUT[1] value='Jhon'
+   🔁 result.json inputValues replay: INPUT -> /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/UL[1]/LI[2]/DIV[1]/DIV[1]/INPUT[1] value='Jane'
+⏩ State-changing edge bulundu; kalan LLM aksiyonları atlanacak. state12.html -> state13.html
+
+[8. DERİNLİK] Mentor: 'state13.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=2, explored_json=0, dom_discovery=20
+🧭 Exploration mode: GRAPH_FIRST | unexplored_result_edges=1
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=330.201 | mode=NOHISTORY | state=state13 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=347.735 | mode=NOHISTORY | state=state13 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=3 | history_referenced_actions=0 | history_signatures=0 | current_signatures=22
+🧠 LLM Senaryo: GRAPH_FIRST mode: There is an untried recorded transition 'Save' (el_21) that leads to state14.html. This is a business flow action for saving the event creation form with participants. We should fill the required form fields (event name, currency, and participant names) before clicking 'Save' to test this recorded transition.
+   ✅ LLM Adım: SELECT -> Select currency... Euro (EUR) United States dollar (USD) Pound sterling (GBP) Polish złoty (PLN) Swiss franc (CHF) Czech koruna (CZK) Croatian kuna (HRK) Romanian leu (RON) Bulgari | /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SELECT[1] | value='Euro (EUR)' | feature=select:select currency... euro (eur) united states dollar (usd) pound sterling (gbp) polish złoty (pln) swiss franc (chf) czech koruna (czk) croatian kuna (hrk) romanian leu (ron) bulgari:euro (eur)
+   ✅ LLM Adım: INPUT -> Your friend's name | //INPUT[@placeholder = "Your friend's name"] | value='Bob' | feature=input:your friend's name:bob
+➡️ JSON edge bulundu: state=state13, xpath=/html[1]/body[1]/div[1]/div[3]/main[1]/div[1]/div[1]/form[1]/div[2]/button[1], next=state14.html (original=state14.html, resolve=exact_dom), inputValues=5
+   🔁 result.json inputValues replay: INPUT -> /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/INPUT[1] value='Trip to Paris'
+   🔁 result.json inputValues replay: INPUT -> /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/UL[1]/LI[1]/DIV[1]/DIV[1]/INPUT[1] value='Jhon'
+   🔁 result.json inputValues replay: INPUT -> /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/UL[1]/LI[2]/DIV[1]/DIV[1]/INPUT[1] value='Jane'
+   🔁 result.json inputValues replay: INPUT -> /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/UL[1]/LI[3]/DIV[1]/DIV[1]/INPUT[1] value='RCTTztRN'
+⏩ State-changing edge bulundu; kalan LLM aksiyonları atlanacak. state13.html -> state14.html
+
+[9. DERİNLİK] Mentor: 'state14.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=23
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=347.741 | mode=NOHISTORY | state=state14 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=379.501 | mode=NOHISTORY | state=state14 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=6 | history_referenced_actions=0 | history_signatures=0 | current_signatures=23
+🧠 LLM Senaryo: DOM_FALLBACK mode: We are on the event creation form page (state14.html). All recorded transitions have been explored. We need to choose a meaningful DOM discovery candidate. The form appears to be partially filled (we see event name, currency, and participant fields). The most meaningful business action is to complete the form and click Save (el_22) to create the event. However, we should first fill any missing required fields. Looking at the form summary, we have event name (el_10), currency select (el_11), and participant fields (el_12, el_15, el_18). We should fill these with valid data and then click Save.
+   ✅ LLM Adım: INPUT -> Example: Trip to Barcelona | //INPUT[@placeholder = 'Example: Trip to Barcelona'] | value='Trip to Paris' | feature=input:example: trip to barcelona:trip to paris
+   ✅ LLM Adım: SELECT -> Select currency... Euro (EUR) United States dollar (USD) Pound sterling (GBP) Polish złoty (PLN) Swiss franc (CHF) Czech koruna (CZK) Croatian kuna (HRK) Romanian leu (RON) Bulgari | /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SELECT[1] | value='Euro (EUR)' | feature=select:select currency... euro (eur) united states dollar (usd) pound sterling (gbp) polish złoty (pln) swiss franc (chf) czech koruna (czk) croatian kuna (hrk) romanian leu (ron) bulgari:euro (eur)
+   ✅ LLM Adım: INPUT -> Your name | //INPUT[@placeholder = 'Your name'] | value='Alice' | feature=input:your name:alice
+   ✅ LLM Adım: INPUT -> Your friend's name | //INPUT[@placeholder = "Your friend's name"] | value='Bob' | feature=input:your friend's name:bob
+⚠️ Aynı LLM cevabı içinde tekrar eden aksiyon atlandı: INPUT //INPUT[@placeholder = "Your friend's name"]
+⏭️ Commit/Register/Save ertelendi; happy-path için eksik alanlar var: ['el_18']
+↪️ Input/Select sonrası aynı state üzerinde LLM ile devam ediliyor.
+
+[9. DERİNLİK] Mentor: 'state14.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=23
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=379.508 | mode=NOHISTORY | state=state14 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=394.665 | mode=NOHISTORY | state=state14 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=2 | history_referenced_actions=0 | history_signatures=0 | current_signatures=23
+🧠 LLM Senaryo: DOM_FALLBACK mode: We are on the event creation form page (state14.html). All recorded transitions have been explored. We have already filled the event name, currency, and two participant fields. There is a third participant field (el_18) that is still empty. The most meaningful business action is to complete the form by filling this remaining participant field and then click the Save button (el_22) to create the event. This follows the happy-path form sequence: fill required inputs, select valid options, and click the final Save control.
+   ✅ LLM Adım: INPUT -> Your friend's name | //INPUT[@placeholder = "Your friend's name"] | value='Charlie' | feature=input:your friend's name:charlie
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state14.html, text='Save', xpath=/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[9. DERİNLİK] Mentor: 'state14.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=23
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=394.672 | mode=NOHISTORY | state=state14 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=408.369 | mode=NOHISTORY | state=state14 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=23
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. We need to choose a meaningful untried DOM discovery candidate. The current state appears to be an event creation/editing form with participants. There are several business actions available: Delete participant buttons (el_14, el_17, el_20), Add Participant button (el_21), and Save button in navbar (el_9). Since we've already tested the main Save button (el_22), we should test the "Add Participant" button (el_21) which is a business action that adds more participant fields to the form. This is a meaningful business flow that hasn't been tested yet.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state14.html, text='Add Participant', xpath=//BUTTON[contains(normalize-space(.), 'Add Participant')]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[9. DERİNLİK] Mentor: 'state14.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=23
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=408.380 | mode=NOHISTORY | state=state14 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=424.657 | mode=NOHISTORY | state=state14 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=23
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. We need to choose a meaningful untried DOM discovery candidate. The "Delete" buttons for participants are business actions that allow removing participants from the event creation form. Testing participant deletion is a meaningful business flow that could affect form validation and save behavior.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state14.html, text='Delete', xpath=/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/UL[1]/LI[1]/DIV[1]/DIV[1]/SPAN[1]/BUTTON[1]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[9. DERİNLİK] Mentor: 'state14.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=23
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=424.663 | mode=NOHISTORY | state=state14 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=438.651 | mode=NOHISTORY | state=state14 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=23
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. We need to choose a meaningful untried DOM discovery candidate. The current state appears to be an event creation form page with participants already filled. There are several Delete buttons for participants (el_14, el_17, el_20) that haven't been tried yet. Deleting a participant is a meaningful business action (CRUD operation) that should be tested. We'll click the Delete button for the second participant (Bob) to test participant removal functionality.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state14.html, text='Delete', xpath=/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/UL[1]/LI[2]/DIV[1]/DIV[1]/SPAN[1]/BUTTON[1]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[9. DERİNLİK] Mentor: 'state14.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=23
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=438.656 | mode=NOHISTORY | state=state14 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=452.109 | mode=NOHISTORY | state=state14 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=23
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. We need to choose a meaningful untried DOM discovery candidate. The current state appears to be an event creation form with participants. We have already tested the main Save button and Add Participant button. Looking at the available untried DOM discovery candidates, we have several Delete buttons for participants (el_13, el_16, el_19, el_20) and some navigation links. The most meaningful business action would be to test deleting a participant, which is a CRUD operation. We should choose one of the Delete buttons (el_20 looks like it's for the third participant) and click it to test participant removal functionality.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state14.html, text='Delete', xpath=/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/UL[1]/LI[3]/DIV[1]/DIV[1]/SPAN[1]/BUTTON[1]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[9. DERİNLİK] Mentor: 'state14.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=23
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=452.116 | mode=NOHISTORY | state=state14 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=466.290 | mode=NOHISTORY | state=state14 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=23
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. We need to choose a meaningful untried DOM discovery candidate. The current state appears to be an event creation form with participants already filled. There are several untried business actions: the top navbar Save button (el_9), Delete participant buttons (el_13, el_16, el_19), and Add Participant button (el_21) which has been tried but could be retested with new participants. Since we're in DOM_FALLBACK mode, we should choose a distinct business control that hasn't been tested yet. The top navbar Save button (el_9) is a meaningful business action that might save the event differently than the form's Save button. This tests an alternative save path.
+⏭️ Commit/Register/Save ertelendi; happy-path için eksik alanlar var: ['el_10', 'el_11', 'el_12', 'el_15', 'el_18']
+⚠️ Uygulanabilir yeni LLM aksiyonu kalmadı.
+🌉 CRAWL GRAPH GAP RESUME: state14.html --NAVIGATE(http://localhost:4200/)--> state15.html
+
+[10. DERİNLİK] Mentor: 'state15.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=8, explored_json=0, dom_discovery=18
+🧭 Exploration mode: GRAPH_FIRST | unexplored_result_edges=2
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=466.301 | mode=NOHISTORY | state=state15 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=476.311 | mode=NOHISTORY | state=state15 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=26
+🧠 LLM Senaryo: GRAPH_FIRST mode: There are two untried recorded transitions: 'New Event' (el_12) and 'Trip to Paris' (el_16). The 'Trip to Paris' transition leads to state21.html which likely represents an event detail page - a key business flow for expense splitting functionality. This should be tested before creating another new event.
+➡️ JSON edge bulundu: state=state15, xpath=/html[1]/body[1]/div[1]/div[3]/main[1]/div[1]/div[2]/section[2]/div[1]/div[1]/a[1], next=state21.html (original=state21.html, resolve=exact_dom), inputValues=0
+⏩ State-changing edge bulundu; kalan LLM aksiyonları atlanacak. state15.html -> state21.html
+
+[11. DERİNLİK] Mentor: 'state21.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=1, explored_json=0, dom_discovery=10
+🧭 Exploration mode: GRAPH_FIRST | unexplored_result_edges=1
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=476.323 | mode=NOHISTORY | state=state21 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=495.823 | mode=NOHISTORY | state=state21 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=11
+🧠 LLM Senaryo: GRAPH_FIRST mode: There is an untried recorded transition 'Jhon' (el_8) that leads to state22.html. This appears to be a participant selection button on an event detail page, which is a key business flow for expense splitting functionality. Selecting a participant likely leads to participant-specific actions or views. This should be tested as it's a recorded business flow.
+➡️ JSON edge bulundu: state=state21, xpath=/html[1]/body[1]/div[1]/div[3]/main[1]/div[1]/button[1], next=state22.html (original=state22.html, resolve=exact_dom), inputValues=0
+⏩ State-changing edge bulundu; kalan LLM aksiyonları atlanacak. state21.html -> state22.html
+
+[12. DERİNLİK] Mentor: 'state22.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=1, explored_json=0, dom_discovery=28
+🧭 Exploration mode: GRAPH_FIRST | unexplored_result_edges=1
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=495.831 | mode=NOHISTORY | state=state22 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm._turn_on_debug()'.
+
+⚠️ LLM çağrısı hata verdi: litellm.RateLimitError: RateLimitError: OpenrouterException - {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"deepseek/deepseek-v3.2 is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.","previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"SiliconFlow","raw":"deepseek/deepseek-v3.2 is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"user_3KdTCPKCKpCxIOhrbMJgwqJIo9S"}. Fallback kullanılacak.
+🧭 GRAPH_FIRST recorded-edge fallback eklendi: state=state22.html, text='Edit', next=state23.html
+🔙 Worker LLM backtrack istedi: No meaningful untried business interaction remains on this state, so I should backtrack.
+
+[11. DERİNLİK] Mentor: 'state21.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=1, dom_discovery=10
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=497.547 | mode=NOHISTORY | state=state21 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=506.261 | mode=NOHISTORY | state=state21 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=11
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored (el_8/Jhon was already tried). We need to select a meaningful untried DOM_DISCOVERY_CANDIDATE. The page appears to be an event detail page showing participant buttons. We should test clicking on another participant button (Jane) to see if it navigates to a participant-specific view or transaction details, which is a business flow for expense splitting functionality.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state21.html, text='Jane', xpath=//BUTTON[contains(normalize-space(.), 'Jane')]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[11. DERİNLİK] Mentor: 'state21.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=1, dom_discovery=10
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=506.266 | mode=NOHISTORY | state=state21 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=517.671 | mode=NOHISTORY | state=state21 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=11
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored (Jhon and Jane buttons already tried). There is one remaining DOM_DISCOVERY_CANDIDATE button 'GvfxaaZl' (el_10) which appears to be a participant name in the event detail page. Clicking this participant button is a meaningful business action as it likely shows participant-specific details or transactions, which is part of the expense splitting functionality. This should be tested before considering backtracking.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state21.html, text='GvfxaaZl', xpath=//BUTTON[contains(normalize-space(.), 'GvfxaaZl')]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[11. DERİNLİK] Mentor: 'state21.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=1, dom_discovery=10
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=517.679 | mode=NOHISTORY | state=state21 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=527.686 | mode=NOHISTORY | state=state21 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=11
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored (Jhon button already tried). We need to choose a meaningful untried DOM_DISCOVERY_CANDIDATE. The 'Trip to Paris' link (el_2) is a business flow action that likely leads to event details page - this is a key business action for expense splitting functionality. We should test this before static links like Source Code or Cowbell Labs.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state21.html, text='Trip to Paris', xpath=//A[contains(normalize-space(.), 'Trip to Paris')]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[11. DERİNLİK] Mentor: 'state21.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=1, dom_discovery=10
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=527.689 | mode=NOHISTORY | state=state21 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=539.898 | mode=NOHISTORY | state=state21 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=11
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. We need to choose a meaningful untried DOM discovery candidate. The 'New Event' link (el_4) is a key business action for creating new events, which is a core functionality of the expense splitting app. This should be tested before other static links like 'Source Code' or 'Cowbell Labs'.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state21.html, text='New Event', xpath=//A[contains(normalize-space(.), 'New Event')]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[11. DERİNLİK] Mentor: 'state21.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=1, dom_discovery=10
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=539.904 | mode=NOHISTORY | state=state21 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=550.445 | mode=NOHISTORY | state=state21 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=11
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. We need to choose a meaningful untried DOM_DISCOVERY_CANDIDATE. The current state appears to be an event detail page (likely for "Trip to Paris"). The most meaningful business action would be to test the "Trip to Paris" link in the sidebar (el_3) which might navigate to a different view of the same event or a different event. This is a business navigation action that should be tested before static links like Source Code or Cowbell Labs.
+⚠️ DOM-only action daha önce leaf olarak denendi.
+⚠️ Uygulanabilir yeni LLM aksiyonu kalmadı.
+
+[10. DERİNLİK] Mentor: 'state15.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=2, explored_json=6, dom_discovery=18
+🧭 Exploration mode: GRAPH_FIRST | unexplored_result_edges=1
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=550.456 | mode=NOHISTORY | state=state15 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=566.509 | mode=NOHISTORY | state=state15 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=26
+🧠 REVISIT_AVOIDANCE | diag_elapsed=566.509 | mode=NOHISTORY | state=state15 | eligible=1 | avoided=1 | repeated=0 | visited_actions=1 | unexplored_executable=25 | selected_id=el_4
+🧠 LLM Senaryo: GRAPH_FIRST mode: There is an untried recorded transition 'New Event' (el_4 and el_12) that leads to state12.html. This is a business flow action for creating a new event. Since we're on a navigation/landing page, clicking 'New Event' will take us to the event creation form, which is a core business flow in the expense splitting app.
+➡️ TEXT fallback edge bulundu: state=state15, text=new event, next=state12.html (original=state12.html, resolve=exact_dom), inputValues=0
+⏩ State-changing edge bulundu; kalan LLM aksiyonları atlanacak. state15.html -> state12.html
+
+[11. DERİNLİK] Mentor: 'state12.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=1, dom_discovery=18
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=566.516 | mode=NOHISTORY | state=state12 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=577.746 | mode=NOHISTORY | state=state12 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=19
+🧠 REVISIT_AVOIDANCE | diag_elapsed=577.746 | mode=NOHISTORY | state=state12 | eligible=1 | avoided=1 | repeated=0 | visited_actions=5 | unexplored_executable=14 | selected_id=el_18
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. We need to choose a meaningful untried DOM discovery candidate. The 'Save' button (el_18) is a business flow action that completes the event creation form. Since we have already filled the event name, currency, and participant names, clicking 'Save' will create a new event, which is a core business flow in the expense splitting app.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state12.html, text='Save', xpath=/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[11. DERİNLİK] Mentor: 'state12.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=1, dom_discovery=18
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=577.751 | mode=NOHISTORY | state=state12 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=611.615 | mode=NOHISTORY | state=state12 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=2 | history_referenced_actions=0 | history_signatures=0 | current_signatures=19
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. We need to choose a meaningful untried DOM discovery candidate. The 'Delete' buttons for participants (el_13 and el_16) are business actions that allow removing participants from the event creation form. Testing participant deletion is a valid business flow that could affect form submission. We'll test deleting the second participant (Jane) by clicking the Delete button, then save the form to verify the deletion doesn't break the save functionality.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state12.html, text='Delete', xpath=/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/UL[1]/LI[2]/DIV[1]/DIV[1]/SPAN[1]/BUTTON[1]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[11. DERİNLİK] Mentor: 'state12.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=1, dom_discovery=18
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=611.621 | mode=NOHISTORY | state=state12 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=627.228 | mode=NOHISTORY | state=state12 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=19
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. We need to choose a meaningful untried DOM_DISCOVERY_CANDIDATE. The form already has event name, currency, and participant names filled. The 'Save' button (el_8) in the navbar is a business action that hasn't been tried yet and could be a different save mechanism. We should test this alternative save control to see if it performs the same function as the main form save button (el_18).
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state12.html, text='Save', xpath=/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/NAV[1]/DIV[1]/BUTTON[2]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[11. DERİNLİK] Mentor: 'state12.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=1, dom_discovery=18
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=627.233 | mode=NOHISTORY | state=state12 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=640.711 | mode=NOHISTORY | state=state12 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=19
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. We need to choose a meaningful untried DOM discovery candidate. The 'Delete' button for the first participant (el_13) is a business action that allows removing a participant from the event creation form. This tests the CRUD functionality for participants before saving the event.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state12.html, text='Delete', xpath=/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/UL[1]/LI[1]/DIV[1]/DIV[1]/SPAN[1]/BUTTON[1]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[11. DERİNLİK] Mentor: 'state12.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=1, dom_discovery=18
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=640.721 | mode=NOHISTORY | state=state12 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=657.146 | mode=NOHISTORY | state=state12 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=19
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. We need to choose a meaningful untried DOM_DISCOVERY_CANDIDATE. The most meaningful business action available is the "Delete" button for the first participant (el_13), which is marked ALREADY_TRIED, but there's also a "Delete" span (el_12) that might be clickable. However, el_13 is already tried. Looking at other candidates: el_2 "Trip to Paris" is a navigation link to an existing event, which is a meaningful business action (viewing an existing event). This hasn't been tried yet and represents a core business flow in the app. We should click on "Trip to Paris" to navigate to that event's details page.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state12.html, text='Trip to Paris', xpath=//A[contains(normalize-space(.), 'Trip to Paris')]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[11. DERİNLİK] Mentor: 'state12.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=1, dom_discovery=18
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=657.155 | mode=NOHISTORY | state=state12 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=685.285 | mode=NOHISTORY | state=state12 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=19
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. We need to choose a meaningful untried DOM discovery candidate. The "Delete" buttons for participants (el_12 and el_15) are business actions that allow removing participants from the event creation form. This tests the participant management functionality before saving the event. We'll click the first Delete button (el_12) to remove the first participant "Jhon".
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state12.html, text='Delete', xpath=/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/UL[1]/LI[1]/DIV[1]/DIV[1]/SPAN[1]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[11. DERİNLİK] Mentor: 'state12.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=1, dom_discovery=18
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=685.290 | mode=NOHISTORY | state=state12 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=699.536 | mode=NOHISTORY | state=state12 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=19
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. We need to choose a meaningful untried DOM discovery candidate. The form has already been filled and saved in previous tests. Looking at available untried DOM candidates: el_3 (New Event) is a business action but we're already on the New Event page. el_7 is an empty button that might be a cancel or back button. el_15 is a Delete button for the second participant. Since we've already tested Delete for the first participant, testing Delete for the second participant would be a meaningful business action (participant management) and hasn't been tried yet. This tests the CRUD functionality for participants in the event creation form.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state12.html, text='Delete', xpath=/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/UL[1]/LI[2]/DIV[1]/DIV[1]/SPAN[1]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[11. DERİNLİK] Mentor: 'state12.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=1, dom_discovery=18
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=699.544 | mode=NOHISTORY | state=state12 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=732.283 | mode=NOHISTORY | state=state12 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=19
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. We need to choose a meaningful untried DOM discovery candidate. The 'Trip to Paris' link (el_2) has already been tried, but there are other business-relevant actions available. The 'New Event' link (el_3) is marked as active and is a core business flow for creating new events. Since we're already on a New Event form page, clicking 'New Event' again might refresh the form or navigate to a clean state, which is a valid business action to test form reset behavior.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state12.html, text='New Event', xpath=//A[contains(normalize-space(.), 'New Event')]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[11. DERİNLİK] Mentor: 'state12.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=1, dom_discovery=18
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=732.290 | mode=NOHISTORY | state=state12 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=760.463 | mode=NOHISTORY | state=state12 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=5 | history_referenced_actions=0 | history_signatures=0 | current_signatures=19
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. We need to choose a meaningful untried DOM_DISCOVERY_CANDIDATE. The form has already been tested with Save button (el_18) and Add Participant (el_17). The remaining meaningful business actions are: 1) Clicking the "Save" button in the navbar (el_8) which is a different save control, 2) Testing the "Trip to Paris" link (el_2) which is already tried, 3) Testing the "New Event" link (el_3) which is already tried. The navbar "Save" button (el_8) is a business action that could save the form differently. We should fill the required form fields first (event name, currency, participant names) and then click the navbar Save button to test this alternative save path.
+   ✅ LLM Adım: INPUT -> Example: Trip to Barcelona | //INPUT[@placeholder = 'Example: Trip to Barcelona'] | value='Test Event DOM' | feature=input:example: trip to barcelona:test event dom
+   ✅ LLM Adım: SELECT -> Select currency... Euro (EUR) United States dollar (USD) Pound sterling (GBP) Polish złoty (PLN) Swiss franc (CHF) Czech koruna (CZK) Croatian kuna (HRK) Romanian leu (RON) Bulgari | /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SELECT[1] | value='Euro (EUR)' | feature=select:select currency... euro (eur) united states dollar (usd) pound sterling (gbp) polish złoty (pln) swiss franc (chf) czech koruna (czk) croatian kuna (hrk) romanian leu (ron) bulgari:euro (eur)
+   ✅ LLM Adım: INPUT -> Your name | //INPUT[@placeholder = 'Your name'] | value='Participant1' | feature=input:your name:participant1
+   ✅ LLM Adım: INPUT -> Your friend's name | //INPUT[@placeholder = "Your friend's name"] | value='Participant2' | feature=input:your friend's name:participant2
+⚠️ DOM-only action daha önce leaf olarak denendi.
+↪️ Input/Select sonrası aynı state üzerinde LLM ile devam ediliyor.
+
+[11. DERİNLİK] Mentor: 'state12.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=1, dom_discovery=18
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=760.469 | mode=NOHISTORY | state=state12 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=788.717 | mode=NOHISTORY | state=state12 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=19
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. We have already filled the form fields (event name, currency, participant names) in previous steps. The remaining meaningful untried DOM_DISCOVERY_CANDIDATE is the navbar 'Save' button (el_8). This is a business action that could save the form differently than the main form's Save button (el_18). We should click this navbar Save button to test this alternative save path.
+⚠️ DOM-only action daha önce leaf olarak denendi.
+⚠️ Uygulanabilir yeni LLM aksiyonu kalmadı.
+
+[10. DERİNLİK] Mentor: 'state15.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=8, dom_discovery=18
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=788.730 | mode=NOHISTORY | state=state15 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=800.838 | mode=NOHISTORY | state=state15 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=26
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. We need to choose a meaningful business action from DOM discovery candidates. The 'Create New Event' button (el_14) is a high-priority business action that likely leads to event creation flow. This is a better choice than static links like Source Code, About, or social media links.
+➡️ TEXT fallback edge bulundu: state=state15, text=create new event, next=state12.html (original=state12.html, resolve=exact_dom), inputValues=0
+⚠️ Bu transition daha önce explored edildi, tekrar atlandı: state15 -> state12.html | New Event
+⚠️ Uygulanabilir yeni LLM aksiyonu kalmadı.
+
+[8. DERİNLİK] Mentor: 'state13.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=2, dom_discovery=20
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=800.843 | mode=NOHISTORY | state=state13 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=813.919 | mode=NOHISTORY | state=state13 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=22
+🧠 REVISIT_AVOIDANCE | diag_elapsed=813.919 | mode=NOHISTORY | state=state13 | eligible=1 | avoided=1 | repeated=0 | visited_actions=3 | unexplored_executable=19 | selected_id=el_8
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored (Save button el_21 already tested). We need to choose a meaningful untried DOM discovery candidate. The form has already been filled with event name, currency, and participant names. The most meaningful business action now is to test the "Save" button in the navbar (el_8) which appears to be an alternative save control. This is a business flow action (saving the event) and should be tested before exploring other static links.
+➡️ TEXT fallback edge bulundu: state=state13, text=save, next=state14.html (original=state14.html, resolve=exact_dom), inputValues=5
+⚠️ Bu transition daha önce explored edildi, tekrar atlandı: state13 -> state14.html | Save
+⚠️ Uygulanabilir yeni LLM aksiyonu kalmadı.
+
+[7. DERİNLİK] Mentor: 'state12.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=1, dom_discovery=18
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=813.925 | mode=NOHISTORY | state=state12 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=829.659 | mode=NOHISTORY | state=state12 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=19
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. We need to select a meaningful untried DOM_DISCOVERY_CANDIDATE. The form already has event name, currency, and two participants filled. The Save button (el_18) is available and represents the main business action for event creation. Since we have a complete form with required fields filled, clicking Save is the logical next step to create a new event and test the happy path form submission.
+⚠️ DOM-only action daha önce leaf olarak denendi.
+⚠️ Uygulanabilir yeni LLM aksiyonu kalmadı.
+
+[6. DERİNLİK] Mentor: 'state7.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=2, dom_discovery=20
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=829.674 | mode=NOHISTORY | state=state7 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=840.495 | mode=NOHISTORY | state=state7 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=22
+🧠 REVISIT_AVOIDANCE | diag_elapsed=840.495 | mode=NOHISTORY | state=state7 | eligible=1 | avoided=1 | repeated=0 | visited_actions=1 | unexplored_executable=21 | selected_id=el_13
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored (New Event already clicked). Need to choose a meaningful DOM discovery candidate. The "Create New Event" button (el_13) is a prominent business action that likely creates a new event from the current page. This is a meaningful business flow that should be tested before static/footer links. No form fields are visible on this page, so we can click it directly.
+➡️ TEXT fallback edge bulundu: state=state7, text=create new event, next=state12.html (original=state12.html, resolve=exact_dom), inputValues=0
+⚠️ Bu transition daha önce explored edildi, tekrar atlandı: state7 -> state12.html | New Event
+⚠️ Uygulanabilir yeni LLM aksiyonu kalmadı.
+
+[4. DERİNLİK] Mentor: 'state5.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=2, dom_discovery=19
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=840.500 | mode=NOHISTORY | state=state5 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=851.671 | mode=NOHISTORY | state=state5 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=21
+🧠 REVISIT_AVOIDANCE | diag_elapsed=851.671 | mode=NOHISTORY | state=state5 | eligible=1 | avoided=1 | repeated=0 | visited_actions=3 | unexplored_executable=18 | selected_id=el_18
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. Need to test the "Delete" button for a participant to verify participant removal functionality. This is a meaningful business action that allows users to remove participants from the event creation form. Will delete the third participant (Charlie) that was added in previous steps.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state5.html, text='Delete', xpath=/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/UL[1]/LI[3]/DIV[1]/DIV[1]/SPAN[1]/BUTTON[1]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[4. DERİNLİK] Mentor: 'state5.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=2, dom_discovery=19
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=851.676 | mode=NOHISTORY | state=state5 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=862.791 | mode=NOHISTORY | state=state5 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=21
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. Need to test a meaningful business action. The 'Delete' button for a participant is a CRUD operation that hasn't been tested yet (el_12 for the first participant). This will test the participant removal functionality before saving the event.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state5.html, text='Delete', xpath=/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/UL[1]/LI[1]/DIV[1]/DIV[1]/SPAN[1]/BUTTON[1]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[4. DERİNLİK] Mentor: 'state5.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=2, dom_discovery=19
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=862.798 | mode=NOHISTORY | state=state5 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=878.855 | mode=NOHISTORY | state=state5 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=4 | history_referenced_actions=0 | history_signatures=0 | current_signatures=21
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. Need to test the remaining meaningful business action - the "Add Participant" button to add a new participant field. This is a business action that expands the participant list. Fill the existing participant fields first to ensure valid data, then click Add Participant.
+   ✅ LLM Adım: INPUT -> Example: Trip to Barcelona | //INPUT[@placeholder = 'Example: Trip to Barcelona'] | value='Weekend Trip' | feature=input:example: trip to barcelona:weekend trip
+   ✅ LLM Adım: INPUT -> Your name | //INPUT[@placeholder = 'Your name'] | value='Alice' | feature=input:your name:alice
+   ✅ LLM Adım: INPUT -> Your friend's name | //INPUT[@placeholder = "Your friend's name"] | value='Bob' | feature=input:your friend's name:bob
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state5.html, text='Add Participant', xpath=//BUTTON[contains(normalize-space(.), 'Add Participant')]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[4. DERİNLİK] Mentor: 'state5.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=2, dom_discovery=19
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=878.865 | mode=NOHISTORY | state=state5 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=896.302 | mode=NOHISTORY | state=state5 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=21
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. Need to select a meaningful untried DOM_DISCOVERY_CANDIDATE. The "Delete" button for the second participant (el_15) is a business action (CRUD delete) that hasn't been tried yet. This tests the ability to remove a participant from the event creation form before saving.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state5.html, text='Delete', xpath=/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/UL[1]/LI[2]/DIV[1]/DIV[1]/SPAN[1]/BUTTON[1]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[4. DERİNLİK] Mentor: 'state5.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=2, dom_discovery=19
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=896.309 | mode=NOHISTORY | state=state5 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=907.384 | mode=NOHISTORY | state=state5 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=21
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. Need to test the remaining DOM discovery candidate - the 'Save' button in the navbar (el_7) which is a business action for saving the event. This is a meaningful business control that hasn't been tested yet.
+➡️ TEXT fallback edge bulundu: state=state5, text=save, next=state6.html (original=state6.html, resolve=exact_dom), inputValues=5
+⚠️ Bu transition daha önce explored edildi, tekrar atlandı: state5 -> state6.html | Save
+⚠️ Uygulanabilir yeni LLM aksiyonu kalmadı.
+
+[3. DERİNLİK] Mentor: 'state4.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=1, dom_discovery=17
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=907.391 | mode=NOHISTORY | state=state4 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=920.060 | mode=NOHISTORY | state=state4 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=18
+🧠 REVISIT_AVOIDANCE | diag_elapsed=920.060 | mode=NOHISTORY | state=state4 | eligible=1 | avoided=1 | repeated=0 | visited_actions=5 | unexplored_executable=13 | selected_id=el_17
+🧠 LLM Senaryo: DOM_FALLBACK mode: All recorded transitions have been explored. The most meaningful business action is to complete the event creation form by clicking the 'Save' button to create the event. This is the final submit action for the form and will transition to the event overview page, enabling further business flows like transactions, sharing, and editing.
+⏭️ Commit/Register/Save ertelendi; happy-path için eksik alanlar var: ['el_10', 'el_13', 'el_8', 'el_9']
+⚠️ Uygulanabilir yeni LLM aksiyonu kalmadı.
+
+[2. DERİNLİK] Mentor: 'state1.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=2, dom_discovery=15
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=920.069 | mode=NOHISTORY | state=state1 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+🧠 STALE_REFERENCE | diag_elapsed=936.792 | mode=NOHISTORY | state=state1 | eligible=0 | stale=0 | stale_actions=0 | proposal_actions=1 | history_referenced_actions=0 | history_signatures=0 | current_signatures=17
+🧠 REVISIT_AVOIDANCE | diag_elapsed=936.792 | mode=NOHISTORY | state=state1 | eligible=1 | avoided=1 | repeated=0 | visited_actions=1 | unexplored_executable=16 | selected_id=el_11
+🧠 LLM Senaryo: Test the "Create New Event" button on the landing page as a business flow entry point. This is a meaningful business action that should lead to event creation form, which is higher priority than static links like About, Features, or Source Code.
+➡️ TEXT fallback edge bulundu: state=state1, text=create new event, next=state4.html (original=state4.html, resolve=exact_dom), inputValues=0
+⚠️ Bu transition daha önce explored edildi, tekrar atlandı: state1 -> state4.html | New Event
+⚠️ Uygulanabilir yeni LLM aksiyonu kalmadı.
+
+==================================================
+🏆 TOPLAM 49 LLM-TABANLI SENARYO ÜRETİLDİ!
+🧭 RESULT.JSON EDGE EXHAUSTION: explored=9/32, remaining=23
+⚠️ Bazı recorded edge'ler tüketilemedi. Bunlar DOM eşleşmesi/erişilebilirlik nedeniyle ayrıca incelenmeli.
+🧠 HISTORY_SUMMARY | mode=NOHISTORY | stored_turns=0 | states=0 | selection_calls=0
+==================================================
+
+☕☕☕☕☕☕☕☕☕☕ GENERATING DANTE-COMPATIBLE JAVA TEST CLASSES (SPLITTYPIE) ☕☕☕☕☕☕☕☕☕☕
+🧹 Exact prefix reduction: raw=49 removed=10 final=39
+✅ Normal test suite oluşturuldu: /home/mecit/workspace/Testception-github/dante/applications/splittypie/testsuite-splittypie/src/main/java/tests/GeneratedTestSuiteChecked.java
+✅ Coverage test suite oluşturuldu: /home/mecit/workspace/Testception-github/dante/applications/splittypie/testsuite-splittypie/src/main/java/tests/GeneratedTestSuiteCheckedCoverage.java
+✅ SUCCESS! LLM-centric Dante-compatible Java tests generated. Valid scenarios: 39
+LLM scenario generation time: 00:15:40
+
+============================================================
+ Preparing Selenium4 suite from RLM output
+============================================================
+Per-test backend reset: skipped non-Dimeshift project: /home/mecit/workspace/Testception-github/dante/applications/splittypie/testsuite-splittypie-selenium4
+Selenium4 suite prepared: /home/mecit/workspace/Testception-github/dante/applications/splittypie/testsuite-splittypie-selenium4/src/test/java/tests/GeneratedTestSuiteFiredTest.java
+Source suite strategy    : GeneratedTestSuiteChecked
+Properties.app_url fixed : 40
+Generated tests          : 39
+STEP_SKIPPED logs updated: 870
+Driver guards inserted   : 4
+Browser recycle default : every test (1)
+Step exception policy    : SKIP AND CONTINUE
+Generated Selenium4 tests: 39
+
+============================================================
+ Applying adaptive Selenium4 runtime
+============================================================
+Adaptive runtime installed : /home/mecit/workspace/Testception-github/dante/applications/splittypie/testsuite-splittypie-selenium4/src/test/java/tests/GeneratedTestSuiteFiredTest.java
+Literal sleeps converted   : 917
+Highlight guard installed  : 1
+Runtime control             : TESTCEPTION_WAIT_SCALE (default 1.0)
+Visual highlighting         : TESTCEPTION_VISUAL_HIGHLIGHT (default true)
+Wait scale : 0.20
+Highlight  : false
+Console    : progress
+
+============================================================
+ Preparing Java 17
+============================================================
+openjdk version "17.0.21.0.3" 2026-10-24
+OpenJDK Runtime Environment (build 17.0.21.0.3+1-1-26.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 17.0.21.0.3+1-1-26.04.1-Ubuntu, mixed mode, sharing)
+
+============================================================
+ Configuring application-aware coverage
+============================================================
+Postprocess : true (auto)
+
+============================================================
+ Compiling Selenium4 test suite
+============================================================
+Selenium4 compile: PASS
+App URL     : http://localhost:4200
+Coverage mode: sourcemap
+Main script : splittypie
+Sourcemap   : http://localhost:4200/assets/splittypie.map
+Source root : splittypie
+Reset       : /home/mecit/workspace/Testception-github/dante/applications/splittypie/testsuite-splittypie-selenium4/scripts/reset-testception-app.sh
+
+============================================================
+ Running Testception coverage experiment
+============================================================
+[--------------------------------]   0.00%  DANTE: 0/39  overall: 0/78  elapsed 00:00:10[--------------------------------]   1.28%  DANTE: 1/39  overall: 1/78  elapsed 00:00:11[#-------------------------------]   2.56%  DANTE: 2/39  overall: 2/78  elapsed 00:00:13[#-------------------------------]   3.85%  DANTE: 3/39  overall: 3/78  elapsed 00:00:15[##------------------------------]   5.13%  DANTE: 4/39  overall: 4/78  elapsed 00:00:17[##------------------------------]   6.41%  DANTE: 5/39  overall: 5/78  elapsed 00:00:18[##------------------------------]   7.69%  DANTE: 6/39  overall: 6/78  elapsed 00:00:21[###-----------------------------]   8.97%  DANTE: 7/39  overall: 7/78  elapsed 00:00:23[###-----------------------------]  10.26%  DANTE: 8/39  overall: 8/78  elapsed 00:00:25[####----------------------------]  11.54%  DANTE: 9/39  overall: 9/78  elapsed 00:00:28[####----------------------------]  12.82%  DANTE: 10/39  overall: 10/78  elapsed 00:00:30[#####---------------------------]  14.10%  DANTE: 11/39  overall: 11/78  elapsed 00:00:33[#####---------------------------]  15.38%  DANTE: 12/39  overall: 12/78  elapsed 00:00:35[#####---------------------------]  16.67%  DANTE: 13/39  overall: 13/78  elapsed 00:00:42[######--------------------------]  17.95%  DANTE: 14/39  overall: 14/78  elapsed 00:00:50[######--------------------------]  19.23%  DANTE: 15/39  overall: 15/78  elapsed 00:00:58[#######-------------------------]  20.51%  DANTE: 16/39  overall: 16/78  elapsed 00:01:06[#######-------------------------]  21.79%  DANTE: 17/39  overall: 17/78  elapsed 00:01:16[#######-------------------------]  23.08%  DANTE: 18/39  overall: 18/78  elapsed 00:01:29[########------------------------]  24.36%  DANTE: 19/39  overall: 19/78  elapsed 00:01:43[########------------------------]  25.64%  DANTE: 20/39  overall: 20/78  elapsed 00:01:52[#########-----------------------]  26.92%  DANTE: 21/39  overall: 21/78  elapsed 00:02:05[#########-----------------------]  28.21%  DANTE: 22/39  overall: 22/78  elapsed 00:02:19[#########-----------------------]  29.49%  DANTE: 23/39  overall: 23/78  elapsed 00:02:33[##########----------------------]  30.77%  DANTE: 24/39  overall: 24/78  elapsed 00:02:47[##########----------------------]  32.05%  DANTE: 25/39  overall: 25/78  elapsed 00:03:02[###########---------------------]  33.33%  DANTE: 26/39  overall: 26/78  elapsed 00:03:12[###########---------------------]  34.62%  DANTE: 27/39  overall: 27/78  elapsed 00:03:21[###########---------------------]  35.90%  DANTE: 28/39  overall: 28/78  elapsed 00:03:35[############--------------------]  37.18%  DANTE: 29/39  overall: 29/78  elapsed 00:03:44[############--------------------]  38.46%  DANTE: 30/39  overall: 30/78  elapsed 00:03:54[#############-------------------]  39.74%  DANTE: 31/39  overall: 31/78  elapsed 00:04:09[#############-------------------]  41.03%  DANTE: 32/39  overall: 32/78  elapsed 00:04:23[##############------------------]  42.31%  DANTE: 33/39  overall: 33/78  elapsed 00:04:37[##############------------------]  43.59%  DANTE: 34/39  overall: 34/78  elapsed 00:04:47[##############------------------]  44.87%  DANTE: 35/39  overall: 35/78  elapsed 00:05:01[###############-----------------]  46.15%  DANTE: 36/39  overall: 36/78  elapsed 00:05:06[###############-----------------]  47.44%  DANTE: 37/39  overall: 37/78  elapsed 00:05:11[################----------------]  48.72%  DANTE: 38/39  overall: 38/78  elapsed 00:05:18[################----------------]  50.00%  DANTE: 39/39  overall: 39/78  elapsed 00:05:23                                                                                          SELENIUM4_COVERAGE_SUITE: mode=DANTE | covered=174415 | total=272515 | percent=64.0020 | scripts=1 | output=/home/mecit/workspace/Testception-github/coverage-results/splittypie/selenium4-three-metrics/dante-compatible-run
+[################----------------]  50.00%  DANTE: 39/39  overall: 39/78  elapsed 00:05:23[################----------------]  50.00%  MODERN_RAW: 0/39  overall: 39/78  elapsed 00:05:31[################----------------]  51.28%  MODERN_RAW: 1/39  overall: 40/78  elapsed 00:05:34[#################---------------]  52.56%  MODERN_RAW: 2/39  overall: 41/78  elapsed 00:05:36[#################---------------]  53.85%  MODERN_RAW: 3/39  overall: 42/78  elapsed 00:05:38[##################--------------]  55.13%  MODERN_RAW: 4/39  overall: 43/78  elapsed 00:05:40[##################--------------]  56.41%  MODERN_RAW: 5/39  overall: 44/78  elapsed 00:05:42[##################--------------]  57.69%  MODERN_RAW: 6/39  overall: 45/78  elapsed 00:05:44[###################-------------]  58.97%  MODERN_RAW: 7/39  overall: 46/78  elapsed 00:05:48[###################-------------]  60.26%  MODERN_RAW: 8/39  overall: 47/78  elapsed 00:05:50[####################------------]  61.54%  MODERN_RAW: 9/39  overall: 48/78  elapsed 00:05:53[####################------------]  62.82%  MODERN_RAW: 10/39  overall: 49/78  elapsed 00:05:56[#####################-----------]  64.10%  MODERN_RAW: 11/39  overall: 50/78  elapsed 00:06:06[#####################-----------]  65.38%  MODERN_RAW: 12/39  overall: 51/78  elapsed 00:06:09[#####################-----------]  66.67%  MODERN_RAW: 13/39  overall: 52/78  elapsed 00:06:17[######################----------]  67.95%  MODERN_RAW: 14/39  overall: 53/78  elapsed 00:06:19[######################----------]  69.23%  MODERN_RAW: 15/39  overall: 54/78  elapsed 00:06:27[#######################---------]  70.51%  MODERN_RAW: 16/39  overall: 55/78  elapsed 00:06:36[#######################---------]  71.79%  MODERN_RAW: 17/39  overall: 56/78  elapsed 00:06:51[#######################---------]  73.08%  MODERN_RAW: 18/39  overall: 57/78  elapsed 00:07:05[########################--------]  74.36%  MODERN_RAW: 19/39  overall: 58/78  elapsed 00:07:18[########################--------]  75.64%  MODERN_RAW: 20/39  overall: 59/78  elapsed 00:07:27[#########################-------]  76.92%  MODERN_RAW: 21/39  overall: 60/78  elapsed 00:07:41[#########################-------]  78.21%  MODERN_RAW: 22/39  overall: 61/78  elapsed 00:07:51[#########################-------]  79.49%  MODERN_RAW: 23/39  overall: 62/78  elapsed 00:08:00[##########################------]  80.77%  MODERN_RAW: 24/39  overall: 63/78  elapsed 00:08:09[##########################------]  82.05%  MODERN_RAW: 25/39  overall: 64/78  elapsed 00:08:20[###########################-----]  83.33%  MODERN_RAW: 26/39  overall: 65/78  elapsed 00:08:35[###########################-----]  84.62%  MODERN_RAW: 27/39  overall: 66/78  elapsed 00:08:49[###########################-----]  85.90%  MODERN_RAW: 28/39  overall: 67/78  elapsed 00:09:01[############################----]  87.18%  MODERN_RAW: 29/39  overall: 68/78  elapsed 00:09:15[############################----]  88.46%  MODERN_RAW: 30/39  overall: 69/78  elapsed 00:09:24[#############################---]  89.74%  MODERN_RAW: 31/39  overall: 70/78  elapsed 00:09:40[#############################---]  91.03%  MODERN_RAW: 32/39  overall: 71/78  elapsed 00:09:54[##############################--]  92.31%  MODERN_RAW: 33/39  overall: 72/78  elapsed 00:10:08[##############################--]  93.59%  MODERN_RAW: 34/39  overall: 73/78  elapsed 00:10:23[##############################--]  94.87%  MODERN_RAW: 35/39  overall: 74/78  elapsed 00:10:39[###############################-]  96.15%  MODERN_RAW: 36/39  overall: 75/78  elapsed 00:10:42[###############################-]  97.44%  MODERN_RAW: 37/39  overall: 76/78  elapsed 00:10:44[################################]  98.72%  MODERN_RAW: 38/39  overall: 77/78  elapsed 00:10:46[################################] 100.00%  MODERN_RAW: 39/39  overall: 78/78  elapsed 00:10:52                                                                                               SELENIUM4_COVERAGE_SUITE: mode=MODERN_RAW | covered=3137950 | total=4752733 | percent=66.0241 | scripts=3 | output=/home/mecit/workspace/Testception-github/coverage-results/splittypie/selenium4-three-metrics/modern-raw-run
+[################################] 100.00%  MODERN_RAW: 39/39  overall: 78/78  elapsed 00:10:52                                                                                               THREE_COVERAGE_RESULTS
+DANTE-compatible : 53.7587%
+Modern application: 64.342454%
+Raw bundle       : 66.024117%
+Output           : /home/mecit/workspace/Testception-github/coverage-results/splittypie/selenium4-three-metrics
+
+Final reports:
+TESTCEPTION_PROGRESS_COMPLETE | observed_test_executions=78/78 | step_skipped=296 | elapsed=00:10:53
+
+============================================================
+ Testception completed successfully
+============================================================
+
+============================================================
+ TESTCEPTION TIMING SUMMARY
+============================================================
+LLM scenario generation : 00:15:40
+Generated test execution: 00:10:53
+Total runner time       : 00:26:45
+Wait scale              : 0.20
+Console mode            : progress
+============================================================
+
+# Three-Metric Coverage Summary
+
+| Metric | Result | Covered / total | Primary use |
+|---|---:|---:|---|
+| DANTE-compatible coverage | **53.7587%** | 146,500 / 272,514 character units | Academic comparison with DANTE |
+| Modern application coverage | **64.342454%** | 2,187 / 3,399 source-mapped lines | Technical effectiveness on application-owned code |
+| Raw bundle coverage | **66.024117%** | 3,137,950 / 4,752,733 generated bytes | Runtime/collector diagnostics |
+
+## Interpretation
+
+- **DANTE-compatible** intentionally reproduces DANTE's historical main.js, source-map-line, character-unit and function-range behavior. It is the comparison metric, not the preferred modern quality metric.
+- **Modern application coverage** excludes non-application source-map entries and reports original source-mapped line coverage. This is the primary technical result.
+- **Raw bundle coverage** includes every JavaScript bundle accepted by the collector. Framework and vendor size can dominate it, so it is diagnostic rather than a source-code quality result.
+
+## DANTE compatibility qualification
+
+SourceMapParser.java is now ported explicitly: source-name filtering, per-source inclusive min/max generated-line ranges, zero-based generated line values, and the supplied implementation's empty-exclusion behavior are represented. With an empty src_code_files_to_exclude value and emptyExclusionBehavior=java, no source file matches and DANTE falls back to all main.js lines because ScriptRangeCoverage treats an empty line-range set as unfiltered. Use ignore_empty only when reproducing a known patched historical runtime.
+Results: /home/mecit/workspace/Testception-github/coverage-results/splittypie/selenium4-three-metrics
+Log    : /home/mecit/workspace/Testception-github/logs/splittypie-full-three-coverage.log

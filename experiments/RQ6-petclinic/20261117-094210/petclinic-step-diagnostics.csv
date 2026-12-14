@@ -1,0 +1,2 @@
+application,generated_tests,coverage_executions,dante_attempted,dante_skipped,modern_attempted,modern_skipped,total_steps,skipped_steps,skip_rate_pct,non_skipped_steps,validation,run_log,selenium_log
+petclinic,215,430/430,5371,1272,5371,1272,10742,2544,23.68,8198,MATCHED,/home/mecit/workspace/Testception-github/experiments/RQ6-petclinic/20261117-094210/run.log,/home/mecit/workspace/Testception-github/experiments/RQ6-petclinic/20261117-094210/petclinic-full-three-coverage.log

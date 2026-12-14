@@ -1,0 +1,5 @@
+Picked up JAVA_TOOL_OPTIONS: -Dwebdriver.chrome.driver=/home/mecit/bin/chromedriver
+Starting ChromeDriver 154.0.8037.92 (334b65d254ccc35df4fca82706d1753227b01039-refs/branch-heads/8037@{#1589}) on port 22610
+Only local connections are allowed.
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.
+ChromeDriver was started successfully on port 22610.

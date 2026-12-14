@@ -1,0 +1,191 @@
+{
+  "nodes" : [ {
+    "name" : "state6",
+    "url" : "http://localhost:4200/new",
+    "candidateElements" : [ ],
+    "fanIn" : 1,
+    "fanOut" : 0,
+    "id" : 6,
+    "failedEvents" : [ ],
+    "hasNearDuplicate" : false,
+    "distToNearestState" : -1.0,
+    "cluster" : -1,
+    "timeAdded" : 1793488150773,
+    "nearestState" : "state5"
+  }, {
+    "name" : "index",
+    "url" : "http://localhost:4200",
+    "candidateElements" : [ {
+      "top" : 356,
+      "left" : 1240,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/UL[1]/LI[4]/A[1]",
+      "width" : 112,
+      "height" : 64
+    }, {
+      "top" : 434,
+      "left" : 567,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[1]/DIV[1]/DIV[1]/P[2]/A[1]",
+      "width" : 193,
+      "height" : 43
+    } ],
+    "fanIn" : 0,
+    "fanOut" : 0,
+    "id" : 0,
+    "failedEvents" : [ ],
+    "hasNearDuplicate" : false,
+    "distToNearestState" : -1.0,
+    "cluster" : -1,
+    "timeAdded" : 1793488117857,
+    "nearestState" : "null"
+  }, {
+    "name" : "state5",
+    "url" : "http://localhost:4200/new",
+    "candidateElements" : [ {
+      "top" : 580,
+      "left" : 575,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
+      "width" : 62,
+      "height" : 36
+    } ],
+    "fanIn" : 1,
+    "fanOut" : 1,
+    "id" : 5,
+    "failedEvents" : [ ],
+    "hasNearDuplicate" : false,
+    "distToNearestState" : -1.0,
+    "cluster" : -1,
+    "timeAdded" : 1793488147852,
+    "nearestState" : "state4"
+  }, {
+    "name" : "state8",
+    "url" : "http://localhost:4200/",
+    "candidateElements" : [ {
+      "top" : 493,
+      "left" : 1240,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/UL[1]/LI[5]/A[1]",
+      "width" : 112,
+      "height" : 64
+    }, {
+      "top" : 434,
+      "left" : 567,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[1]/DIV[1]/DIV[1]/P[2]/A[1]",
+      "width" : 193,
+      "height" : 43
+    }, {
+      "top" : 707,
+      "left" : 859,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[2]/DIV[1]/DIV[1]/A[1]",
+      "width" : 120,
+      "height" : 36
+    } ],
+    "fanIn" : 0,
+    "fanOut" : 0,
+    "id" : 8,
+    "failedEvents" : [ ],
+    "hasNearDuplicate" : false,
+    "distToNearestState" : -1.0,
+    "cluster" : -1,
+    "timeAdded" : 1793488166475,
+    "nearestState" : "state7"
+  }, {
+    "name" : "state7",
+    "url" : "http://localhost:4200/",
+    "candidateElements" : [ {
+      "top" : 493,
+      "left" : 1240,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/UL[1]/LI[5]/A[1]",
+      "width" : 112,
+      "height" : 64
+    }, {
+      "top" : 434,
+      "left" : 567,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[1]/DIV[1]/DIV[1]/P[2]/A[1]",
+      "width" : 193,
+      "height" : 43
+    }, {
+      "top" : 707,
+      "left" : 859,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[2]/DIV[1]/DIV[1]/A[1]",
+      "width" : 120,
+      "height" : 36
+    } ],
+    "fanIn" : 0,
+    "fanOut" : 0,
+    "id" : 7,
+    "failedEvents" : [ ],
+    "hasNearDuplicate" : false,
+    "distToNearestState" : -1.0,
+    "cluster" : -1,
+    "timeAdded" : 1793488158748,
+    "nearestState" : "state6"
+  }, {
+    "name" : "state1",
+    "url" : "http://localhost:4200/",
+    "candidateElements" : [ {
+      "top" : 356,
+      "left" : 1240,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/UL[1]/LI[4]/A[1]",
+      "width" : 112,
+      "height" : 64
+    }, {
+      "top" : 434,
+      "left" : 567,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[1]/DIV[1]/DIV[1]/P[2]/A[1]",
+      "width" : 193,
+      "height" : 43
+    } ],
+    "fanIn" : 0,
+    "fanOut" : 1,
+    "id" : 1,
+    "failedEvents" : [ ],
+    "hasNearDuplicate" : false,
+    "distToNearestState" : -1.0,
+    "cluster" : -1,
+    "timeAdded" : 1793488125032,
+    "nearestState" : "index"
+  }, {
+    "name" : "state4",
+    "url" : "http://localhost:4200/",
+    "candidateElements" : [ {
+      "top" : 439,
+      "left" : 590,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/BUTTON[1]",
+      "width" : 141,
+      "height" : 36
+    }, {
+      "top" : 528,
+      "left" : 575,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
+      "width" : 62,
+      "height" : 36
+    } ],
+    "fanIn" : 1,
+    "fanOut" : 1,
+    "id" : 4,
+    "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/UL[1]/LI[4]/A[1]" ],
+    "hasNearDuplicate" : false,
+    "distToNearestState" : -1.0,
+    "cluster" : -1,
+    "timeAdded" : 1793488144954,
+    "nearestState" : "state1"
+  } ],
+  "links" : [ {
+    "source" : 1,
+    "target" : 4,
+    "text" : "New Event",
+    "element" : "Element{node=[A: null], tag=A, text=New Event, attributes={href=, title=Create New Event}}",
+    "eventType" : "click"
+  }, {
+    "source" : 4,
+    "target" : 5,
+    "text" : "Add Participant",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Add Participant, attributes={class=btn btn-primary add-user, data-ember-action=, data-ember-action-874=874, type=button}}",
+    "eventType" : "click"
+  }, {
+    "source" : 5,
+    "target" : 6,
+    "text" : "Save",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Save, attributes={class=btn btn-success save-event, data-ember-action=, data-ember-action-875=875, type=submit}}",
+    "eventType" : "click"
+  } ]
+}

@@ -4,11 +4,13 @@ set -Eeuo pipefail
 # Testception - unified all-application runner
 # Supported: petclinic, dimeshift, splittypie, retroboard, phoenix, ecommerce
 #
-#   ./run-testception.sh <application> --full [--headless|--headed]
+#   ./run-testception.sh <application> --full [--reuse-crawl] [--headless|--headed]
 #   ./run-testception.sh <application> --coverage [--headless|--headed]
 #
 # --full: fresh crawl -> Recursive LLM -> Java generation -> Selenium4 bridge
 #         -> three coverage metrics when the app has a source-map profile.
+# --reuse-crawl: with --full, preserve and reuse the existing crawl-with-inputs
+#                artifact instead of deleting/running Crawljax again.
 # --coverage: reruns the existing Selenium4 suite only.
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -17,13 +19,14 @@ APP="${1:-}"
 step(){ echo; echo "============================================================"; echo " $1"; echo "============================================================"; }
 fail(){ echo; echo "ERROR: $1"; exit 1; }
 
-[[ -n "$APP" ]] || fail "Usage: ./run-testception.sh <application> (--full|--coverage) [--headless|--headed]"
+[[ -n "$APP" ]] || fail "Usage: ./run-testception.sh <application> (--full|--coverage) [--reuse-crawl] [--headless|--headed]"
 shift
 
 MODE=""
 HEADLESS="false"
 PROGRESS="false"
 FAST="false"
+REUSE_CRAWL="false"
 # TESTCEPTION_RUNTIME_UX_V7
 while [[ $# -gt 0 ]]; do
     case "$1" in
@@ -33,11 +36,15 @@ while [[ $# -gt 0 ]]; do
         --headed) HEADLESS="false" ;;
         --progress) PROGRESS="true" ;;
         --fast) FAST="true" ;;
+        --reuse-crawl) REUSE_CRAWL="true" ;;
         *) fail "Unknown option: $1" ;;
     esac
     shift
 done
 [[ -n "$MODE" ]] || fail "Execution mode is required: --full or --coverage"
+if [[ "$REUSE_CRAWL" == "true" && "$MODE" != "full" ]]; then
+    fail "--reuse-crawl can only be used together with --full."
+fi
 
 # TESTCEPTION_RUNTIME_UX_V7
 PIPELINE_STARTED_AT="$(date +%s)"
@@ -352,6 +359,30 @@ CRAWL_PARENT="$DANTE_DIR/applications/$APP/localhost"
 CRAWL_DIR="$CRAWL_PARENT/crawl-with-inputs"
 CRAWL_MINUTES="${TESTCEPTION_CRAWL_MINUTES:-10}"
 
+# Optional explicit ChromeDriver path.
+# This is useful on platforms where Selenium Manager cannot resolve a driver
+# automatically (for example, the tested Linux ARM64 + Chromium snap setup).
+# Keep the machine-specific path outside the repository:
+#   export TESTCEPTION_CHROMEDRIVER="$HOME/.local/bin/chromedriver"
+configure_explicit_chromedriver() {
+    local driver="${TESTCEPTION_CHROMEDRIVER:-}"
+
+    if [[ -z "$driver" ]]; then
+        return 0
+    fi
+
+    [[ -x "$driver" ]] || fail "TESTCEPTION_CHROMEDRIVER is not executable: $driver"
+
+    if [[ -n "${JAVA_TOOL_OPTIONS:-}" ]]; then
+        export JAVA_TOOL_OPTIONS="$JAVA_TOOL_OPTIONS -Dwebdriver.chrome.driver=$driver"
+    else
+        export JAVA_TOOL_OPTIONS="-Dwebdriver.chrome.driver=$driver"
+    fi
+
+    echo "ChromeDriver: explicit ($driver)"
+}
+
+
 bootstrap_selenium4_harness_if_needed() {
     [[ -d "$SUITE" ]] && return 0
     [[ "$MODE" == "full" ]] || fail "Selenium4 suite not found: $SUITE"
@@ -390,12 +421,39 @@ echo "Application: $APP"
 echo "Strategy   : $SUITE_STRATEGY"
 echo "Mode       : $MODE"
 echo "Headless   : $HEADLESS"
+configure_explicit_chromedriver
+if [[ "$MODE" == "full" ]]; then
+    echo "Crawl mode : $([[ "$REUSE_CRAWL" == "true" ]] && echo "reuse existing" || echo "fresh")"
+fi
 
 if [[ "$MODE" == "full" ]]; then
     step "Checking LLM configuration"
     [[ -n "${TESTCEPTION_LLM_MODEL:-}" ]] || fail "TESTCEPTION_LLM_MODEL is not set."
-    [[ -n "${OPENROUTER_API_KEY:-}" ]] || fail "OPENROUTER_API_KEY is not set."
-    echo "LLM model: $TESTCEPTION_LLM_MODEL"
+
+    if [[ "$TESTCEPTION_LLM_MODEL" == ollama/* ]]; then
+        export TESTCEPTION_LLM_API_BASE="${TESTCEPTION_LLM_API_BASE:-http://localhost:11434}"
+        export TESTCEPTION_LLM_THINKING="${TESTCEPTION_LLM_THINKING:-false}"
+
+        command -v ollama >/dev/null 2>&1 || fail "Ollama is not installed."
+        curl -fsS "${TESTCEPTION_LLM_API_BASE}/api/tags" >/dev/null 2>&1 || \
+            fail "Ollama is not reachable at ${TESTCEPTION_LLM_API_BASE}"
+
+        echo "LLM backend : Ollama (local)"
+        echo "LLM model   : $TESTCEPTION_LLM_MODEL"
+        echo "Ollama API  : $TESTCEPTION_LLM_API_BASE"
+        echo "Thinking    : $TESTCEPTION_LLM_THINKING"
+    else
+        [[ -n "${OPENROUTER_API_KEY:-}" ]] || fail "OPENROUTER_API_KEY is not set.
+
+Before running a remote model:
+  read -rsp \"OpenRouter API Key: \" OPENROUTER_API_KEY
+  echo
+  export OPENROUTER_API_KEY"
+
+        echo "LLM backend : remote"
+        echo "LLM model   : $TESTCEPTION_LLM_MODEL"
+        echo "API key     : configured"
+    fi
 
     step "Preparing Python RLM environment"
     [[ -f "$REQUIREMENTS" ]] || fail "requirements.txt not found: $REQUIREMENTS"
@@ -421,15 +479,55 @@ if [[ "$MODE" == "full" ]]; then
     cd "$DANTE_DIR"
     mvn -q -Dmaven.repo.local="$MAVEN_REPO" -DskipTests install
 
-    step "Cleaning previous Crawljax output"
-    rm -rf "$CRAWL_PARENT/crawl0" "$CRAWL_DIR"
     export TESTCEPTION_LOG_DIR="$LOG_DIR"
 
-    step "Running fresh Crawljax exploration"
-    cd "$DANTE_DIR"
-    ./run-crawling.sh "$APP" "$HEADLESS" "$CRAWL_MINUTES"
-    [[ -f "$CRAWL_DIR/result.json" ]] || fail "Fresh result.json not generated: $CRAWL_DIR/result.json"
-    [[ -d "$CRAWL_DIR/doms" ]] || fail "Fresh DOM directory not generated: $CRAWL_DIR/doms"
+    if [[ "$REUSE_CRAWL" == "true" ]]; then
+        step "Reusing existing Crawljax exploration"
+        [[ -f "$CRAWL_DIR/result.json" ]] || fail "--reuse-crawl requested but result.json is missing: $CRAWL_DIR/result.json"
+        [[ -d "$CRAWL_DIR/doms" ]] || fail "--reuse-crawl requested but DOM directory is missing: $CRAWL_DIR/doms"
+
+        REUSED_DOM_COUNT="$(find "$CRAWL_DIR/doms" -maxdepth 1 -type f -name '*.html' | wc -l | tr -d ' ')"
+        REUSED_RESULT_SHA256="$(sha256sum "$CRAWL_DIR/result.json" | awk '{print $1}')"
+        REUSED_CRAWL_SHA256="$(
+            cd "$CRAWL_DIR"
+            find result.json doms -type f -print0 \
+                | sort -z \
+                | xargs -0 sha256sum \
+                | sha256sum \
+                | awk '{print $1}'
+        )"
+
+        echo "Crawl directory      : $CRAWL_DIR"
+        echo "result.json SHA-256  : $REUSED_RESULT_SHA256"
+        echo "Crawl input SHA-256  : $REUSED_CRAWL_SHA256"
+        echo "DOM snapshots        : $REUSED_DOM_COUNT"
+        echo "Crawljax execution   : skipped"
+    else
+        step "Cleaning previous Crawljax output"
+        rm -rf "$CRAWL_PARENT/crawl0" "$CRAWL_DIR"
+
+        step "Running fresh Crawljax exploration"
+        cd "$DANTE_DIR"
+        ./run-crawling.sh "$APP" "$HEADLESS" "$CRAWL_MINUTES"
+        [[ -f "$CRAWL_DIR/result.json" ]] || fail "Fresh result.json not generated: $CRAWL_DIR/result.json"
+        [[ -d "$CRAWL_DIR/doms" ]] || fail "Fresh DOM directory not generated: $CRAWL_DIR/doms"
+
+        FRESH_DOM_COUNT="$(find "$CRAWL_DIR/doms" -maxdepth 1 -type f -name '*.html' | wc -l | tr -d ' ')"
+        FRESH_RESULT_SHA256="$(sha256sum "$CRAWL_DIR/result.json" | awk '{print $1}')"
+        FRESH_CRAWL_SHA256="$(
+            cd "$CRAWL_DIR"
+            find result.json doms -type f -print0 \
+                | sort -z \
+                | xargs -0 sha256sum \
+                | sha256sum \
+                | awk '{print $1}'
+        )"
+
+        echo "Crawl directory      : $CRAWL_DIR"
+        echo "result.json SHA-256  : $FRESH_RESULT_SHA256"
+        echo "Crawl input SHA-256  : $FRESH_CRAWL_SHA256"
+        echo "DOM snapshots        : $FRESH_DOM_COUNT"
+    fi
 
     step "Running Recursive LLM test generation"
     cd "$RLM_DIR"

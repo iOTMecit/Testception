@@ -1,0 +1,55 @@
+\begin{table*}[t]
+\centering
+\begin{threeparttable}
+\caption{Observed Testception execution and exploration diagnostics in
+selected completed runs. Skipped-step rates are execution-level symptoms,
+not validated, deduplicated failure episodes.}
+\label{tab:rq6-trace-diagnostics}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\textwidth}{
+  >{\raggedright\arraybackslash}p{1.35cm}
+  >{\centering\arraybackslash}p{0.9cm}
+  >{\centering\arraybackslash}p{1.35cm}
+  >{\centering\arraybackslash}p{1.45cm}
+  >{\centering\arraybackslash}p{1.35cm}
+  >{\centering\arraybackslash}p{1.15cm}
+  >{\centering\arraybackslash}p{1.4cm}
+  >{\centering\arraybackslash}p{1.45cm}
+  >{\centering\arraybackslash}X}
+\toprule
+\textbf{App.} &
+\textbf{Tests} &
+\textbf{Exec.} &
+\textbf{Total steps} &
+\textbf{Skipped} &
+\textbf{Skip (\%)} &
+\textbf{Graph gaps} &
+\textbf{Iteration limits} &
+\textbf{Injected edges} \\
+\midrule
+Dimeshift & 314 & 628/628 & -- & 7,895 & -- & 5 & 16 & 3 \\
+Phoenix & 107 & 214/214 & -- & 876 & -- & 1 & 7 & 2 \\
+Retroboard & 90 & 180/180 & -- & 1,188 & -- & 1 & 3 & 8 \\
+Splittypie & 200 & 400/400 & -- & 2,501 & -- & 4 & 8 & 0 \\
+Petclinic & -- & -- & -- & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}\scriptsize
+\item ``Exec.'' counts the two coverage passes for each generated test.
+``Total steps'' counts \texttt{STEP:} action-attempt records in the matched
+Selenium execution trace across DANTE and MODERN\_RAW; ``Skipped'' counts
+\texttt{STEP\_SKIPPED:} records in those same passes. ``Skip (\%)'' is
+100\,$\times$\,Skipped/Total steps. Neither a non-skipped action nor
+\texttt{PASSED} JUnit status proves the intended application transition.
+\item Graph-gap resumes, iteration-limit markers and recorded-edge injections
+are exploration diagnostics, not necessarily failures. Repeated per-test
+incidents and both measurement passes are \emph{not} independent episodes.
+\item The four existing skipped counts are verified from the selected
+\texttt{run.log} files; corresponding \texttt{STEP:} totals will be reported
+only after locating a matching execution log for each selected run.
+Petclinic will be added from one successful NOHISTORY reuse-crawl run.
+\end{tablenotes}
+\end{threeparttable}
+\end{table*}

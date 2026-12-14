@@ -1,0 +1,6 @@
+application,variant,exit_code,log_file,metrics_file,coverage_status
+dimeshift,prompt-testing-aware,0,experiments/RQ5/dimeshift-prompt-testing-aware.log,experiments/RQ5/dimeshift-prompt-testing-aware-llm-calls.jsonl,summary
+petclinic,prompt-testing-aware,0,experiments/RQ5/petclinic-prompt-testing-aware.log,experiments/RQ5/petclinic-prompt-testing-aware-llm-calls.jsonl,summary
+phoenix,prompt-testing-aware,0,experiments/RQ5/phoenix-prompt-testing-aware.log,experiments/RQ5/phoenix-prompt-testing-aware-llm-calls.jsonl,summary
+retroboard,prompt-testing-aware,0,experiments/RQ5/retroboard-prompt-testing-aware.log,experiments/RQ5/retroboard-prompt-testing-aware-llm-calls.jsonl,summary
+splittypie,prompt-testing-aware,0,experiments/RQ5/splittypie-prompt-testing-aware.log,experiments/RQ5/splittypie-prompt-testing-aware-llm-calls.jsonl,summary

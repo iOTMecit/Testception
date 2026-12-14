@@ -1,0 +1,27 @@
+{
+  "full_76_tests": {
+    "dante_percent": 38.6477,
+    "covered_chars": 45185,
+    "known_chars": 116915,
+    "generated_lines_selected": 3988,
+    "source_exclusion": "i18n:__tests__",
+    "source_matched_files": 50,
+    "alc_percent": 96.142558,
+    "alc_covered_lines": 2293,
+    "alc_known_lines": 2385
+  },
+  "pilot_2_tests": {
+    "dante_percent": 50.7921,
+    "covered_chars": 1610242,
+    "known_chars": 3170261,
+    "generated_lines_selected": 99761,
+    "source_exclusion": "",
+    "source_matched_files": 0,
+    "alc_percent": 93.710692,
+    "alc_covered_lines": 2235,
+    "alc_known_lines": 2385
+  },
+  "collector_same_sha256": true,
+  "suite_same_sha256": true,
+  "conclusion": "DANTE-compatible runs have non-identical source-map filtering and denominators; percent comparison invalid. Matched-profile recalculation is required."
+}

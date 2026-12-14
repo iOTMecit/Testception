@@ -1,0 +1,477 @@
+{
+  "metric": "source_map_mapped_application_line_coverage",
+  "primaryMetric": true,
+  "scriptUrl": "http://localhost:4000/assets/app.0.10.0.js",
+  "mappedSourceFiles": 77,
+  "mappedLines": 2385,
+  "coveredLines": 2235,
+  "coveragePercent": 93.710692,
+  "generatedApplicationKnownBytes": 112675,
+  "generatedApplicationCoveredBytes": 101868,
+  "generatedApplicationByteCoveragePercent": 90.408698,
+  "lineCoverageSemantics": "A mapped original line is covered when at least one generated source-map segment for that line intersects a covered V8 detailed range. The denominator contains application-owned original lines represented by known generated ranges.",
+  "files": [
+    {
+      "source": "app/app.jsx",
+      "mappedLines": 41,
+      "coveredLines": 41,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/components/DevTools.jsx",
+      "mappedLines": 9,
+      "coveredLines": 9,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/components/EditableLabel.jsx",
+      "mappedLines": 66,
+      "coveredLines": 38,
+      "coveragePercent": 57.575758
+    },
+    {
+      "source": "app/components/EditableLabel.scss?e0da",
+      "mappedLines": 2,
+      "coveredLines": 2,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/components/EnterInput.jsx",
+      "mappedLines": 40,
+      "coveredLines": 40,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/components/LanguagePicker.jsx",
+      "mappedLines": 45,
+      "coveredLines": 45,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/components/LanguagePicker.scss?2b8e",
+      "mappedLines": 2,
+      "coveredLines": 2,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/components/SessionTile.jsx",
+      "mappedLines": 43,
+      "coveredLines": 29,
+      "coveragePercent": 67.44186
+    },
+    {
+      "source": "app/components/images/github.png",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/components/images/logo.png",
+      "mappedLines": 1,
+      "coveredLines": 1,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/constants/icons.js",
+      "mappedLines": 20,
+      "coveredLines": 20,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/grids.css",
+      "mappedLines": 5,
+      "coveredLines": 5,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/grids.css?c5c0",
+      "mappedLines": 24,
+      "coveredLines": 24,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/i18n/Translate.jsx",
+      "mappedLines": 43,
+      "coveredLines": 43,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/i18n/ar.js",
+      "mappedLines": 47,
+      "coveredLines": 47,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/i18n/en.js",
+      "mappedLines": 48,
+      "coveredLines": 48,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/i18n/es.js",
+      "mappedLines": 48,
+      "coveredLines": 48,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/i18n/fr.js",
+      "mappedLines": 48,
+      "coveredLines": 48,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/i18n/hu.js",
+      "mappedLines": 48,
+      "coveredLines": 48,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/i18n/languages.json",
+      "mappedLines": 8,
+      "coveredLines": 8,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/i18n/nl.js",
+      "mappedLines": 48,
+      "coveredLines": 48,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/i18n/pl.js",
+      "mappedLines": 48,
+      "coveredLines": 48,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/i18n/pt-br.js",
+      "mappedLines": 48,
+      "coveredLines": 48,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/i18n/ru.js",
+      "mappedLines": 47,
+      "coveredLines": 47,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/i18n/zh-cn.js",
+      "mappedLines": 47,
+      "coveredLines": 47,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/i18n/zh-tw.js",
+      "mappedLines": 47,
+      "coveredLines": 47,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/index.jsx",
+      "mappedLines": 19,
+      "coveredLines": 19,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/middlewares/socketio.js",
+      "mappedLines": 33,
+      "coveredLines": 30,
+      "coveragePercent": 90.909091
+    },
+    {
+      "source": "app/modules/app/header/components/OpenDrawerButton.jsx",
+      "mappedLines": 27,
+      "coveredLines": 27,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/app/header/index.jsx",
+      "mappedLines": 40,
+      "coveredLines": 40,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/app/header/index.scss?ded7",
+      "mappedLines": 2,
+      "coveredLines": 2,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/app/header/invite/index.jsx",
+      "mappedLines": 79,
+      "coveredLines": 79,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/app/header/invite/selectors.js",
+      "mappedLines": 2,
+      "coveredLines": 2,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/app/header/invite/state.js",
+      "mappedLines": 25,
+      "coveredLines": 25,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/app/header/state.js",
+      "mappedLines": 5,
+      "coveredLines": 5,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/app/index.jsx",
+      "mappedLines": 54,
+      "coveredLines": 54,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/app/index.scss?63eb",
+      "mappedLines": 2,
+      "coveredLines": 2,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/app/state.js",
+      "mappedLines": 5,
+      "coveredLines": 5,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/board/index.jsx",
+      "mappedLines": 25,
+      "coveredLines": 25,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/board/posts/components/Post.jsx",
+      "mappedLines": 86,
+      "coveredLines": 81,
+      "coveragePercent": 94.186047
+    },
+    {
+      "source": "app/modules/board/posts/components/Post.scss?9790",
+      "mappedLines": 2,
+      "coveredLines": 2,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/board/posts/components/PostAdd.jsx",
+      "mappedLines": 19,
+      "coveredLines": 19,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/board/posts/components/PostBoard.jsx",
+      "mappedLines": 96,
+      "coveredLines": 96,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/board/posts/components/PostBoard.scss?8679",
+      "mappedLines": 2,
+      "coveredLines": 2,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/board/posts/components/PostColumn.jsx",
+      "mappedLines": 48,
+      "coveredLines": 48,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/board/posts/components/SessionName.jsx",
+      "mappedLines": 76,
+      "coveredLines": 53,
+      "coveragePercent": 69.736842
+    },
+    {
+      "source": "app/modules/board/posts/components/SessionName.scss?6a5e",
+      "mappedLines": 2,
+      "coveredLines": 2,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/board/posts/components/SummaryBoard.jsx",
+      "mappedLines": 79,
+      "coveredLines": 40,
+      "coveragePercent": 50.632911
+    },
+    {
+      "source": "app/modules/board/posts/components/SummaryBoard.scss?9c81",
+      "mappedLines": 2,
+      "coveredLines": 2,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/board/posts/index.jsx",
+      "mappedLines": 22,
+      "coveredLines": 22,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/board/posts/sagas.js",
+      "mappedLines": 19,
+      "coveredLines": 15,
+      "coveragePercent": 78.947368
+    },
+    {
+      "source": "app/modules/board/posts/selectors.js",
+      "mappedLines": 12,
+      "coveredLines": 12,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/board/posts/state.js",
+      "mappedLines": 68,
+      "coveredLines": 52,
+      "coveragePercent": 76.470588
+    },
+    {
+      "source": "app/modules/board/session/sagas.js",
+      "mappedLines": 63,
+      "coveredLines": 59,
+      "coveragePercent": 93.650794
+    },
+    {
+      "source": "app/modules/board/session/selectors.js",
+      "mappedLines": 8,
+      "coveredLines": 8,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/board/session/state.js",
+      "mappedLines": 52,
+      "coveredLines": 52,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/board/state.js",
+      "mappedLines": 7,
+      "coveredLines": 7,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/configuration/components/Clients.jsx",
+      "mappedLines": 33,
+      "coveredLines": 33,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/configuration/components/ForkMe.jsx",
+      "mappedLines": 12,
+      "coveredLines": 12,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/configuration/components/LeaveButton.jsx",
+      "mappedLines": 28,
+      "coveredLines": 28,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/configuration/components/SummaryModeSwitch.jsx",
+      "mappedLines": 30,
+      "coveredLines": 30,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/configuration/index.jsx",
+      "mappedLines": 33,
+      "coveredLines": 33,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/configuration/selectors.js",
+      "mappedLines": 7,
+      "coveredLines": 7,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/configuration/state.js",
+      "mappedLines": 38,
+      "coveredLines": 38,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/home/index.jsx",
+      "mappedLines": 109,
+      "coveredLines": 98,
+      "coveragePercent": 89.908257
+    },
+    {
+      "source": "app/modules/home/index.scss?7dc6",
+      "mappedLines": 2,
+      "coveredLines": 2,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/routing/sagas.js",
+      "mappedLines": 9,
+      "coveredLines": 9,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/routing/selectors.js",
+      "mappedLines": 3,
+      "coveredLines": 3,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/sagas.js",
+      "mappedLines": 23,
+      "coveredLines": 23,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/state.js",
+      "mappedLines": 16,
+      "coveredLines": 16,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/user/components/LogoutButton.jsx",
+      "mappedLines": 29,
+      "coveredLines": 29,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/user/index.jsx",
+      "mappedLines": 43,
+      "coveredLines": 43,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/user/index.scss?c2ee",
+      "mappedLines": 2,
+      "coveredLines": 2,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/user/sagas.js",
+      "mappedLines": 25,
+      "coveredLines": 22,
+      "coveragePercent": 88.0
+    },
+    {
+      "source": "app/modules/user/selectors.js",
+      "mappedLines": 7,
+      "coveredLines": 7,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/modules/user/state.js",
+      "mappedLines": 33,
+      "coveredLines": 33,
+      "coveragePercent": 100.0
+    },
+    {
+      "source": "app/store/configureStore.js",
+      "mappedLines": 48,
+      "coveredLines": 48,
+      "coveragePercent": 100.0
+    }
+  ]
+}

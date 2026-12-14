@@ -1,110 +1,92 @@
-# Secrets
+# ============================================================
+# Testception - Git Ignore Rules
+# ============================================================
+
+# ------------------------------------------------------------
+# Secrets and credentials
+# ------------------------------------------------------------
 .env
+.env.*
+!.env.example
 *.key
 *.pem
 
-# Python
+# ------------------------------------------------------------
+# Python virtual environments and cache
+# ------------------------------------------------------------
 __pycache__/
 *.py[cod]
+
 .venv/
 venv/
+rlm_env/
+**/rlm_env/
 **/.venv-selenium4/
 
-# Maven / Java
+# ------------------------------------------------------------
+# Maven / Java build artifacts
+# ------------------------------------------------------------
 **/target/
 *.class
-
-# Experiment outputs
-coverage-results/
-logs/
-**/coverage-run-logs/
-**/coverage-reports/
-**/all-coverage-reports/
 
 # Local Maven repositories
 .m2-selenium4/
 
-# Node
+# ------------------------------------------------------------
+# Node dependencies
+# ------------------------------------------------------------
 node_modules/
 
-# IDE
+# ------------------------------------------------------------
+# IDE / OS files
+# ------------------------------------------------------------
 .idea/
 .vscode/
 *.iml
-
-# OS
 .DS_Store
 Thumbs.db
 
-# Runtime
-*.log
-*.pid
-chromedriver.log
-
-# ============================================================
-# Testception generated/runtime artifacts
-# ============================================================
-
-# Crawljax runtime outputs
-dante/applications/*/localhost/crawl-with-inputs/crawl0/
-dante/applications/*/localhost/crawl0/
-dante/applications/*/localhost/crawl-with-inputs/screenshots/
-dante/applications/*/localhost/crawl-with-inputs/doms/
-dante/applications/*/localhost/crawl-with-inputs/states/
-dante/applications/*/localhost/crawl-with-inputs/css/
-dante/applications/*/localhost/crawl-with-inputs/src/
-
-# Generated coverage/network artifacts
-**/crawljax-coverage-reports/
-**/network-logs/
-**/coverage-reports/
-**/all-coverage-reports/
-
-# Downloaded JS resources used during coverage runs
-**/src/main/resources/scripts/
-
-# Generated Selenium action traces
-dante/applications/*/selenium-actions-*.txt
-
-# Local Selenium4 backups / smoke-test copies
-dante/applications/* resources used during coverage runs
-**/src/main/resources/scripts/
-
-# Generated Selenium action traces/testsuite-*-selenium4.cdp-smoke-ok-*/
-
-# Runtime output
-coverage-results/
-logs/
-
 # ------------------------------------------------------------
-# Local development artifacts
+# Temporary development files
 # ------------------------------------------------------------
 *.bak
 *.bak-*
 *~
+*.pid
 
-# Python cache
-__pycache__/
-*.py[cod]
-
-# Runtime logs
-logs/
-*.log
-
-# Local raw coverage output
-coverage-results/
-
-# Temporary inspection files
 output.txt
 2.txt
-
-# OS / IDE
-.DS_Store
-.idea/
-.vscode/
-
-# Intermediate source snapshots
 *.before-*
 
-# Large raw experiment coverage traces
-experiments/**/coverage/**/test-raw-ranges.json
+# ============================================================
+# IMPORTANT: RESEARCH REPRODUCIBILITY
+# ============================================================
+#
+# DO NOT IGNORE THE FOLLOWING:
+#
+# dante/applications/*/localhost/crawl-with-inputs/
+# dante/applications/*/localhost/crawl0/
+#
+# experiments/
+# coverage-results/
+# logs/
+#
+# **/coverage-run-logs/
+# **/coverage-reports/
+# **/all-coverage-reports/
+# **/crawljax-coverage-reports/
+#
+# Generated Java test suites
+# Selenium execution logs
+# CDP execution-range JSON files
+# Experiment manifests
+# Source maps
+# Crawl DOM snapshots
+# Crawljax state information
+#
+# These files are required for reproducibility
+# and independent evaluation of Testception.
+#
+# ============================================================
+
+.gitignore.backup

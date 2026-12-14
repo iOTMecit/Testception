@@ -1,0 +1,6 @@
+application=petclinic
+model=openrouter/openai/gpt-4o-mini
+history=NOHISTORY
+flags=--full --reuse-crawl --fast --progress --headless
+crawl_sha256=d26dfdb4ac57148b90d024e5a50a749adb3082195cebc3037b7caf30b1e4ff24
+time=2026-11-17T09:42:10+03:00

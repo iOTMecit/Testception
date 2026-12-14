@@ -1,0 +1,16 @@
+variant=temp08-RETRY
+started_at=2026-11-11T17:45:11+03:00
+apps=dimeshift petclinic phoenix retroboard splittypie
+llm_model=openrouter/openai/gpt-4o-mini
+history_mode=NOHISTORY
+reuse_crawl=1
+fast=true
+headless=1
+worker_sha256=732f903a822b90e7a43dcf7d7ad05c6af987239a36b9a02ee89a4b918b79a8bf
+mentor_sha256=91038c4e3b737cea93e352b2522be48228bd42b986ea18faca0281bc9ef5c2fa
+temperature_source_lines:
+987:            "temperature": 0.8,
+git_commit=90da17b28d3a12c0806a80d4e692f391afce0243
+NOTE: Prompt and temperature were set manually BEFORE running this script.
+NOTE: This script never edits source code.
+NOTE: Backend/app state resets are the user's existing test-environment responsibility.

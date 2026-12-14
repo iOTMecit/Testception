@@ -1,0 +1,11 @@
+worker_base=20261103-124520
+mentor_base=20261103-124521
+apps=dimeshift petclinic phoenix retroboard splittypie
+modes=NOHISTORY LOCAL GLOBAL
+model=openrouter/openai/gpt-4o-mini
+crawl_minutes=10
+worker_max_tokens=2200
+state_iterations=20
+max_depth=0
+history_policy=adaptive_token_budget
+crawler_path_policy=current_repo_dante_root

@@ -1,0 +1,123 @@
+{
+  "status": "PASS",
+  "method": "independent stdlib VLQ decoder + bisect interval attribution",
+  "source_js_sha256": "033c8b6a30e4f24d969ea2c5afd9129406f5c71386c5715d6388e5472f39c92e",
+  "source_map_sha256": "b18efbc03168a823792665e3be4384ce71f00ec17ae0173426125ef495ec2073",
+  "script_url": "http://localhost:4000/assets/app.0.10.0.js",
+  "source_map_version": 3,
+  "script_codepoints": 3170747,
+  "script_utf16_units": 3170747,
+  "utf16_offset_warning": false,
+  "mapped_generated_segments": 9771,
+  "parsed_generated_segments": 97662,
+  "expected": {
+    "mappedSourceFiles": 77,
+    "mappedLines": 2385,
+    "coveredLines": 1955
+  },
+  "independently_computed": {
+    "mappedSourceFiles": 77,
+    "mappedLines": 2385,
+    "coveredLines": 1955
+  },
+  "files_mismatch": [],
+  "samples": [
+    {
+      "source": "app/modules/app/header/components/OpenDrawerButton.jsx",
+      "original_line": 6,
+      "covered": true,
+      "source_text": "import noop from 'lodash/noop';"
+    },
+    {
+      "source": "app/modules/board/posts/components/PostBoard.jsx",
+      "original_line": 45,
+      "covered": false,
+      "source_text": "          type={postType.type}"
+    },
+    {
+      "source": "app/modules/board/posts/components/PostBoard.jsx",
+      "original_line": 33,
+      "covered": false,
+      "source_text": "    this.renderColumn = this.renderColumn.bind(this);"
+    },
+    {
+      "source": "app/store/configureStore.js",
+      "original_line": 4,
+      "covered": true,
+      "source_text": "import { compose, createStore, applyMiddleware } from 'redux';"
+    },
+    {
+      "source": "app/modules/state.js",
+      "original_line": 9,
+      "covered": true,
+      "source_text": "export const INITIALISE = 'retrospected/initialise';"
+    },
+    {
+      "source": "app/i18n/zh-tw.js",
+      "original_line": 11,
+      "covered": true,
+      "source_text": "  Main: {"
+    },
+    {
+      "source": "app/i18n/pl.js",
+      "original_line": 50,
+      "covered": true,
+      "source_text": "    noPosts: 'Nie ma wpisów do wyświetlenia'"
+    },
+    {
+      "source": "app/i18n/Translate.jsx",
+      "original_line": 5,
+      "covered": true,
+      "source_text": "import { connect } from 'react-redux';"
+    },
+    {
+      "source": "app/modules/board/posts/components/PostBoard.jsx",
+      "original_line": 51,
+      "covered": false,
+      "source_text": "          onUnlike={this.props.unlike}"
+    },
+    {
+      "source": "app/modules/configuration/components/Clients.jsx",
+      "original_line": 19,
+      "covered": false,
+      "source_text": "    key={client}"
+    },
+    {
+      "source": "app/modules/board/posts/components/PostColumn.jsx",
+      "original_line": 55,
+      "covered": true,
+      "source_text": "  onLike: noop,"
+    },
+    {
+      "source": "app/components/SessionTile.jsx",
+      "original_line": 39,
+      "covered": true,
+      "source_text": "  session: PropTypes.object.isRequired,"
+    },
+    {
+      "source": "app/modules/board/posts/components/SummaryBoard.jsx",
+      "original_line": 36,
+      "covered": false,
+      "source_text": "        <CardText>"
+    },
+    {
+      "source": "app/modules/board/posts/components/Post.jsx",
+      "original_line": 26,
+      "covered": false,
+      "source_text": "        className={ style.deleteButton }"
+    },
+    {
+      "source": "app/modules/board/posts/components/PostBoard.jsx",
+      "original_line": 77,
+      "covered": false,
+      "source_text": "    return ("
+    },
+    {
+      "source": "app/modules/board/posts/state.js",
+      "original_line": 27,
+      "covered": false,
+      "source_text": "  case EDIT_POST:"
+    }
+  ],
+  "limitation": "Checks attribution against supplied source map; does not validate that the map accurately represents original source and does not validate runtime behavior."
+}

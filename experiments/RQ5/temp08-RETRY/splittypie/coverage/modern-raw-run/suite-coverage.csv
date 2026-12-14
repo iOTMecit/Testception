@@ -1,0 +1,4 @@
+url,known_bytes,covered_bytes,coverage_percent
+"http://localhost:4200/assets/splittypie.js",272515,103049,37.814065
+"http://localhost:4200/assets/vendor.js",4479883,2450786,54.706473
+"http://localhost:4200/ember-cli-live-reload.js",335,311,92.835821

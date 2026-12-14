@@ -1,170 +1,114 @@
 {
   "nodes" : [ {
-    "name" : "state93",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7",
+    "name" : "state31",
+    "url" : "http://localhost:4200/-P682_L6dP7eRTfpG9ez",
     "candidateElements" : [ {
-      "top" : 112,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]",
-      "width" : 1344,
-      "height" : 52
+      "top" : 80,
+      "left" : 894,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/A[1]",
+      "width" : 90,
+      "height" : 43
     }, {
-      "top" : 164,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]",
-      "width" : 1344,
-      "height" : 52
+      "top" : 95,
+      "left" : 815,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/BUTTON[1]",
+      "width" : 191,
+      "height" : 43
     }, {
-      "top" : 216,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
-      "width" : 1344,
+      "top" : 80,
+      "left" : 198,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]",
+      "width" : 178,
       "height" : 52
     }, {
       "top" : 80,
-      "left" : 1254,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/A[1]",
-      "width" : 91,
+      "left" : 782,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/BUTTON[1]",
+      "width" : 108,
       "height" : 43
     }, {
-      "top" : 131,
-      "left" : 575,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/UL[1]/LI[1]/A[1]",
-      "width" : 94,
-      "height" : 44
+      "top" : 366,
+      "left" : 315,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[4]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[3]/BUTTON[1]",
+      "width" : 148,
+      "height" : 36
     }, {
-      "top" : 131,
-      "left" : 668,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/UL[1]/LI[2]/A[1]",
-      "width" : 126,
-      "height" : 44
+      "top" : 366,
+      "left" : 825,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[4]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[3]/BUTTON[2]",
+      "width" : 58,
+      "height" : 36
     }, {
-      "top" : 1004,
-      "left" : 1844,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[4]/A[1]",
+      "top" : 252,
+      "left" : 315,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[4]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]",
+      "width" : 568,
+      "height" : 68
+    }, {
+      "top" : 262,
+      "left" : 325,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[4]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]",
+      "width" : 494,
+      "height" : 48
+    }, {
+      "top" : 274,
+      "left" : 819,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[4]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[2]",
+      "width" : 54,
+      "height" : 24
+    } ],
+    "fanIn" : 1,
+    "fanOut" : 1,
+    "id" : 31,
+    "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/BUTTON[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/BUTTON[1]" ],
+    "hasNearDuplicate" : false,
+    "distToNearestState" : -1.0,
+    "cluster" : -1,
+    "timeAdded" : 1794374724418,
+    "nearestState" : "state30"
+  }, {
+    "name" : "state30",
+    "url" : "http://localhost:4200/-P682_L6dP7eRTfpG9ez",
+    "candidateElements" : [ {
+      "top" : 80,
+      "left" : 894,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/A[1]",
+      "width" : 90,
+      "height" : 43
+    }, {
+      "top" : 604,
+      "left" : 1123,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[4]/A[1]",
       "width" : 56,
       "height" : 56
     }, {
-      "top" : 10,
-      "left" : 1119,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/BUTTON[1]",
-      "width" : 240,
+      "top" : 95,
+      "left" : 808,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/BUTTON[1]",
+      "width" : 191,
       "height" : 43
     }, {
       "top" : 80,
-      "left" : 559,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]",
-      "width" : 159,
+      "left" : 198,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]",
+      "width" : 178,
       "height" : 52
     }, {
       "top" : 80,
-      "left" : 1143,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/BUTTON[1]",
+      "left" : 782,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/BUTTON[1]",
       "width" : 108,
       "height" : 43
     } ],
-    "fanIn" : 0,
-    "fanOut" : 2,
-    "id" : 93,
-    "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]" ],
-    "hasNearDuplicate" : false,
-    "distToNearestState" : -1.0,
-    "cluster" : -1,
-    "timeAdded" : 1791054576181,
-    "nearestState" : "state92"
-  }, {
-    "name" : "state92",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7",
-    "candidateElements" : [ ],
-    "fanIn" : 1,
-    "fanOut" : 0,
-    "id" : 92,
-    "failedEvents" : [ ],
-    "hasNearDuplicate" : false,
-    "distToNearestState" : -1.0,
-    "cluster" : -1,
-    "timeAdded" : 1791054570592,
-    "nearestState" : "state91"
-  }, {
-    "name" : "state91",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7/edit",
-    "candidateElements" : [ {
-      "top" : 201,
-      "left" : -1333,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]",
-      "width" : 1334,
-      "height" : 52
-    }, {
-      "top" : 253,
-      "left" : -1333,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]",
-      "width" : 1334,
-      "height" : 52
-    }, {
-      "top" : 305,
-      "left" : -1333,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
-      "width" : 1334,
-      "height" : 52
-    }, {
-      "top" : 1048,
-      "left" : 567,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
-      "width" : 62,
-      "height" : 36
-    } ],
     "fanIn" : 1,
     "fanOut" : 1,
-    "id" : 91,
-    "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]" ],
+    "id" : 30,
+    "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/A[1]" ],
     "hasNearDuplicate" : false,
     "distToNearestState" : -1.0,
     "cluster" : -1,
-    "timeAdded" : 1791054557676,
-    "nearestState" : "state90"
-  }, {
-    "name" : "state90",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7/edit",
-    "candidateElements" : [ {
-      "top" : 149,
-      "left" : -1333,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]",
-      "width" : 1334,
-      "height" : 52
-    }, {
-      "top" : 201,
-      "left" : -1333,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]",
-      "width" : 1334,
-      "height" : 52
-    }, {
-      "top" : 253,
-      "left" : -1333,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
-      "width" : 1334,
-      "height" : 52
-    }, {
-      "top" : 907,
-      "left" : 582,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/BUTTON[1]",
-      "width" : 141,
-      "height" : 36
-    }, {
-      "top" : 996,
-      "left" : 567,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
-      "width" : 62,
-      "height" : 36
-    } ],
-    "fanIn" : 2,
-    "fanOut" : 1,
-    "id" : 90,
-    "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]" ],
-    "hasNearDuplicate" : false,
-    "distToNearestState" : -1.0,
-    "cluster" : -1,
-    "timeAdded" : 1791054541534,
-    "nearestState" : "state84"
+    "timeAdded" : 1794374716021,
+    "nearestState" : "state29"
   }, {
     "name" : "state6",
     "url" : "http://localhost:4200/new",
@@ -176,16 +120,16 @@
     "hasNearDuplicate" : false,
     "distToNearestState" : -1.0,
     "cluster" : -1,
-    "timeAdded" : 1791054125209,
+    "timeAdded" : 1794374527051,
     "nearestState" : "state5"
   }, {
     "name" : "state5",
     "url" : "http://localhost:4200/new",
     "candidateElements" : [ {
       "top" : 580,
-      "left" : 575,
+      "left" : 214,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
-      "width" : 62,
+      "width" : 64,
       "height" : 36
     } ],
     "fanIn" : 1,
@@ -195,28 +139,28 @@
     "hasNearDuplicate" : false,
     "distToNearestState" : -1.0,
     "cluster" : -1,
-    "timeAdded" : 1791054122480,
+    "timeAdded" : 1794374520504,
     "nearestState" : "state4"
   }, {
     "name" : "state7",
     "url" : "http://localhost:4200/",
     "candidateElements" : [ {
-      "top" : 493,
-      "left" : 1240,
+      "top" : 978,
+      "left" : 886,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/UL[1]/LI[5]/A[1]",
-      "width" : 112,
+      "width" : 113,
       "height" : 64
     }, {
       "top" : 434,
-      "left" : 567,
+      "left" : 214,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[1]/DIV[1]/DIV[1]/P[2]/A[1]",
-      "width" : 193,
+      "width" : 192,
       "height" : 43
     }, {
       "top" : 707,
-      "left" : 859,
+      "left" : 506,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[2]/DIV[1]/DIV[1]/A[1]",
-      "width" : 120,
+      "width" : 121,
       "height" : 36
     } ],
     "fanIn" : 0,
@@ -226,22 +170,22 @@
     "hasNearDuplicate" : false,
     "distToNearestState" : -1.0,
     "cluster" : -1,
-    "timeAdded" : 1791054132955,
+    "timeAdded" : 1794374537260,
     "nearestState" : "state6"
   }, {
     "name" : "state1",
     "url" : "http://localhost:4200/",
     "candidateElements" : [ {
-      "top" : 356,
-      "left" : 1240,
+      "top" : 841,
+      "left" : 886,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/UL[1]/LI[4]/A[1]",
-      "width" : 112,
+      "width" : 113,
       "height" : 64
     }, {
       "top" : 434,
-      "left" : 567,
+      "left" : 214,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[1]/DIV[1]/DIV[1]/P[2]/A[1]",
-      "width" : 193,
+      "width" : 192,
       "height" : 43
     } ],
     "fanIn" : 0,
@@ -251,22 +195,22 @@
     "hasNearDuplicate" : false,
     "distToNearestState" : -1.0,
     "cluster" : -1,
-    "timeAdded" : 1791054100350,
+    "timeAdded" : 1794374487931,
     "nearestState" : "index"
   }, {
     "name" : "state4",
     "url" : "http://localhost:4200/",
     "candidateElements" : [ {
       "top" : 439,
-      "left" : 590,
+      "left" : 229,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/BUTTON[1]",
-      "width" : 141,
+      "width" : 142,
       "height" : 36
     }, {
       "top" : 528,
-      "left" : 575,
+      "left" : 214,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
-      "width" : 62,
+      "width" : 64,
       "height" : 36
     } ],
     "fanIn" : 1,
@@ -276,16 +220,16 @@
     "hasNearDuplicate" : false,
     "distToNearestState" : -1.0,
     "cluster" : -1,
-    "timeAdded" : 1791054119801,
+    "timeAdded" : 1794374513879,
     "nearestState" : "state1"
   }, {
     "name" : "state13",
     "url" : "http://localhost:4200/new",
     "candidateElements" : [ {
       "top" : 580,
-      "left" : 575,
+      "left" : 214,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
-      "width" : 62,
+      "width" : 64,
       "height" : 36
     } ],
     "fanIn" : 1,
@@ -295,22 +239,41 @@
     "hasNearDuplicate" : false,
     "distToNearestState" : -1.0,
     "cluster" : -1,
-    "timeAdded" : 1791054167020,
+    "timeAdded" : 1794374587657,
     "nearestState" : "state12"
+  }, {
+    "name" : "state35",
+    "url" : "http://localhost:4200/-P682_L6dP7eRTfpG9ez/edit",
+    "candidateElements" : [ {
+      "top" : 736,
+      "left" : 214,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
+      "width" : 64,
+      "height" : 36
+    } ],
+    "fanIn" : 1,
+    "fanOut" : 1,
+    "id" : 35,
+    "failedEvents" : [ ],
+    "hasNearDuplicate" : false,
+    "distToNearestState" : -1.0,
+    "cluster" : -1,
+    "timeAdded" : 1794374757368,
+    "nearestState" : "state34"
   }, {
     "name" : "state12",
     "url" : "http://localhost:4200/new",
     "candidateElements" : [ {
       "top" : 439,
-      "left" : 590,
+      "left" : 229,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/BUTTON[1]",
-      "width" : 141,
+      "width" : 142,
       "height" : 36
     }, {
       "top" : 528,
-      "left" : 575,
+      "left" : 214,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
-      "width" : 62,
+      "width" : 64,
       "height" : 36
     } ],
     "fanIn" : 2,
@@ -320,71 +283,363 @@
     "hasNearDuplicate" : false,
     "distToNearestState" : -1.0,
     "cluster" : -1,
-    "timeAdded" : 1791054164403,
+    "timeAdded" : 1794374581157,
     "nearestState" : "state7"
   }, {
-    "name" : "state99",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7/edit",
+    "name" : "state34",
+    "url" : "http://localhost:4200/-P682_L6dP7eRTfpG9ez/edit",
     "candidateElements" : [ {
-      "top" : 201,
-      "left" : -1333,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]",
-      "width" : 1334,
-      "height" : 52
-    }, {
-      "top" : 253,
-      "left" : -1333,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]",
-      "width" : 1334,
-      "height" : 52
-    }, {
-      "top" : 305,
-      "left" : -1333,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
-      "width" : 1334,
-      "height" : 52
-    }, {
-      "top" : 959,
-      "left" : 582,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/BUTTON[1]",
-      "width" : 141,
+      "top" : 595,
+      "left" : 229,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/BUTTON[1]",
+      "width" : 142,
       "height" : 36
     }, {
-      "top" : 1048,
-      "left" : 567,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
-      "width" : 62,
+      "top" : 684,
+      "left" : 214,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
+      "width" : 64,
       "height" : 36
     } ],
-    "fanIn" : 2,
+    "fanIn" : 1,
     "fanOut" : 1,
-    "id" : 99,
-    "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]" ],
+    "id" : 34,
+    "failedEvents" : [ ],
     "hasNearDuplicate" : false,
     "distToNearestState" : -1.0,
     "cluster" : -1,
-    "timeAdded" : 1791054605511,
-    "nearestState" : "state93"
+    "timeAdded" : 1794374750202,
+    "nearestState" : "state33"
+  }, {
+    "name" : "state33",
+    "url" : "http://localhost:4200/-P682_L6dP7eRTfpG9ez/transactions",
+    "candidateElements" : [ {
+      "top" : 80,
+      "left" : 901,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/A[1]",
+      "width" : 90,
+      "height" : 43
+    }, {
+      "top" : 519,
+      "left" : 1138,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[4]/A[1]",
+      "width" : 56,
+      "height" : 56
+    }, {
+      "top" : 10,
+      "left" : 815,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/BUTTON[1]",
+      "width" : 191,
+      "height" : 43
+    }, {
+      "top" : 80,
+      "left" : 206,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]",
+      "width" : 178,
+      "height" : 52
+    }, {
+      "top" : 80,
+      "left" : 790,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/BUTTON[1]",
+      "width" : 108,
+      "height" : 43
+    }, {
+      "top" : 237,
+      "left" : 226,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/DIV[1]/DIV[3]",
+      "width" : 762,
+      "height" : 68
+    }, {
+      "top" : 253,
+      "left" : 236,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/DIV[1]/DIV[3]/DIV[1]",
+      "width" : 20,
+      "height" : 36
+    }, {
+      "top" : 253,
+      "left" : 236,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/DIV[1]/DIV[3]/DIV[1]/DIV[1]",
+      "width" : 20,
+      "height" : 18
+    }, {
+      "top" : 272,
+      "left" : 236,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/DIV[1]/DIV[3]/DIV[1]/DIV[2]",
+      "width" : 20,
+      "height" : 18
+    }, {
+      "top" : 247,
+      "left" : 256,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/DIV[1]/DIV[3]/DIV[2]",
+      "width" : 652,
+      "height" : 48
+    }, {
+      "top" : 259,
+      "left" : 908,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/DIV[1]/DIV[3]/DIV[3]",
+      "width" : 70,
+      "height" : 24
+    } ],
+    "fanIn" : 1,
+    "fanOut" : 1,
+    "id" : 33,
+    "failedEvents" : [ ],
+    "hasNearDuplicate" : false,
+    "distToNearestState" : -1.0,
+    "cluster" : -1,
+    "timeAdded" : 1794374742291,
+    "nearestState" : "state32"
+  }, {
+    "name" : "state32",
+    "url" : "http://localhost:4200/-P682_L6dP7eRTfpG9ez/transactions/new?amount=20&date=2026-11-12&name=shopping",
+    "candidateElements" : [ {
+      "top" : 579,
+      "left" : 214,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
+      "width" : 64,
+      "height" : 36
+    }, {
+      "top" : 579,
+      "left" : 296,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[2]",
+      "width" : 82,
+      "height" : 36
+    }, {
+      "top" : 501,
+      "left" : 229,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[5]/DIV[1]/LABEL[1]/INPUT[1]",
+      "width" : 23,
+      "height" : 16
+    }, {
+      "top" : 501,
+      "left" : 288,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[5]/DIV[1]/LABEL[2]/INPUT[1]",
+      "width" : 23,
+      "height" : 16
+    }, {
+      "top" : 501,
+      "left" : 346,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[5]/DIV[1]/LABEL[3]/INPUT[1]",
+      "width" : 23,
+      "height" : 16
+    }, {
+      "top" : 501,
+      "left" : 436,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[5]/DIV[1]/LABEL[4]/INPUT[1]",
+      "width" : 23,
+      "height" : 16
+    }, {
+      "top" : 501,
+      "left" : 522,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[5]/DIV[1]/LABEL[5]/INPUT[1]",
+      "width" : 23,
+      "height" : 16
+    } ],
+    "fanIn" : 1,
+    "fanOut" : 1,
+    "id" : 32,
+    "failedEvents" : [ ],
+    "hasNearDuplicate" : false,
+    "distToNearestState" : -1.0,
+    "cluster" : -1,
+    "timeAdded" : 1794374738164,
+    "nearestState" : "state31"
+  }, {
+    "name" : "state39",
+    "url" : "http://localhost:4200/-P682_L6dP7eRTfpG9ez/transactions",
+    "candidateElements" : [ {
+      "top" : 80,
+      "left" : 901,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/A[1]",
+      "width" : 90,
+      "height" : 43
+    }, {
+      "top" : 519,
+      "left" : 1138,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[4]/A[1]",
+      "width" : 56,
+      "height" : 56
+    }, {
+      "top" : 10,
+      "left" : 815,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/BUTTON[1]",
+      "width" : 191,
+      "height" : 43
+    }, {
+      "top" : 80,
+      "left" : 206,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]",
+      "width" : 178,
+      "height" : 52
+    }, {
+      "top" : 80,
+      "left" : 790,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/BUTTON[1]",
+      "width" : 108,
+      "height" : 43
+    }, {
+      "top" : 237,
+      "left" : 226,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/DIV[1]/DIV[3]",
+      "width" : 762,
+      "height" : 68
+    }, {
+      "top" : 253,
+      "left" : 236,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/DIV[1]/DIV[3]/DIV[1]",
+      "width" : 20,
+      "height" : 36
+    }, {
+      "top" : 253,
+      "left" : 236,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/DIV[1]/DIV[3]/DIV[1]/DIV[1]",
+      "width" : 20,
+      "height" : 18
+    }, {
+      "top" : 272,
+      "left" : 236,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/DIV[1]/DIV[3]/DIV[1]/DIV[2]",
+      "width" : 20,
+      "height" : 18
+    }, {
+      "top" : 247,
+      "left" : 256,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/DIV[1]/DIV[3]/DIV[2]",
+      "width" : 652,
+      "height" : 48
+    }, {
+      "top" : 259,
+      "left" : 908,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/DIV[1]/DIV[3]/DIV[3]",
+      "width" : 70,
+      "height" : 24
+    }, {
+      "top" : 304,
+      "left" : 226,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/DIV[1]/DIV[4]",
+      "width" : 762,
+      "height" : 68
+    }, {
+      "top" : 320,
+      "left" : 236,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/DIV[1]/DIV[4]/DIV[1]",
+      "width" : 20,
+      "height" : 36
+    }, {
+      "top" : 320,
+      "left" : 236,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/DIV[1]/DIV[4]/DIV[1]/DIV[1]",
+      "width" : 20,
+      "height" : 18
+    }, {
+      "top" : 339,
+      "left" : 236,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/DIV[1]/DIV[4]/DIV[1]/DIV[2]",
+      "width" : 20,
+      "height" : 18
+    }, {
+      "top" : 314,
+      "left" : 256,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/DIV[1]/DIV[4]/DIV[2]",
+      "width" : 652,
+      "height" : 48
+    }, {
+      "top" : 326,
+      "left" : 908,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/DIV[1]/DIV[4]/DIV[3]",
+      "width" : 70,
+      "height" : 24
+    } ],
+    "fanIn" : 1,
+    "fanOut" : 1,
+    "id" : 39,
+    "failedEvents" : [ ],
+    "hasNearDuplicate" : false,
+    "distToNearestState" : -1.0,
+    "cluster" : -1,
+    "timeAdded" : 1794374793835,
+    "nearestState" : "state38"
+  }, {
+    "name" : "state38",
+    "url" : "http://localhost:4200/-P682_L6dP7eRTfpG9ez/transactions/new?amount=20&date=2026-11-12&name=shopping",
+    "candidateElements" : [ {
+      "top" : 579,
+      "left" : 214,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
+      "width" : 64,
+      "height" : 36
+    }, {
+      "top" : 579,
+      "left" : 296,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[2]",
+      "width" : 82,
+      "height" : 36
+    }, {
+      "top" : 501,
+      "left" : 229,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[5]/DIV[1]/LABEL[1]/INPUT[1]",
+      "width" : 23,
+      "height" : 16
+    }, {
+      "top" : 501,
+      "left" : 288,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[5]/DIV[1]/LABEL[2]/INPUT[1]",
+      "width" : 23,
+      "height" : 16
+    }, {
+      "top" : 501,
+      "left" : 346,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[5]/DIV[1]/LABEL[3]/INPUT[1]",
+      "width" : 23,
+      "height" : 16
+    }, {
+      "top" : 501,
+      "left" : 432,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[5]/DIV[1]/LABEL[4]/INPUT[1]",
+      "width" : 23,
+      "height" : 16
+    }, {
+      "top" : 501,
+      "left" : 525,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[5]/DIV[1]/LABEL[5]/INPUT[1]",
+      "width" : 23,
+      "height" : 16
+    }, {
+      "top" : 501,
+      "left" : 614,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[5]/DIV[1]/LABEL[6]/INPUT[1]",
+      "width" : 23,
+      "height" : 16
+    } ],
+    "fanIn" : 1,
+    "fanOut" : 1,
+    "id" : 38,
+    "failedEvents" : [ ],
+    "hasNearDuplicate" : false,
+    "distToNearestState" : -1.0,
+    "cluster" : -1,
+    "timeAdded" : 1794374789673,
+    "nearestState" : "state37"
   }, {
     "name" : "state15",
     "url" : "http://localhost:4200/",
     "candidateElements" : [ {
       "top" : 434,
-      "left" : 567,
+      "left" : 214,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[1]/DIV[1]/DIV[1]/P[2]/A[1]",
-      "width" : 193,
+      "width" : 192,
       "height" : 43
     }, {
       "top" : 707,
-      "left" : 765,
+      "left" : 411,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[2]/DIV[1]/DIV[1]/A[1]",
-      "width" : 120,
+      "width" : 121,
       "height" : 36
     }, {
       "top" : 707,
-      "left" : 954,
+      "left" : 601,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[2]/DIV[1]/DIV[2]/A[1]",
-      "width" : 120,
+      "width" : 121,
       "height" : 36
     } ],
     "fanIn" : 0,
@@ -394,8 +649,81 @@
     "hasNearDuplicate" : false,
     "distToNearestState" : -1.0,
     "cluster" : -1,
-    "timeAdded" : 1791054177433,
+    "timeAdded" : 1794374604384,
     "nearestState" : "state14"
+  }, {
+    "name" : "state37",
+    "url" : "http://localhost:4200/-P682_L6dP7eRTfpG9ez",
+    "candidateElements" : [ {
+      "top" : 267,
+      "left" : 815,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/BUTTON[1]",
+      "width" : 191,
+      "height" : 43
+    }, {
+      "top" : 596,
+      "left" : 881,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[1]/BUTTON[1]",
+      "width" : 84,
+      "height" : 28
+    }, {
+      "top" : 632,
+      "left" : 881,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[2]/BUTTON[1]",
+      "width" : 84,
+      "height" : 28
+    }, {
+      "top" : 668,
+      "left" : 881,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[3]/BUTTON[1]",
+      "width" : 84,
+      "height" : 28
+    }, {
+      "top" : 703,
+      "left" : 881,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[4]/BUTTON[1]",
+      "width" : 84,
+      "height" : 28
+    }, {
+      "top" : 538,
+      "left" : 315,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[4]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[3]/BUTTON[1]",
+      "width" : 148,
+      "height" : 36
+    }, {
+      "top" : 538,
+      "left" : 825,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[4]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[3]/BUTTON[2]",
+      "width" : 58,
+      "height" : 36
+    }, {
+      "top" : 424,
+      "left" : 315,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[4]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]",
+      "width" : 568,
+      "height" : 68
+    }, {
+      "top" : 434,
+      "left" : 325,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[4]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]",
+      "width" : 494,
+      "height" : 48
+    }, {
+      "top" : 446,
+      "left" : 819,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[4]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[2]",
+      "width" : 54,
+      "height" : 24
+    } ],
+    "fanIn" : 1,
+    "fanOut" : 1,
+    "id" : 37,
+    "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/BUTTON[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[1]/BUTTON[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[2]/BUTTON[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[3]/BUTTON[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[4]/BUTTON[1]" ],
+    "hasNearDuplicate" : false,
+    "distToNearestState" : -1.0,
+    "cluster" : -1,
+    "timeAdded" : 1794374773920,
+    "nearestState" : "state36"
   }, {
     "name" : "state14",
     "url" : "http://localhost:4200/new",
@@ -407,188 +735,206 @@
     "hasNearDuplicate" : false,
     "distToNearestState" : -1.0,
     "cluster" : -1,
-    "timeAdded" : 1791054169729,
+    "timeAdded" : 1794374594297,
     "nearestState" : "state13"
   }, {
-    "name" : "state82",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7/edit",
+    "name" : "state36",
+    "url" : "http://localhost:4200/-P682_L6dP7eRTfpG9ez",
     "candidateElements" : [ {
-      "top" : 149,
-      "left" : -1333,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]",
-      "width" : 1334,
-      "height" : 52
-    }, {
-      "top" : 201,
-      "left" : -1333,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]",
-      "width" : 1334,
-      "height" : 52
-    }, {
-      "top" : 253,
-      "left" : -1333,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
-      "width" : 1334,
-      "height" : 52
-    }, {
-      "top" : 996,
-      "left" : 567,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
-      "width" : 62,
-      "height" : 36
-    } ],
-    "fanIn" : 1,
-    "fanOut" : 1,
-    "id" : 82,
-    "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]" ],
-    "hasNearDuplicate" : false,
-    "distToNearestState" : -1.0,
-    "cluster" : -1,
-    "timeAdded" : 1791054494421,
-    "nearestState" : "state81"
-  }, {
-    "name" : "state81",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7/edit",
-    "candidateElements" : [ {
-      "top" : 112,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]",
-      "width" : 1344,
-      "height" : 52
-    }, {
-      "top" : 164,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]",
-      "width" : 1344,
-      "height" : 52
-    }, {
-      "top" : 216,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
-      "width" : 1344,
-      "height" : 52
-    }, {
-      "top" : 855,
-      "left" : 590,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/BUTTON[1]",
-      "width" : 141,
-      "height" : 36
-    }, {
-      "top" : 944,
-      "left" : 575,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
-      "width" : 62,
-      "height" : 36
-    } ],
-    "fanIn" : 2,
-    "fanOut" : 1,
-    "id" : 81,
-    "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]" ],
-    "hasNearDuplicate" : false,
-    "distToNearestState" : -1.0,
-    "cluster" : -1,
-    "timeAdded" : 1791054478820,
-    "nearestState" : "state75"
-  }, {
-    "name" : "state84",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7",
-    "candidateElements" : [ {
-      "top" : 112,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]",
-      "width" : 1344,
-      "height" : 52
-    }, {
-      "top" : 164,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]",
-      "width" : 1344,
-      "height" : 52
-    }, {
-      "top" : 216,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
-      "width" : 1344,
-      "height" : 52
-    }, {
       "top" : 80,
-      "left" : 1254,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/A[1]",
-      "width" : 91,
+      "left" : 894,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/A[1]",
+      "width" : 90,
       "height" : 43
     }, {
-      "top" : 131,
-      "left" : 575,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/UL[1]/LI[1]/A[1]",
-      "width" : 94,
-      "height" : 44
-    }, {
-      "top" : 131,
-      "left" : 668,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/UL[1]/LI[2]/A[1]",
-      "width" : 126,
-      "height" : 44
-    }, {
-      "top" : 1004,
-      "left" : 1844,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[4]/A[1]",
+      "top" : 776,
+      "left" : 1123,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[4]/A[1]",
       "width" : 56,
       "height" : 56
     }, {
-      "top" : 10,
-      "left" : 1126,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/BUTTON[1]",
-      "width" : 233,
+      "top" : 267,
+      "left" : 808,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/BUTTON[1]",
+      "width" : 191,
       "height" : 43
     }, {
       "top" : 80,
-      "left" : 559,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]",
-      "width" : 150,
+      "left" : 198,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]",
+      "width" : 178,
       "height" : 52
     }, {
       "top" : 80,
-      "left" : 1143,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/BUTTON[1]",
+      "left" : 782,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/BUTTON[1]",
       "width" : 108,
       "height" : 43
+    }, {
+      "top" : 596,
+      "left" : 881,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[1]/BUTTON[1]",
+      "width" : 84,
+      "height" : 28
+    }, {
+      "top" : 632,
+      "left" : 881,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[2]/BUTTON[1]",
+      "width" : 84,
+      "height" : 28
+    }, {
+      "top" : 668,
+      "left" : 881,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[3]/BUTTON[1]",
+      "width" : 84,
+      "height" : 28
+    }, {
+      "top" : 703,
+      "left" : 881,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[4]/BUTTON[1]",
+      "width" : 84,
+      "height" : 28
     } ],
-    "fanIn" : 0,
-    "fanOut" : 2,
-    "id" : 84,
-    "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]" ],
+    "fanIn" : 1,
+    "fanOut" : 1,
+    "id" : 36,
+    "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/A[1]" ],
     "hasNearDuplicate" : false,
     "distToNearestState" : -1.0,
     "cluster" : -1,
-    "timeAdded" : 1791054512214,
-    "nearestState" : "state83"
+    "timeAdded" : 1794374764670,
+    "nearestState" : "state35"
   }, {
-    "name" : "state83",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7",
-    "candidateElements" : [ ],
+    "name" : "state42",
+    "url" : "http://localhost:4200/-P682_L6dP7eRTfpG9ez",
+    "candidateElements" : [ {
+      "top" : 80,
+      "left" : 894,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/A[1]",
+      "width" : 90,
+      "height" : 43
+    }, {
+      "top" : 853,
+      "left" : 1123,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[4]/A[1]",
+      "width" : 56,
+      "height" : 56
+    }, {
+      "top" : 344,
+      "left" : 808,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/BUTTON[1]",
+      "width" : 191,
+      "height" : 43
+    }, {
+      "top" : 80,
+      "left" : 198,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]",
+      "width" : 178,
+      "height" : 52
+    }, {
+      "top" : 80,
+      "left" : 782,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/BUTTON[1]",
+      "width" : 108,
+      "height" : 43
+    }, {
+      "top" : 638,
+      "left" : 881,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[1]/BUTTON[1]",
+      "width" : 84,
+      "height" : 28
+    }, {
+      "top" : 674,
+      "left" : 881,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[2]/BUTTON[1]",
+      "width" : 84,
+      "height" : 28
+    }, {
+      "top" : 709,
+      "left" : 881,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[3]/BUTTON[1]",
+      "width" : 84,
+      "height" : 28
+    }, {
+      "top" : 745,
+      "left" : 881,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[4]/BUTTON[1]",
+      "width" : 84,
+      "height" : 28
+    }, {
+      "top" : 781,
+      "left" : 881,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[5]/BUTTON[1]",
+      "width" : 84,
+      "height" : 28
+    } ],
     "fanIn" : 1,
-    "fanOut" : 0,
-    "id" : 83,
+    "fanOut" : 1,
+    "id" : 42,
+    "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/A[1]" ],
+    "hasNearDuplicate" : false,
+    "distToNearestState" : -1.0,
+    "cluster" : -1,
+    "timeAdded" : 1794374817562,
+    "nearestState" : "state41"
+  }, {
+    "name" : "state41",
+    "url" : "http://localhost:4200/-P682_L6dP7eRTfpG9ez/edit",
+    "candidateElements" : [ {
+      "top" : 788,
+      "left" : 214,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
+      "width" : 64,
+      "height" : 36
+    } ],
+    "fanIn" : 1,
+    "fanOut" : 1,
+    "id" : 41,
     "failedEvents" : [ ],
     "hasNearDuplicate" : false,
     "distToNearestState" : -1.0,
     "cluster" : -1,
-    "timeAdded" : 1791054506858,
-    "nearestState" : "state82"
+    "timeAdded" : 1794374809901,
+    "nearestState" : "state40"
+  }, {
+    "name" : "state40",
+    "url" : "http://localhost:4200/-P682_L6dP7eRTfpG9ez/edit",
+    "candidateElements" : [ {
+      "top" : 647,
+      "left" : 229,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/BUTTON[1]",
+      "width" : 142,
+      "height" : 36
+    }, {
+      "top" : 736,
+      "left" : 214,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
+      "width" : 64,
+      "height" : 36
+    } ],
+    "fanIn" : 1,
+    "fanOut" : 1,
+    "id" : 40,
+    "failedEvents" : [ ],
+    "hasNearDuplicate" : false,
+    "distToNearestState" : -1.0,
+    "cluster" : -1,
+    "timeAdded" : 1794374802525,
+    "nearestState" : "state39"
   }, {
     "name" : "index",
     "url" : "http://localhost:4200",
     "candidateElements" : [ {
-      "top" : 356,
-      "left" : 1240,
+      "top" : 841,
+      "left" : 886,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/UL[1]/LI[4]/A[1]",
-      "width" : 112,
+      "width" : 113,
       "height" : 64
     }, {
       "top" : 434,
-      "left" : 567,
+      "left" : 214,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[1]/DIV[1]/DIV[1]/P[2]/A[1]",
-      "width" : 193,
+      "width" : 192,
       "height" : 43
     } ],
     "fanIn" : 0,
@@ -598,774 +944,16 @@
     "hasNearDuplicate" : false,
     "distToNearestState" : -1.0,
     "cluster" : -1,
-    "timeAdded" : 1791054093282,
+    "timeAdded" : 1794374478538,
     "nearestState" : "null"
   }, {
-    "name" : "state31",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7",
-    "candidateElements" : [ {
-      "top" : 80,
-      "left" : 1254,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/A[1]",
-      "width" : 91,
-      "height" : 43
-    }, {
-      "top" : 131,
-      "left" : 575,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/UL[1]/LI[1]/A[1]",
-      "width" : 94,
-      "height" : 44
-    }, {
-      "top" : 131,
-      "left" : 668,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/UL[1]/LI[2]/A[1]",
-      "width" : 126,
-      "height" : 44
-    }, {
-      "top" : 1004,
-      "left" : 1844,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[4]/A[1]",
-      "width" : 56,
-      "height" : 56
-    }, {
-      "top" : 10,
-      "left" : 1168,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/BUTTON[1]",
-      "width" : 192,
-      "height" : 43
-    }, {
-      "top" : 80,
-      "left" : 559,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]",
-      "width" : 177,
-      "height" : 52
-    }, {
-      "top" : 80,
-      "left" : 1143,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/BUTTON[1]",
-      "width" : 108,
-      "height" : 43
-    } ],
-    "fanIn" : 1,
-    "fanOut" : 1,
-    "id" : 31,
-    "failedEvents" : [ ],
-    "hasNearDuplicate" : false,
-    "distToNearestState" : -1.0,
-    "cluster" : -1,
-    "timeAdded" : 1791054246661,
-    "nearestState" : "state30"
-  }, {
-    "name" : "state75",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7",
-    "candidateElements" : [ {
-      "top" : 112,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]",
-      "width" : 1344,
-      "height" : 52
-    }, {
-      "top" : 164,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]",
-      "width" : 1344,
-      "height" : 52
-    }, {
-      "top" : 216,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
-      "width" : 1344,
-      "height" : 52
-    }, {
-      "top" : 80,
-      "left" : 1254,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/A[1]",
-      "width" : 91,
-      "height" : 43
-    }, {
-      "top" : 131,
-      "left" : 575,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/UL[1]/LI[1]/A[1]",
-      "width" : 94,
-      "height" : 44
-    }, {
-      "top" : 131,
-      "left" : 668,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/UL[1]/LI[2]/A[1]",
-      "width" : 126,
-      "height" : 44
-    }, {
-      "top" : 1004,
-      "left" : 1844,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[4]/A[1]",
-      "width" : 56,
-      "height" : 56
-    }, {
-      "top" : 10,
-      "left" : 1128,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/BUTTON[1]",
-      "width" : 231,
-      "height" : 43
-    }, {
-      "top" : 80,
-      "left" : 559,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]",
-      "width" : 149,
-      "height" : 52
-    }, {
-      "top" : 80,
-      "left" : 1143,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/BUTTON[1]",
-      "width" : 108,
-      "height" : 43
-    } ],
-    "fanIn" : 0,
-    "fanOut" : 2,
-    "id" : 75,
-    "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]" ],
-    "hasNearDuplicate" : false,
-    "distToNearestState" : -1.0,
-    "cluster" : -1,
-    "timeAdded" : 1791054453289,
-    "nearestState" : "state74"
-  }, {
-    "name" : "state30",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7/edit",
-    "candidateElements" : [ {
-      "top" : 736,
-      "left" : 575,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
-      "width" : 62,
-      "height" : 36
-    } ],
-    "fanIn" : 1,
-    "fanOut" : 1,
-    "id" : 30,
-    "failedEvents" : [ ],
-    "hasNearDuplicate" : false,
-    "distToNearestState" : -1.0,
-    "cluster" : -1,
-    "timeAdded" : 1791054243609,
-    "nearestState" : "state29"
-  }, {
-    "name" : "state74",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7",
-    "candidateElements" : [ ],
-    "fanIn" : 1,
-    "fanOut" : 0,
-    "id" : 74,
-    "failedEvents" : [ ],
-    "hasNearDuplicate" : false,
-    "distToNearestState" : -1.0,
-    "cluster" : -1,
-    "timeAdded" : 1791054448013,
-    "nearestState" : "state73"
-  }, {
-    "name" : "state73",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7/edit",
-    "candidateElements" : [ {
-      "top" : 112,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]",
-      "width" : 1344,
-      "height" : 52
-    }, {
-      "top" : 164,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]",
-      "width" : 1344,
-      "height" : 52
-    }, {
-      "top" : 216,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
-      "width" : 1344,
-      "height" : 52
-    }, {
-      "top" : 944,
-      "left" : 575,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
-      "width" : 62,
-      "height" : 36
-    } ],
-    "fanIn" : 1,
-    "fanOut" : 1,
-    "id" : 73,
-    "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]" ],
-    "hasNearDuplicate" : false,
-    "distToNearestState" : -1.0,
-    "cluster" : -1,
-    "timeAdded" : 1791054436176,
-    "nearestState" : "state72"
-  }, {
-    "name" : "state72",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7/edit",
-    "candidateElements" : [ {
-      "top" : 112,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]",
-      "width" : 1344,
-      "height" : 52
-    }, {
-      "top" : 164,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]",
-      "width" : 1344,
-      "height" : 52
-    }, {
-      "top" : 216,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
-      "width" : 1344,
-      "height" : 52
-    }, {
-      "top" : 803,
-      "left" : 590,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/BUTTON[1]",
-      "width" : 141,
-      "height" : 36
-    }, {
-      "top" : 892,
-      "left" : 575,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
-      "width" : 62,
-      "height" : 36
-    } ],
-    "fanIn" : 2,
-    "fanOut" : 1,
-    "id" : 72,
-    "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]" ],
-    "hasNearDuplicate" : false,
-    "distToNearestState" : -1.0,
-    "cluster" : -1,
-    "timeAdded" : 1791054424777,
-    "nearestState" : "state66"
-  }, {
-    "name" : "state101",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7",
-    "candidateElements" : [ ],
-    "fanIn" : 1,
-    "fanOut" : 0,
-    "id" : 101,
-    "failedEvents" : [ ],
-    "hasNearDuplicate" : false,
-    "distToNearestState" : -1.0,
-    "cluster" : -1,
-    "timeAdded" : 1791054635354,
-    "nearestState" : "state100"
-  }, {
-    "name" : "state100",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7/edit",
-    "candidateElements" : [ {
-      "top" : 253,
-      "left" : -1333,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]",
-      "width" : 1334,
-      "height" : 52
-    }, {
-      "top" : 305,
-      "left" : -1333,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]",
-      "width" : 1334,
-      "height" : 52
-    }, {
-      "top" : 357,
-      "left" : -1333,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
-      "width" : 1334,
-      "height" : 52
-    }, {
-      "top" : 1100,
-      "left" : 567,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
-      "width" : 62,
-      "height" : 36
-    } ],
-    "fanIn" : 1,
-    "fanOut" : 1,
-    "id" : 100,
-    "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]" ],
-    "hasNearDuplicate" : false,
-    "distToNearestState" : -1.0,
-    "cluster" : -1,
-    "timeAdded" : 1791054622094,
-    "nearestState" : "state99"
-  }, {
-    "name" : "state102",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7",
-    "candidateElements" : [ {
-      "top" : 112,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]",
-      "width" : 1344,
-      "height" : 52
-    }, {
-      "top" : 164,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]",
-      "width" : 1344,
-      "height" : 52
-    }, {
-      "top" : 216,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
-      "width" : 1344,
-      "height" : 52
-    }, {
-      "top" : 80,
-      "left" : 1254,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/A[1]",
-      "width" : 91,
-      "height" : 43
-    }, {
-      "top" : 131,
-      "left" : 575,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/UL[1]/LI[1]/A[1]",
-      "width" : 94,
-      "height" : 44
-    }, {
-      "top" : 131,
-      "left" : 668,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/UL[1]/LI[2]/A[1]",
-      "width" : 126,
-      "height" : 44
-    }, {
-      "top" : 1004,
-      "left" : 1844,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[4]/A[1]",
-      "width" : 56,
-      "height" : 56
-    }, {
-      "top" : 10,
-      "left" : 1125,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/BUTTON[1]",
-      "width" : 234,
-      "height" : 43
-    }, {
-      "top" : 80,
-      "left" : 559,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]",
-      "width" : 159,
-      "height" : 52
-    }, {
-      "top" : 80,
-      "left" : 1143,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/BUTTON[1]",
-      "width" : 108,
-      "height" : 43
-    } ],
-    "fanIn" : 0,
-    "fanOut" : 2,
-    "id" : 102,
-    "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]" ],
-    "hasNearDuplicate" : false,
-    "distToNearestState" : -1.0,
-    "cluster" : -1,
-    "timeAdded" : 1791054640917,
-    "nearestState" : "state101"
-  }, {
-    "name" : "state35",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7/edit",
-    "candidateElements" : [ {
-      "top" : 699,
-      "left" : 590,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/BUTTON[1]",
-      "width" : 141,
-      "height" : 36
-    }, {
-      "top" : 788,
-      "left" : 575,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
-      "width" : 62,
-      "height" : 36
-    } ],
-    "fanIn" : 1,
-    "fanOut" : 1,
-    "id" : 35,
-    "failedEvents" : [ ],
-    "hasNearDuplicate" : false,
-    "distToNearestState" : -1.0,
-    "cluster" : -1,
-    "timeAdded" : 1791054260406,
-    "nearestState" : "state34"
-  }, {
-    "name" : "state109",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7/edit",
-    "candidateElements" : [ {
-      "top" : 305,
-      "left" : -1333,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]",
-      "width" : 1334,
-      "height" : 52
-    }, {
-      "top" : 357,
-      "left" : -1333,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]",
-      "width" : 1334,
-      "height" : 52
-    }, {
-      "top" : 409,
-      "left" : -1333,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
-      "width" : 1334,
-      "height" : 52
-    }, {
-      "top" : 1152,
-      "left" : 567,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
-      "width" : 62,
-      "height" : 36
-    } ],
-    "fanIn" : 1,
-    "fanOut" : 0,
-    "id" : 109,
-    "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]" ],
-    "hasNearDuplicate" : false,
-    "distToNearestState" : -1.0,
-    "cluster" : -1,
-    "timeAdded" : 1791054687712,
-    "nearestState" : "state108"
-  }, {
-    "name" : "state34",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7",
-    "candidateElements" : [ {
-      "top" : 80,
-      "left" : 1254,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/A[1]",
-      "width" : 91,
-      "height" : 43
-    }, {
-      "top" : 131,
-      "left" : 575,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/UL[1]/LI[1]/A[1]",
-      "width" : 94,
-      "height" : 44
-    }, {
-      "top" : 131,
-      "left" : 668,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/UL[1]/LI[2]/A[1]",
-      "width" : 126,
-      "height" : 44
-    }, {
-      "top" : 1004,
-      "left" : 1844,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[4]/A[1]",
-      "width" : 56,
-      "height" : 56
-    }, {
-      "top" : 10,
-      "left" : 1168,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/BUTTON[1]",
-      "width" : 192,
-      "height" : 43
-    }, {
-      "top" : 80,
-      "left" : 559,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]",
-      "width" : 177,
-      "height" : 52
-    }, {
-      "top" : 80,
-      "left" : 1143,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/BUTTON[1]",
-      "width" : 108,
-      "height" : 43
-    } ],
-    "fanIn" : 1,
-    "fanOut" : 1,
-    "id" : 34,
-    "failedEvents" : [ ],
-    "hasNearDuplicate" : false,
-    "distToNearestState" : -1.0,
-    "cluster" : -1,
-    "timeAdded" : 1791054256546,
-    "nearestState" : "state33"
-  }, {
-    "name" : "state108",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7/edit",
-    "candidateElements" : [ {
-      "top" : 253,
-      "left" : -1333,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]",
-      "width" : 1334,
-      "height" : 52
-    }, {
-      "top" : 305,
-      "left" : -1333,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]",
-      "width" : 1334,
-      "height" : 52
-    }, {
-      "top" : 357,
-      "left" : -1333,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
-      "width" : 1334,
-      "height" : 52
-    }, {
-      "top" : 1011,
-      "left" : 582,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/BUTTON[1]",
-      "width" : 141,
-      "height" : 36
-    }, {
-      "top" : 1100,
-      "left" : 567,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
-      "width" : 62,
-      "height" : 36
-    } ],
-    "fanIn" : 1,
-    "fanOut" : 1,
-    "id" : 108,
-    "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]" ],
-    "hasNearDuplicate" : false,
-    "distToNearestState" : -1.0,
-    "cluster" : -1,
-    "timeAdded" : 1791054670493,
-    "nearestState" : "state102"
-  }, {
-    "name" : "state33",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7/edit",
-    "candidateElements" : [ {
-      "top" : 788,
-      "left" : 575,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
-      "width" : 62,
-      "height" : 36
-    } ],
-    "fanIn" : 1,
-    "fanOut" : 1,
-    "id" : 33,
-    "failedEvents" : [ ],
-    "hasNearDuplicate" : false,
-    "distToNearestState" : -1.0,
-    "cluster" : -1,
-    "timeAdded" : 1791054253438,
-    "nearestState" : "state32"
-  }, {
-    "name" : "state32",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7/edit",
-    "candidateElements" : [ {
-      "top" : 647,
-      "left" : 590,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/BUTTON[1]",
-      "width" : 141,
-      "height" : 36
-    }, {
-      "top" : 736,
-      "left" : 575,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
-      "width" : 62,
-      "height" : 36
-    } ],
-    "fanIn" : 1,
-    "fanOut" : 1,
-    "id" : 32,
-    "failedEvents" : [ ],
-    "hasNearDuplicate" : false,
-    "distToNearestState" : -1.0,
-    "cluster" : -1,
-    "timeAdded" : 1791054250416,
-    "nearestState" : "state31"
-  }, {
-    "name" : "state38",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7",
-    "candidateElements" : [ {
-      "top" : 112,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]",
-      "width" : 1344,
-      "height" : 52
-    }, {
-      "top" : 164,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]",
-      "width" : 1344,
-      "height" : 52
-    }, {
-      "top" : 216,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
-      "width" : 1344,
-      "height" : 52
-    }, {
-      "top" : 80,
-      "left" : 1254,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/A[1]",
-      "width" : 91,
-      "height" : 43
-    }, {
-      "top" : 131,
-      "left" : 575,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/UL[1]/LI[1]/A[1]",
-      "width" : 94,
-      "height" : 44
-    }, {
-      "top" : 131,
-      "left" : 668,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/UL[1]/LI[2]/A[1]",
-      "width" : 126,
-      "height" : 44
-    }, {
-      "top" : 1004,
-      "left" : 1844,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[4]/A[1]",
-      "width" : 56,
-      "height" : 56
-    }, {
-      "top" : 10,
-      "left" : 1168,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/BUTTON[1]",
-      "width" : 192,
-      "height" : 43
-    }, {
-      "top" : 80,
-      "left" : 559,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]",
-      "width" : 177,
-      "height" : 52
-    }, {
-      "top" : 80,
-      "left" : 1143,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/BUTTON[1]",
-      "width" : 108,
-      "height" : 43
-    } ],
-    "fanIn" : 0,
-    "fanOut" : 1,
-    "id" : 38,
-    "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]" ],
-    "hasNearDuplicate" : false,
-    "distToNearestState" : -1.0,
-    "cluster" : -1,
-    "timeAdded" : 1791054271520,
-    "nearestState" : "state37"
-  }, {
-    "name" : "state37",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7",
-    "candidateElements" : [ ],
-    "fanIn" : 1,
-    "fanOut" : 0,
-    "id" : 37,
-    "failedEvents" : [ ],
-    "hasNearDuplicate" : false,
-    "distToNearestState" : -1.0,
-    "cluster" : -1,
-    "timeAdded" : 1791054266846,
-    "nearestState" : "state36"
-  }, {
-    "name" : "state36",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7/edit",
-    "candidateElements" : [ {
-      "top" : 840,
-      "left" : 575,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
-      "width" : 62,
-      "height" : 36
-    } ],
-    "fanIn" : 1,
-    "fanOut" : 1,
-    "id" : 36,
-    "failedEvents" : [ ],
-    "hasNearDuplicate" : false,
-    "distToNearestState" : -1.0,
-    "cluster" : -1,
-    "timeAdded" : 1791054263569,
-    "nearestState" : "state35"
-  }, {
-    "name" : "state64",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7/edit",
-    "candidateElements" : [ {
-      "top" : 112,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]",
-      "width" : 1344,
-      "height" : 52
-    }, {
-      "top" : 164,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]",
-      "width" : 1344,
-      "height" : 52
-    }, {
-      "top" : 216,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
-      "width" : 1344,
-      "height" : 52
-    }, {
-      "top" : 892,
-      "left" : 575,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
-      "width" : 62,
-      "height" : 36
-    } ],
-    "fanIn" : 1,
-    "fanOut" : 1,
-    "id" : 64,
-    "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]" ],
-    "hasNearDuplicate" : false,
-    "distToNearestState" : -1.0,
-    "cluster" : -1,
-    "timeAdded" : 1791054382929,
-    "nearestState" : "state63"
-  }, {
-    "name" : "state63",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7/edit",
-    "candidateElements" : [ {
-      "top" : 112,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]",
-      "width" : 1344,
-      "height" : 52
-    }, {
-      "top" : 164,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]",
-      "width" : 1344,
-      "height" : 52
-    }, {
-      "top" : 216,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
-      "width" : 1344,
-      "height" : 52
-    }, {
-      "top" : 751,
-      "left" : 590,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/BUTTON[1]",
-      "width" : 141,
-      "height" : 36
-    }, {
-      "top" : 840,
-      "left" : 575,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
-      "width" : 62,
-      "height" : 36
-    } ],
-    "fanIn" : 2,
-    "fanOut" : 1,
-    "id" : 63,
-    "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]" ],
-    "hasNearDuplicate" : false,
-    "distToNearestState" : -1.0,
-    "cluster" : -1,
-    "timeAdded" : 1791054372025,
-    "nearestState" : "state38"
-  }, {
     "name" : "state29",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7/edit",
+    "url" : "http://localhost:4200/-P682_L6dP7eRTfpG9ez/edit",
     "candidateElements" : [ {
-      "top" : 595,
-      "left" : 590,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/BUTTON[1]",
-      "width" : 141,
-      "height" : 36
-    }, {
       "top" : 684,
-      "left" : 575,
+      "left" : 214,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
-      "width" : 62,
+      "width" : 64,
       "height" : 36
     } ],
     "fanIn" : 1,
@@ -1375,16 +963,16 @@
     "hasNearDuplicate" : false,
     "distToNearestState" : -1.0,
     "cluster" : -1,
-    "timeAdded" : 1791054240705,
+    "timeAdded" : 1794374708829,
     "nearestState" : "state28"
   }, {
     "name" : "state24",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7/edit",
+    "url" : "http://localhost:4200/-P682_L6dP7eRTfpG9ez/edit",
     "candidateElements" : [ {
       "top" : 632,
-      "left" : 575,
+      "left" : 214,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
-      "width" : 62,
+      "width" : 64,
       "height" : 36
     } ],
     "fanIn" : 1,
@@ -1394,22 +982,131 @@
     "hasNearDuplicate" : false,
     "distToNearestState" : -1.0,
     "cluster" : -1,
-    "timeAdded" : 1791054225061,
+    "timeAdded" : 1794374674875,
     "nearestState" : "state23"
   }, {
+    "name" : "state46",
+    "url" : "http://localhost:4200/-P682_L6dP7eRTfpG9ez",
+    "candidateElements" : [ {
+      "top" : 482,
+      "left" : -839,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]",
+      "width" : 839,
+      "height" : 52
+    }, {
+      "top" : 534,
+      "left" : -839,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]",
+      "width" : 839,
+      "height" : 52
+    }, {
+      "top" : 586,
+      "left" : -839,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
+      "width" : 839,
+      "height" : 52
+    }, {
+      "top" : 80,
+      "left" : 894,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/A[1]",
+      "width" : 90,
+      "height" : 43
+    }, {
+      "top" : 131,
+      "left" : 214,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/UL[1]/LI[1]/A[1]",
+      "width" : 94,
+      "height" : 44
+    }, {
+      "top" : 131,
+      "left" : 308,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/UL[1]/LI[2]/A[1]",
+      "width" : 126,
+      "height" : 44
+    }, {
+      "top" : 889,
+      "left" : 1123,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[4]/A[1]",
+      "width" : 56,
+      "height" : 56
+    }, {
+      "top" : 380,
+      "left" : 808,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/BUTTON[1]",
+      "width" : 191,
+      "height" : 43
+    }, {
+      "top" : 80,
+      "left" : 198,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]",
+      "width" : 178,
+      "height" : 52
+    }, {
+      "top" : 80,
+      "left" : 782,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/BUTTON[1]",
+      "width" : 108,
+      "height" : 43
+    }, {
+      "top" : 638,
+      "left" : 881,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[1]/BUTTON[1]",
+      "width" : 84,
+      "height" : 28
+    }, {
+      "top" : 674,
+      "left" : 881,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[2]/BUTTON[1]",
+      "width" : 84,
+      "height" : 28
+    }, {
+      "top" : 709,
+      "left" : 881,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[3]/BUTTON[1]",
+      "width" : 84,
+      "height" : 28
+    }, {
+      "top" : 745,
+      "left" : 881,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[4]/BUTTON[1]",
+      "width" : 84,
+      "height" : 28
+    }, {
+      "top" : 781,
+      "left" : 881,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[5]/BUTTON[1]",
+      "width" : 84,
+      "height" : 28
+    }, {
+      "top" : 817,
+      "left" : 881,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[6]/BUTTON[1]",
+      "width" : 84,
+      "height" : 28
+    } ],
+    "fanIn" : 0,
+    "fanOut" : 0,
+    "id" : 46,
+    "failedEvents" : [ ],
+    "hasNearDuplicate" : false,
+    "distToNearestState" : -1.0,
+    "cluster" : -1,
+    "timeAdded" : 1794374856930,
+    "nearestState" : "state45"
+  }, {
     "name" : "state23",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7/edit",
+    "url" : "http://localhost:4200/-P682_L6dP7eRTfpG9ez/edit",
     "candidateElements" : [ {
       "top" : 491,
-      "left" : 590,
+      "left" : 229,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/BUTTON[1]",
-      "width" : 141,
+      "width" : 142,
       "height" : 36
     }, {
       "top" : 580,
-      "left" : 575,
+      "left" : 214,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
-      "width" : 62,
+      "width" : 64,
       "height" : 36
     } ],
     "fanIn" : 1,
@@ -1419,50 +1116,63 @@
     "hasNearDuplicate" : false,
     "distToNearestState" : -1.0,
     "cluster" : -1,
-    "timeAdded" : 1791054222295,
+    "timeAdded" : 1794374668112,
     "nearestState" : "state22"
   }, {
+    "name" : "state45",
+    "url" : "http://localhost:4200/-P682_L6dP7eRTfpG9ez/transactions",
+    "candidateElements" : [ ],
+    "fanIn" : 1,
+    "fanOut" : 0,
+    "id" : 45,
+    "failedEvents" : [ ],
+    "hasNearDuplicate" : false,
+    "distToNearestState" : -1.0,
+    "cluster" : -1,
+    "timeAdded" : 1794374848710,
+    "nearestState" : "state44"
+  }, {
     "name" : "state22",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7",
+    "url" : "http://localhost:4200/-P682_L6dP7eRTfpG9ez",
     "candidateElements" : [ {
       "top" : 80,
-      "left" : 1254,
+      "left" : 894,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/A[1]",
-      "width" : 91,
+      "width" : 90,
       "height" : 43
     }, {
       "top" : 131,
-      "left" : 575,
+      "left" : 214,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/UL[1]/LI[1]/A[1]",
       "width" : 94,
       "height" : 44
     }, {
       "top" : 131,
-      "left" : 668,
+      "left" : 308,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/UL[1]/LI[2]/A[1]",
       "width" : 126,
       "height" : 44
     }, {
-      "top" : 1004,
-      "left" : 1844,
+      "top" : 521,
+      "left" : 1123,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[4]/A[1]",
       "width" : 56,
       "height" : 56
     }, {
-      "top" : 10,
-      "left" : 1168,
+      "top" : 12,
+      "left" : 808,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/BUTTON[1]",
-      "width" : 192,
+      "width" : 191,
       "height" : 43
     }, {
       "top" : 80,
-      "left" : 559,
+      "left" : 198,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]",
-      "width" : 177,
+      "width" : 178,
       "height" : 52
     }, {
       "top" : 80,
-      "left" : 1143,
+      "left" : 782,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/BUTTON[1]",
       "width" : 108,
       "height" : 43
@@ -1474,170 +1184,200 @@
     "hasNearDuplicate" : false,
     "distToNearestState" : -1.0,
     "cluster" : -1,
-    "timeAdded" : 1791054218897,
+    "timeAdded" : 1794374660958,
     "nearestState" : "state21"
   }, {
-    "name" : "state66",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7",
+    "name" : "state44",
+    "url" : "http://localhost:4200/-P682_L6dP7eRTfpG9ez/transactions/new?amount=20&date=2026-11-12&name=shopping",
     "candidateElements" : [ {
-      "top" : 112,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]",
-      "width" : 1344,
-      "height" : 52
+      "top" : 579,
+      "left" : 214,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
+      "width" : 64,
+      "height" : 36
     }, {
-      "top" : 164,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]",
-      "width" : 1344,
-      "height" : 52
+      "top" : 579,
+      "left" : 296,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[2]",
+      "width" : 82,
+      "height" : 36
     }, {
-      "top" : 216,
-      "left" : -1344,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
-      "width" : 1344,
-      "height" : 52
+      "top" : 501,
+      "left" : 229,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[5]/DIV[1]/LABEL[1]/INPUT[1]",
+      "width" : 23,
+      "height" : 16
     }, {
-      "top" : 80,
-      "left" : 1254,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/A[1]",
-      "width" : 91,
-      "height" : 43
+      "top" : 501,
+      "left" : 288,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[5]/DIV[1]/LABEL[2]/INPUT[1]",
+      "width" : 23,
+      "height" : 16
     }, {
-      "top" : 131,
-      "left" : 575,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/UL[1]/LI[1]/A[1]",
-      "width" : 94,
-      "height" : 44
+      "top" : 501,
+      "left" : 346,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[5]/DIV[1]/LABEL[3]/INPUT[1]",
+      "width" : 23,
+      "height" : 16
     }, {
-      "top" : 131,
-      "left" : 668,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/UL[1]/LI[2]/A[1]",
-      "width" : 126,
-      "height" : 44
+      "top" : 501,
+      "left" : 432,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[5]/DIV[1]/LABEL[4]/INPUT[1]",
+      "width" : 23,
+      "height" : 16
     }, {
-      "top" : 1004,
-      "left" : 1844,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[4]/A[1]",
-      "width" : 56,
-      "height" : 56
+      "top" : 501,
+      "left" : 524,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[5]/DIV[1]/LABEL[5]/INPUT[1]",
+      "width" : 23,
+      "height" : 16
     }, {
-      "top" : 10,
-      "left" : 1128,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/BUTTON[1]",
-      "width" : 231,
-      "height" : 43
+      "top" : 501,
+      "left" : 617,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[5]/DIV[1]/LABEL[6]/INPUT[1]",
+      "width" : 23,
+      "height" : 16
     }, {
-      "top" : 80,
-      "left" : 559,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]",
-      "width" : 169,
-      "height" : 52
-    }, {
-      "top" : 80,
-      "left" : 1143,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[2]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/BUTTON[1]",
-      "width" : 108,
-      "height" : 43
+      "top" : 501,
+      "left" : 707,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[5]/DIV[1]/LABEL[7]/INPUT[1]",
+      "width" : 23,
+      "height" : 16
     } ],
-    "fanIn" : 0,
-    "fanOut" : 2,
-    "id" : 66,
-    "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[2]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]" ],
+    "fanIn" : 1,
+    "fanOut" : 1,
+    "id" : 44,
+    "failedEvents" : [ ],
     "hasNearDuplicate" : false,
     "distToNearestState" : -1.0,
     "cluster" : -1,
-    "timeAdded" : 1791054399415,
-    "nearestState" : "state65"
+    "timeAdded" : 1794374844302,
+    "nearestState" : "state43"
   }, {
     "name" : "state21",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7/who-are-you",
+    "url" : "http://localhost:4200/-P682_L6dP7eRTfpG9ez/who-are-you",
     "candidateElements" : [ {
       "top" : 229,
-      "left" : 575,
+      "left" : 222,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/BUTTON[1]",
-      "width" : 66,
+      "width" : 67,
       "height" : 36
     }, {
       "top" : 229,
-      "left" : 650,
+      "left" : 299,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/BUTTON[2]",
-      "width" : 63,
+      "width" : 65,
       "height" : 36
     }, {
       "top" : 229,
-      "left" : 723,
+      "left" : 373,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/BUTTON[3]",
-      "width" : 101,
+      "width" : 97,
       "height" : 36
     } ],
     "fanIn" : 1,
     "fanOut" : 1,
     "id" : 21,
-    "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[2]/DIV[1]/DIV[1]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[2]/DIV[1]/DIV[1]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[2]/DIV[1]/DIV[1]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[2]/DIV[1]/DIV[1]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[2]/DIV[1]/DIV[1]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[2]/DIV[1]/DIV[1]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[2]/DIV[1]/DIV[1]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[2]/DIV[1]/DIV[1]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[2]/DIV[1]/DIV[1]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[2]/DIV[1]/DIV[1]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[2]/DIV[1]/DIV[1]/A[1]" ],
+    "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[2]/DIV[1]/DIV[1]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[2]/DIV[1]/DIV[1]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[2]/DIV[1]/DIV[1]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[2]/DIV[1]/DIV[1]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[2]/DIV[1]/DIV[1]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[2]/DIV[1]/DIV[1]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[2]/DIV[1]/DIV[1]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[2]/DIV[1]/DIV[1]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[2]/DIV[1]/DIV[1]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[2]/DIV[1]/DIV[1]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[2]/DIV[1]/DIV[1]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[2]/DIV[1]/DIV[1]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[2]/DIV[1]/DIV[1]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/SECTION[2]/DIV[1]/DIV[1]/A[1]" ],
     "hasNearDuplicate" : false,
     "distToNearestState" : -1.0,
     "cluster" : -1,
-    "timeAdded" : 1791054216791,
+    "timeAdded" : 1794374655354,
     "nearestState" : "state15"
   }, {
-    "name" : "state65",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7",
-    "candidateElements" : [ ],
+    "name" : "state43",
+    "url" : "http://localhost:4200/-P682_L6dP7eRTfpG9ez",
+    "candidateElements" : [ {
+      "top" : 344,
+      "left" : 815,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/BUTTON[1]",
+      "width" : 191,
+      "height" : 43
+    }, {
+      "top" : 638,
+      "left" : 881,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[1]/BUTTON[1]",
+      "width" : 84,
+      "height" : 28
+    }, {
+      "top" : 674,
+      "left" : 881,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[2]/BUTTON[1]",
+      "width" : 84,
+      "height" : 28
+    }, {
+      "top" : 709,
+      "left" : 881,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[3]/BUTTON[1]",
+      "width" : 84,
+      "height" : 28
+    }, {
+      "top" : 745,
+      "left" : 881,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[4]/BUTTON[1]",
+      "width" : 84,
+      "height" : 28
+    }, {
+      "top" : 781,
+      "left" : 881,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[5]/BUTTON[1]",
+      "width" : 84,
+      "height" : 28
+    }, {
+      "top" : 615,
+      "left" : 315,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[4]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[3]/BUTTON[1]",
+      "width" : 148,
+      "height" : 36
+    }, {
+      "top" : 615,
+      "left" : 825,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[4]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[3]/BUTTON[2]",
+      "width" : 58,
+      "height" : 36
+    }, {
+      "top" : 501,
+      "left" : 315,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[4]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]",
+      "width" : 568,
+      "height" : 68
+    }, {
+      "top" : 511,
+      "left" : 325,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[4]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]",
+      "width" : 494,
+      "height" : 48
+    }, {
+      "top" : 523,
+      "left" : 819,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[4]/FORM[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[2]",
+      "width" : 54,
+      "height" : 24
+    } ],
     "fanIn" : 1,
-    "fanOut" : 0,
-    "id" : 65,
-    "failedEvents" : [ ],
+    "fanOut" : 1,
+    "id" : 43,
+    "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/BUTTON[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[1]/BUTTON[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[2]/BUTTON[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[3]/BUTTON[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[4]/BUTTON[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[3]/DIV[1]/UL[1]/DIV[1]/DIV[1]/LI[5]/BUTTON[1]" ],
     "hasNearDuplicate" : false,
     "distToNearestState" : -1.0,
     "cluster" : -1,
-    "timeAdded" : 1791054394290,
-    "nearestState" : "state64"
+    "timeAdded" : 1794374827100,
+    "nearestState" : "state42"
   }, {
     "name" : "state28",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7",
+    "url" : "http://localhost:4200/-P682_L6dP7eRTfpG9ez/edit",
     "candidateElements" : [ {
-      "top" : 80,
-      "left" : 1254,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/A[1]",
-      "width" : 91,
-      "height" : 43
+      "top" : 543,
+      "left" : 229,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/BUTTON[1]",
+      "width" : 142,
+      "height" : 36
     }, {
-      "top" : 131,
-      "left" : 575,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/UL[1]/LI[1]/A[1]",
-      "width" : 94,
-      "height" : 44
-    }, {
-      "top" : 131,
-      "left" : 668,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/UL[1]/LI[2]/A[1]",
-      "width" : 126,
-      "height" : 44
-    }, {
-      "top" : 1004,
-      "left" : 1844,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[4]/A[1]",
-      "width" : 56,
-      "height" : 56
-    }, {
-      "top" : 10,
-      "left" : 1168,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/BUTTON[1]",
-      "width" : 192,
-      "height" : 43
-    }, {
-      "top" : 80,
-      "left" : 559,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]",
-      "width" : 177,
-      "height" : 52
-    }, {
-      "top" : 80,
-      "left" : 1143,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/BUTTON[1]",
-      "width" : 108,
-      "height" : 43
+      "top" : 632,
+      "left" : 214,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
+      "width" : 64,
+      "height" : 36
     } ],
     "fanIn" : 1,
     "fanOut" : 1,
@@ -1646,17 +1386,41 @@
     "hasNearDuplicate" : false,
     "distToNearestState" : -1.0,
     "cluster" : -1,
-    "timeAdded" : 1791054237097,
+    "timeAdded" : 1794374701954,
     "nearestState" : "state27"
   }, {
     "name" : "state27",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7/edit",
+    "url" : "http://localhost:4200/-P682_L6dP7eRTfpG9ez/transactions",
     "candidateElements" : [ {
-      "top" : 684,
-      "left" : 575,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
-      "width" : 62,
-      "height" : 36
+      "top" : 80,
+      "left" : 901,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/A[1]",
+      "width" : 90,
+      "height" : 43
+    }, {
+      "top" : 519,
+      "left" : 1138,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[4]/A[1]",
+      "width" : 56,
+      "height" : 56
+    }, {
+      "top" : 10,
+      "left" : 815,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/BUTTON[1]",
+      "width" : 191,
+      "height" : 43
+    }, {
+      "top" : 80,
+      "left" : 206,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]",
+      "width" : 178,
+      "height" : 52
+    }, {
+      "top" : 80,
+      "left" : 790,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/BUTTON[1]",
+      "width" : 108,
+      "height" : 43
     } ],
     "fanIn" : 1,
     "fanOut" : 1,
@@ -1665,75 +1429,99 @@
     "hasNearDuplicate" : false,
     "distToNearestState" : -1.0,
     "cluster" : -1,
-    "timeAdded" : 1791054234197,
+    "timeAdded" : 1794374694915,
     "nearestState" : "state26"
   }, {
     "name" : "state26",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7/edit",
+    "url" : "http://localhost:4200/-P682_L6dP7eRTfpG9ez",
     "candidateElements" : [ {
-      "top" : 543,
-      "left" : 590,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[1]/DIV[1]/DIV[3]/BUTTON[1]",
-      "width" : 141,
-      "height" : 36
+      "top" : 80,
+      "left" : 894,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/A[1]",
+      "width" : 90,
+      "height" : 43
     }, {
-      "top" : 632,
-      "left" : 575,
-      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
-      "width" : 62,
-      "height" : 36
+      "top" : 131,
+      "left" : 308,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/UL[1]/LI[2]/A[1]",
+      "width" : 126,
+      "height" : 44
+    }, {
+      "top" : 563,
+      "left" : 1123,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[4]/A[1]",
+      "width" : 56,
+      "height" : 56
+    }, {
+      "top" : 54,
+      "left" : 808,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/BUTTON[1]",
+      "width" : 191,
+      "height" : 43
+    }, {
+      "top" : 80,
+      "left" : 198,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]",
+      "width" : 178,
+      "height" : 52
+    }, {
+      "top" : 80,
+      "left" : 782,
+      "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/BUTTON[1]",
+      "width" : 108,
+      "height" : 43
     } ],
     "fanIn" : 1,
     "fanOut" : 1,
     "id" : 26,
-    "failedEvents" : [ ],
+    "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/A[1]" ],
     "hasNearDuplicate" : false,
     "distToNearestState" : -1.0,
     "cluster" : -1,
-    "timeAdded" : 1791054231391,
+    "timeAdded" : 1794374690058,
     "nearestState" : "state25"
   }, {
     "name" : "state25",
-    "url" : "http://localhost:4200/-P328G91nIDnhIDWMex7",
+    "url" : "http://localhost:4200/-P682_L6dP7eRTfpG9ez",
     "candidateElements" : [ {
       "top" : 80,
-      "left" : 1254,
+      "left" : 894,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/A[1]",
-      "width" : 91,
+      "width" : 90,
       "height" : 43
     }, {
       "top" : 131,
-      "left" : 575,
+      "left" : 214,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/UL[1]/LI[1]/A[1]",
       "width" : 94,
       "height" : 44
     }, {
       "top" : 131,
-      "left" : 668,
+      "left" : 308,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/UL[1]/LI[2]/A[1]",
       "width" : 126,
       "height" : 44
     }, {
-      "top" : 1004,
-      "left" : 1844,
+      "top" : 563,
+      "left" : 1123,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[4]/A[1]",
       "width" : 56,
       "height" : 56
     }, {
-      "top" : 10,
-      "left" : 1168,
+      "top" : 54,
+      "left" : 808,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/NAV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/BUTTON[1]",
-      "width" : 192,
+      "width" : 191,
       "height" : 43
     }, {
       "top" : 80,
-      "left" : 559,
+      "left" : 198,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]",
-      "width" : 177,
+      "width" : 178,
       "height" : 52
     }, {
       "top" : 80,
-      "left" : 1143,
+      "left" : 782,
       "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/BUTTON[1]",
       "width" : 108,
       "height" : 43
@@ -1741,11 +1529,11 @@
     "fanIn" : 1,
     "fanOut" : 1,
     "id" : 25,
-    "failedEvents" : [ ],
+    "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[3]/MAIN[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/A[1]" ],
     "hasNearDuplicate" : false,
     "distToNearestState" : -1.0,
     "cluster" : -1,
-    "timeAdded" : 1791054227923,
+    "timeAdded" : 1794374681772,
     "nearestState" : "state24"
   } ],
   "links" : [ {
@@ -1794,7 +1582,7 @@
     "source" : 15,
     "target" : 21,
     "text" : "Trip to Paris",
-    "element" : "Element{node=[A: null], tag=A, text=Trip to Paris, attributes={class=btn btn-default ember-view, href=/-P328G91nIDnhIDWMex7, id=ember808}}",
+    "element" : "Element{node=[A: null], tag=A, text=Trip to Paris, attributes={class=btn btn-default ember-view, href=/-P682_L6dP7eRTfpG9ez, id=ember808}}",
     "eventType" : "click"
   }, {
     "source" : 21,
@@ -1806,7 +1594,7 @@
     "source" : 22,
     "target" : 23,
     "text" : "Edit",
-    "element" : "Element{node=[A: null], tag=A, text=Edit, attributes={class=btn btn-link btn-lg ember-view, href=/-P328G91nIDnhIDWMex7/edit, id=ember938}}",
+    "element" : "Element{node=[A: null], tag=A, text=Edit, attributes={class=btn btn-link btn-lg ember-view, href=/-P682_L6dP7eRTfpG9ez/edit, id=ember938}}",
     "eventType" : "click"
   }, {
     "source" : 23,
@@ -1823,206 +1611,122 @@
   }, {
     "source" : 25,
     "target" : 26,
-    "text" : "Edit",
-    "element" : "Element{node=[A: null], tag=A, text=Edit, attributes={class=btn btn-link btn-lg ember-view, href=/-P328G91nIDnhIDWMex7/edit, id=ember1398}}",
+    "text" : "Overview",
+    "element" : "Element{node=[A: null], tag=A, text=Overview, attributes={href=, title=Overview}}",
     "eventType" : "click"
   }, {
     "source" : 26,
     "target" : 27,
-    "text" : "Add Participant",
-    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Add Participant, attributes={class=btn btn-primary add-user, data-ember-action=, data-ember-action-1467=1467, type=button}}",
+    "text" : "Transactions",
+    "element" : "Element{node=[A: null], tag=A, text=Transactions, attributes={href=, title=Transactions}}",
     "eventType" : "click"
   }, {
     "source" : 27,
     "target" : 28,
-    "text" : "Save",
-    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Save, attributes={class=btn btn-success save-event, data-ember-action=, data-ember-action-1468=1468, type=submit}}",
+    "text" : "Edit",
+    "element" : "Element{node=[A: null], tag=A, text=Edit, attributes={class=btn btn-link btn-lg ember-view, href=/-P682_L6dP7eRTfpG9ez/edit, id=ember1398}}",
     "eventType" : "click"
   }, {
     "source" : 28,
     "target" : 29,
-    "text" : "Edit",
-    "element" : "Element{node=[A: null], tag=A, text=Edit, attributes={class=btn btn-link btn-lg ember-view, href=/-P328G91nIDnhIDWMex7/edit, id=ember1602}}",
+    "text" : "Add Participant",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Add Participant, attributes={class=btn btn-primary add-user, data-ember-action=, data-ember-action-1521=1521, type=button}}",
     "eventType" : "click"
   }, {
     "source" : 29,
     "target" : 30,
-    "text" : "Add Participant",
-    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Add Participant, attributes={class=btn btn-primary add-user, data-ember-action=, data-ember-action-1661=1661, type=button}}",
+    "text" : "Save",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Save, attributes={class=btn btn-success save-event, data-ember-action=, data-ember-action-1522=1522, type=submit}}",
     "eventType" : "click"
   }, {
     "source" : 30,
     "target" : 31,
-    "text" : "Save",
-    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Save, attributes={class=btn btn-success save-event, data-ember-action=, data-ember-action-1662=1662, type=submit}}",
+    "text" : "",
+    "element" : "Element{node=[A: null], tag=A, text=, attributes={class=btn btn-primary btn-circle btn-add-transaction, data-ember-action=, data-ember-action-1677=1677, href=#, title=Add New Transaction}}",
     "eventType" : "click"
   }, {
     "source" : 31,
     "target" : 32,
-    "text" : "Edit",
-    "element" : "Element{node=[A: null], tag=A, text=Edit, attributes={class=btn btn-link btn-lg ember-view, href=/-P328G91nIDnhIDWMex7/edit, id=ember1813}}",
+    "text" : "Add With Details",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Add With Details, attributes={class=btn btn-default pull-left btn-add-with-details, data-dismiss=modal, data-ember-action=, data-ember-action-1782=1782, type=button}}",
     "eventType" : "click"
   }, {
     "source" : 32,
     "target" : 33,
-    "text" : "Add Participant",
-    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Add Participant, attributes={class=btn btn-primary add-user, data-ember-action=, data-ember-action-1877=1877, type=button}}",
+    "text" : "Save",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Save, attributes={class=btn btn-success save-transaction, data-ember-action=, data-ember-action-3162=3162, type=submit}}",
     "eventType" : "click"
   }, {
     "source" : 33,
     "target" : 34,
-    "text" : "Save",
-    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Save, attributes={class=btn btn-success save-event, data-ember-action=, data-ember-action-1878=1878, type=submit}}",
+    "text" : "Edit",
+    "element" : "Element{node=[A: null], tag=A, text=Edit, attributes={class=btn btn-link btn-lg ember-view, href=/-P682_L6dP7eRTfpG9ez/edit, id=ember3272}}",
     "eventType" : "click"
   }, {
     "source" : 34,
     "target" : 35,
-    "text" : "Edit",
-    "element" : "Element{node=[A: null], tag=A, text=Edit, attributes={class=btn btn-link btn-lg ember-view, href=/-P328G91nIDnhIDWMex7/edit, id=ember2046}}",
+    "text" : "Add Participant",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Add Participant, attributes={class=btn btn-primary add-user, data-ember-action=, data-ember-action-3336=3336, type=button}}",
     "eventType" : "click"
   }, {
     "source" : 35,
     "target" : 36,
-    "text" : "Add Participant",
-    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Add Participant, attributes={class=btn btn-primary add-user, data-ember-action=, data-ember-action-2115=2115, type=button}}",
+    "text" : "Save",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Save, attributes={class=btn btn-success save-event, data-ember-action=, data-ember-action-3337=3337, type=submit}}",
     "eventType" : "click"
   }, {
     "source" : 36,
     "target" : 37,
-    "text" : "Save",
-    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Save, attributes={class=btn btn-success save-event, data-ember-action=, data-ember-action-2116=2116, type=submit}}",
+    "text" : "",
+    "element" : "Element{node=[A: null], tag=A, text=, attributes={class=btn btn-primary btn-circle btn-add-transaction, data-ember-action=, data-ember-action-3522=3522, href=#, title=Add New Transaction}}",
+    "eventType" : "click"
+  }, {
+    "source" : 37,
+    "target" : 38,
+    "text" : "Add With Details",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Add With Details, attributes={class=btn btn-default pull-left btn-add-with-details, data-dismiss=modal, data-ember-action=, data-ember-action-3575=3575, type=button}}",
     "eventType" : "click"
   }, {
     "source" : 38,
-    "target" : 63,
-    "text" : "Edit",
-    "element" : "Element{node=[A: null], tag=A, text=Edit, attributes={class=btn btn-link btn-lg ember-view, href=/-P328G91nIDnhIDWMex7/edit, id=ember870}}",
-    "eventType" : "click"
-  }, {
-    "source" : 63,
-    "target" : 64,
-    "text" : "Add Participant",
-    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Add Participant, attributes={class=btn btn-primary add-user, data-ember-action=, data-ember-action-1149=1149, type=button}}",
-    "eventType" : "click"
-  }, {
-    "source" : 64,
-    "target" : 65,
+    "target" : 39,
     "text" : "Save",
-    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Save, attributes={class=btn btn-success save-event, data-ember-action=, data-ember-action-1150=1150, type=submit}}",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Save, attributes={class=btn btn-success save-transaction, data-ember-action=, data-ember-action-5150=5150, type=submit}}",
     "eventType" : "click"
   }, {
-    "source" : 66,
-    "target" : 63,
+    "source" : 39,
+    "target" : 40,
     "text" : "Edit",
-    "element" : "Element{node=[A: null], tag=A, text=Edit, attributes={class=btn btn-link btn-lg ember-view, href=/-P328G91nIDnhIDWMex7/edit, id=ember870}}",
+    "element" : "Element{node=[A: null], tag=A, text=Edit, attributes={class=btn btn-link btn-lg ember-view, href=/-P682_L6dP7eRTfpG9ez/edit, id=ember5219}}",
     "eventType" : "click"
   }, {
-    "source" : 66,
-    "target" : 72,
-    "text" : "Edit",
-    "element" : "Element{node=[A: null], tag=A, text=Edit, attributes={class=btn btn-link btn-lg ember-view, href=/-P328G91nIDnhIDWMex7/edit, id=ember875}}",
-    "eventType" : "click"
-  }, {
-    "source" : 72,
-    "target" : 73,
+    "source" : 40,
+    "target" : 41,
     "text" : "Add Participant",
-    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Add Participant, attributes={class=btn btn-primary add-user, data-ember-action=, data-ember-action-1159=1159, type=button}}",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Add Participant, attributes={class=btn btn-primary add-user, data-ember-action=, data-ember-action-5281=5281, type=button}}",
     "eventType" : "click"
   }, {
-    "source" : 73,
-    "target" : 74,
+    "source" : 41,
+    "target" : 42,
     "text" : "Save",
-    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Save, attributes={class=btn btn-success save-event, data-ember-action=, data-ember-action-1160=1160, type=submit}}",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Save, attributes={class=btn btn-success save-event, data-ember-action=, data-ember-action-5282=5282, type=submit}}",
     "eventType" : "click"
   }, {
-    "source" : 75,
-    "target" : 72,
-    "text" : "Edit",
-    "element" : "Element{node=[A: null], tag=A, text=Edit, attributes={class=btn btn-link btn-lg ember-view, href=/-P328G91nIDnhIDWMex7/edit, id=ember875}}",
+    "source" : 42,
+    "target" : 43,
+    "text" : "",
+    "element" : "Element{node=[A: null], tag=A, text=, attributes={class=btn btn-primary btn-circle btn-add-transaction, data-ember-action=, data-ember-action-5488=5488, href=#, title=Add New Transaction}}",
     "eventType" : "click"
   }, {
-    "source" : 75,
-    "target" : 81,
-    "text" : "Edit",
-    "element" : "Element{node=[A: null], tag=A, text=Edit, attributes={class=btn btn-link btn-lg ember-view, href=/-P328G91nIDnhIDWMex7/edit, id=ember879}}",
+    "source" : 43,
+    "target" : 44,
+    "text" : "Add With Details",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Add With Details, attributes={class=btn btn-default pull-left btn-add-with-details, data-dismiss=modal, data-ember-action=, data-ember-action-5541=5541, type=button}}",
     "eventType" : "click"
   }, {
-    "source" : 81,
-    "target" : 82,
-    "text" : "Add Participant",
-    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Add Participant, attributes={class=btn btn-primary add-user, data-ember-action=, data-ember-action-1168=1168, type=button}}",
-    "eventType" : "click"
-  }, {
-    "source" : 82,
-    "target" : 83,
+    "source" : 44,
+    "target" : 45,
     "text" : "Save",
-    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Save, attributes={class=btn btn-success save-event, data-ember-action=, data-ember-action-1169=1169, type=submit}}",
-    "eventType" : "click"
-  }, {
-    "source" : 84,
-    "target" : 81,
-    "text" : "Edit",
-    "element" : "Element{node=[A: null], tag=A, text=Edit, attributes={class=btn btn-link btn-lg ember-view, href=/-P328G91nIDnhIDWMex7/edit, id=ember879}}",
-    "eventType" : "click"
-  }, {
-    "source" : 84,
-    "target" : 90,
-    "text" : "Edit",
-    "element" : "Element{node=[A: null], tag=A, text=Edit, attributes={class=btn btn-link btn-lg ember-view, href=/-P328G91nIDnhIDWMex7/edit, id=ember883}}",
-    "eventType" : "click"
-  }, {
-    "source" : 90,
-    "target" : 91,
-    "text" : "Add Participant",
-    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Add Participant, attributes={class=btn btn-primary add-user, data-ember-action=, data-ember-action-1177=1177, type=button}}",
-    "eventType" : "click"
-  }, {
-    "source" : 91,
-    "target" : 92,
-    "text" : "Save",
-    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Save, attributes={class=btn btn-success save-event, data-ember-action=, data-ember-action-1178=1178, type=submit}}",
-    "eventType" : "click"
-  }, {
-    "source" : 93,
-    "target" : 90,
-    "text" : "Edit",
-    "element" : "Element{node=[A: null], tag=A, text=Edit, attributes={class=btn btn-link btn-lg ember-view, href=/-P328G91nIDnhIDWMex7/edit, id=ember883}}",
-    "eventType" : "click"
-  }, {
-    "source" : 93,
-    "target" : 99,
-    "text" : "Edit",
-    "element" : "Element{node=[A: null], tag=A, text=Edit, attributes={class=btn btn-link btn-lg ember-view, href=/-P328G91nIDnhIDWMex7/edit, id=ember887}}",
-    "eventType" : "click"
-  }, {
-    "source" : 99,
-    "target" : 100,
-    "text" : "Add Participant",
-    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Add Participant, attributes={class=btn btn-primary add-user, data-ember-action=, data-ember-action-1186=1186, type=button}}",
-    "eventType" : "click"
-  }, {
-    "source" : 100,
-    "target" : 101,
-    "text" : "Save",
-    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Save, attributes={class=btn btn-success save-event, data-ember-action=, data-ember-action-1187=1187, type=submit}}",
-    "eventType" : "click"
-  }, {
-    "source" : 102,
-    "target" : 99,
-    "text" : "Edit",
-    "element" : "Element{node=[A: null], tag=A, text=Edit, attributes={class=btn btn-link btn-lg ember-view, href=/-P328G91nIDnhIDWMex7/edit, id=ember887}}",
-    "eventType" : "click"
-  }, {
-    "source" : 102,
-    "target" : 108,
-    "text" : "Edit",
-    "element" : "Element{node=[A: null], tag=A, text=Edit, attributes={class=btn btn-link btn-lg ember-view, href=/-P328G91nIDnhIDWMex7/edit, id=ember891}}",
-    "eventType" : "click"
-  }, {
-    "source" : 108,
-    "target" : 109,
-    "text" : "Add Participant",
-    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Add Participant, attributes={class=btn btn-primary add-user, data-ember-action=, data-ember-action-1195=1195, type=button}}",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Save, attributes={class=btn btn-success save-transaction, data-ember-action=, data-ember-action-7379=7379, type=submit}}",
     "eventType" : "click"
   } ]
 }

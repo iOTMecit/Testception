@@ -1,0 +1,93 @@
+
+============================================================
+ Checking system requirements
+============================================================
+Repository : /home/mecit/workspace/Testception-github
+Application: splittypie
+Strategy   : Checked
+Mode       : coverage
+Headless   : true
+
+============================================================
+ Coverage-only mode
+============================================================
+Existing Selenium4 tests: 213
+
+============================================================
+ Applying adaptive Selenium4 runtime
+============================================================
+Adaptive Selenium4 runtime already installed: /home/mecit/workspace/Testception-github/dante/applications/splittypie/testsuite-splittypie-selenium4/src/test/java/tests/GeneratedTestSuiteFiredTest.java
+Wait scale : 0.20
+Highlight  : false
+Console    : progress
+
+============================================================
+ Preparing Java 17
+============================================================
+openjdk version "17.0.21.0.3" 2026-10-24
+OpenJDK Runtime Environment (build 17.0.21.0.3+1-1-26.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 17.0.21.0.3+1-1-26.04.1-Ubuntu, mixed mode, sharing)
+
+============================================================
+ Configuring application-aware coverage
+============================================================
+Postprocess : true (always)
+
+============================================================
+ Compiling Selenium4 test suite
+============================================================
+Selenium4 compile: PASS
+App URL     : http://localhost:4200
+Coverage mode: sourcemap
+Main script : splittypie
+Sourcemap   : http://localhost:4200/assets/splittypie.map
+Source root : splittypie
+Reset       : /home/mecit/workspace/Testception-github/dante/applications/splittypie/testsuite-splittypie-selenium4/scripts/reset-testception-app.sh
+
+============================================================
+ Running Testception coverage experiment
+============================================================
+[--------------------------------]   0.00%  DANTE: 0/213  overall: 0/426  elapsed 00:00:09[--------------------------------]   0.23%  DANTE: 1/213  overall: 1/426  elapsed 00:00:11[--------------------------------]   0.47%  DANTE: 2/213  overall: 2/426  elapsed 00:00:12[--------------------------------]   0.70%  DANTE: 3/213  overall: 3/426  elapsed 00:00:14[--------------------------------]   0.94%  DANTE: 4/213  overall: 4/426  elapsed 00:00:16[--------------------------------]   1.17%  DANTE: 5/213  overall: 5/426  elapsed 00:00:18[--------------------------------]   1.41%  DANTE: 6/213  overall: 6/426  elapsed 00:00:21[#-------------------------------]   1.64%  DANTE: 7/213  overall: 7/426  elapsed 00:00:23[#-------------------------------]   1.88%  DANTE: 8/213  overall: 8/426  elapsed 00:00:24[#-------------------------------]   2.11%  DANTE: 9/213  overall: 9/426  elapsed 00:00:26[#-------------------------------]   2.35%  DANTE: 10/213  overall: 10/426  elapsed 00:00:27[#-------------------------------]   2.58%  DANTE: 11/213  overall: 11/426  elapsed 00:00:29[#-------------------------------]   2.82%  DANTE: 12/213  overall: 12/426  elapsed 00:00:31[#-------------------------------]   3.05%  DANTE: 13/213  overall: 13/426  elapsed 00:00:32[#-------------------------------]   3.29%  DANTE: 14/213  overall: 14/426  elapsed 00:00:34[#-------------------------------]   3.52%  DANTE: 15/213  overall: 15/426  elapsed 00:00:42[#-------------------------------]   3.76%  DANTE: 16/213  overall: 16/426  elapsed 00:01:28[#-------------------------------]   3.99%  DANTE: 17/213  overall: 17/426  elapsed 00:02:10[#-------------------------------]   4.23%  DANTE: 18/213  overall: 18/426  elapsed 00:02:54[#-------------------------------]   4.46%  DANTE: 19/213  overall: 19/426  elapsed 00:03:36[##------------------------------]   4.69%  DANTE: 20/213  overall: 20/426  elapsed 00:04:22[##------------------------------]   4.93%  DANTE: 21/213  overall: 21/426  elapsed 00:04:54[##------------------------------]   5.16%  DANTE: 22/213  overall: 22/426  elapsed 00:05:16[##------------------------------]   5.40%  DANTE: 23/213  overall: 23/426  elapsed 00:05:37[##------------------------------]   5.63%  DANTE: 24/213  overall: 24/426  elapsed 00:05:57[##------------------------------]   5.87%  DANTE: 25/213  overall: 25/426  elapsed 00:06:21[##------------------------------]   6.10%  DANTE: 26/213  overall: 26/426  elapsed 00:06:39[##------------------------------]   6.34%  DANTE: 27/213  overall: 27/426  elapsed 00:07:01[##------------------------------]   6.57%  DANTE: 28/213  overall: 28/426  elapsed 00:07:15[##------------------------------]   6.81%  DANTE: 29/213  overall: 29/426  elapsed 00:07:28[##------------------------------]   7.04%  DANTE: 30/213  overall: 30/426  elapsed 00:07:40[##------------------------------]   7.28%  DANTE: 31/213  overall: 31/426  elapsed 00:07:49[##------------------------------]   7.51%  DANTE: 32/213  overall: 32/426  elapsed 00:07:56[##------------------------------]   7.75%  DANTE: 33/213  overall: 33/426  elapsed 00:08:01[###-----------------------------]   7.98%  DANTE: 34/213  overall: 34/426  elapsed 00:08:03                                                                                            SELENIUM4_COVERAGE_SUITE: mode=DANTE | covered=221783 | total=272515 | percent=81.3838 | scripts=1 | output=/home/mecit/workspace/Testception-github/coverage-results/splittypie/selenium4-three-metrics/dante-compatible-run
+[###-----------------------------]   7.98%  DANTE: 34/213  overall: 34/426  elapsed 00:08:03[###-----------------------------]   7.98%  MODERN_RAW: 0/213  overall: 34/426  elapsed 00:08:12[###-----------------------------]   8.22%  MODERN_RAW: 1/213  overall: 35/426  elapsed 00:08:14[###-----------------------------]   8.45%  MODERN_RAW: 2/213  overall: 36/426  elapsed 00:08:17[###-----------------------------]   8.69%  MODERN_RAW: 3/213  overall: 37/426  elapsed 00:08:19[###-----------------------------]   8.92%  MODERN_RAW: 4/213  overall: 38/426  elapsed 00:08:21[###-----------------------------]   9.15%  MODERN_RAW: 5/213  overall: 39/426  elapsed 00:08:24[###-----------------------------]   9.39%  MODERN_RAW: 6/213  overall: 40/426  elapsed 00:08:28[###-----------------------------]   9.62%  MODERN_RAW: 7/213  overall: 41/426  elapsed 00:08:30[###-----------------------------]   9.86%  MODERN_RAW: 8/213  overall: 42/426  elapsed 00:08:32[###-----------------------------]  10.09%  MODERN_RAW: 9/213  overall: 43/426  elapsed 00:08:34[###-----------------------------]  10.33%  MODERN_RAW: 10/213  overall: 44/426  elapsed 00:08:37[###-----------------------------]  10.56%  MODERN_RAW: 11/213  overall: 45/426  elapsed 00:08:39[###-----------------------------]  10.80%  MODERN_RAW: 12/213  overall: 46/426  elapsed 00:08:41[####----------------------------]  11.03%  MODERN_RAW: 13/213  overall: 47/426  elapsed 00:08:43[####----------------------------]  11.27%  MODERN_RAW: 14/213  overall: 48/426  elapsed 00:08:45[####----------------------------]  11.50%  MODERN_RAW: 15/213  overall: 49/426  elapsed 00:08:55[####----------------------------]  11.74%  MODERN_RAW: 16/213  overall: 50/426  elapsed 00:09:39[####----------------------------]  11.97%  MODERN_RAW: 17/213  overall: 51/426  elapsed 00:10:26[####----------------------------]  12.21%  MODERN_RAW: 18/213  overall: 52/426  elapsed 00:11:08[####----------------------------]  12.44%  MODERN_RAW: 19/213  overall: 53/426  elapsed 00:11:54[####----------------------------]  12.68%  MODERN_RAW: 20/213  overall: 54/426  elapsed 00:12:37[####----------------------------]  12.91%  MODERN_RAW: 21/213  overall: 55/426  elapsed 00:13:12[####----------------------------]  13.15%  MODERN_RAW: 22/213  overall: 56/426  elapsed 00:13:38[####----------------------------]  13.38%  MODERN_RAW: 23/213  overall: 57/426  elapsed 00:14:02[####----------------------------]  13.62%  MODERN_RAW: 24/213  overall: 58/426  elapsed 00:14:23[####----------------------------]  13.85%  MODERN_RAW: 25/213  overall: 59/426  elapsed 00:14:46[#####---------------------------]  14.08%  MODERN_RAW: 26/213  overall: 60/426  elapsed 00:15:04[#####---------------------------]  14.32%  MODERN_RAW: 27/213  overall: 61/426  elapsed 00:15:26[#####---------------------------]  14.55%  MODERN_RAW: 28/213  overall: 62/426  elapsed 00:15:44[#####---------------------------]  14.79%  MODERN_RAW: 29/213  overall: 63/426  elapsed 00:15:57[#####---------------------------]  15.02%  MODERN_RAW: 30/213  overall: 64/426  elapsed 00:16:09[#####---------------------------]  15.26%  MODERN_RAW: 31/213  overall: 65/426  elapsed 00:16:21[#####---------------------------]  15.49%  MODERN_RAW: 32/213  overall: 66/426  elapsed 00:16:29[#####---------------------------]  15.73%  MODERN_RAW: 33/213  overall: 67/426  elapsed 00:16:31[#####---------------------------]  15.96%  MODERN_RAW: 34/213  overall: 68/426  elapsed 00:16:36                                                                                                 SELENIUM4_COVERAGE_SUITE: mode=MODERN_RAW | covered=3354835 | total=4752733 | percent=70.5875 | scripts=3 | output=/home/mecit/workspace/Testception-github/coverage-results/splittypie/selenium4-three-metrics/modern-raw-run
+[#####---------------------------]  15.96%  MODERN_RAW: 34/213  overall: 68/426  elapsed 00:16:36                                                                                                 THREE_COVERAGE_RESULTS
+DANTE-compatible : 70.1072%
+Modern application: 79.847014%
+Raw bundle       : 70.587491%
+Output           : /home/mecit/workspace/Testception-github/coverage-results/splittypie/selenium4-three-metrics
+
+Final reports:
+TESTCEPTION_PROGRESS_COMPLETE | observed_test_executions=68/426 | step_skipped=222 | elapsed=00:16:37
+
+============================================================
+ Testception completed successfully
+============================================================
+
+============================================================
+ TESTCEPTION TIMING SUMMARY
+============================================================
+LLM scenario generation : skipped
+Generated test execution: 00:16:37
+Total runner time       : 00:16:39
+Wait scale              : 0.20
+Console mode            : progress
+============================================================
+
+# Three-Metric Coverage Summary
+
+| Metric | Result | Covered / total | Primary use |
+|---|---:|---:|---|
+| DANTE-compatible coverage | **70.1072%** | 191,052 / 272,514 character units | Academic comparison with DANTE |
+| Modern application coverage | **79.847014%** | 2,714 / 3,399 source-mapped lines | Technical effectiveness on application-owned code |
+| Raw bundle coverage | **70.587491%** | 3,354,835 / 4,752,733 generated bytes | Runtime/collector diagnostics |
+
+## Interpretation
+
+- **DANTE-compatible** intentionally reproduces DANTE's historical main.js, source-map-line, character-unit and function-range behavior. It is the comparison metric, not the preferred modern quality metric.
+- **Modern application coverage** excludes non-application source-map entries and reports original source-mapped line coverage. This is the primary technical result.
+- **Raw bundle coverage** includes every JavaScript bundle accepted by the collector. Framework and vendor size can dominate it, so it is diagnostic rather than a source-code quality result.
+
+## DANTE compatibility qualification
+
+SourceMapParser.java is now ported explicitly: source-name filtering, per-source inclusive min/max generated-line ranges, zero-based generated line values, and the supplied implementation's empty-exclusion behavior are represented. With an empty src_code_files_to_exclude value and emptyExclusionBehavior=java, no source file matches and DANTE falls back to all main.js lines because ScriptRangeCoverage treats an empty line-range set as unfiltered. Use ignore_empty only when reproducing a known patched historical runtime.
+Results: /home/mecit/workspace/Testception-github/coverage-results/splittypie/selenium4-three-metrics
+Log    : /home/mecit/workspace/Testception-github/logs/splittypie-coverage-three-coverage.log

@@ -1,0 +1,34 @@
+{
+  "status": "RUN_FAILED",
+  "app": "petclinic",
+  "tests": "tests.GeneratedTestSuiteFiredTest#test000+test001",
+  "mode": "reuse_existing_generated_suite_no_crawl_no_llm",
+  "git_commit": "90da17b28d3a12c0806a80d4e692f391afce0243",
+  "git_status_short": "M README.md\n M Testception/rlm_project/mentor_orchestrator.py\n M Testception/rlm_project/worker_agent.py\n D apply-llm-comparison-fixes-v1.py\n D apply-llm-resource-metrics-v1.py\n M crawljax/core/src/main/java/com/crawljax/browser/WebDriverBrowserBuilder.java\n M dante/applications/dimeshift/localhost/crawl-with-inputs/alchemyGraph.json\n M dante/applications/dimeshift/localhost/crawl-with-inputs/index.html\n M dante/applications/dimeshift/localhost/crawl-with-inputs/result.json\n M dante/applications",
+  "chrome": "Google Chrome 154.0.8037.97",
+  "java": "openjdk version \"17.0.21.0.3\" 2026-10-24\nOpenJDK Runtime Environment (build 17.0.21.0.3+1-1-26.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.21.0.3+1-1-26.04.1-Ubuntu, mixed mode, sharing)",
+  "host": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+  "collector_sha256": "e2d522b32239302c95cd45ef2b30ddb5e5b6b88ba0a70fbbf37f745c06048127",
+  "generated_suite_sha256": "2aca0a89f6fa403f3c8f704cd1c05648ffefa7d0f238c3700fc1b9cedf543390",
+  "reset_command": "/home/mecit/workspace/Testception-github/dante/applications/petclinic/testsuite-petclinic-selenium4/scripts/reset-petclinic.sh",
+  "reset_sha256": "8f68d6aecfaa1b9d9b7ecfe78e675f14c36bdd81b8657b3aeafaac78baa3a438",
+  "crawl_result_sha256": "ca3cb80a10671a5983293ba0c307704bfdfc0ca61ccf0bddd1b42a64356c6d2d",
+  "browser_recycle_every": 1,
+  "dump_raw_cdp": true,
+  "coverage_passes": [
+    "dante-compatible",
+    "modern-raw"
+  ],
+  "coverage_profile": {
+    "TESTCEPTION_APP_URL": "http://localhost:3000",
+    "TESTCEPTION_DANTE_INCLUDE_REGEX": "^http://localhost:3000/(?:.*/)?main\\.js(?:\\?.*)?$",
+    "TESTCEPTION_RAW_INCLUDE_REGEX": "^http://localhost:3000/.*\\.js(?:\\?.*)?$",
+    "TESTCEPTION_SOURCEMAP_URL": "http://localhost:3000/main.js.map",
+    "TESTCEPTION_MAIN_SCRIPT_REGEX": "(?:^|/)main\\.js(?:\\?.*)?$",
+    "TESTCEPTION_APP_SOURCE_INCLUDE_REGEX": "(?:^|/)(?:src|app)/",
+    "TESTCEPTION_APP_SOURCE_EXCLUDE_REGEX": "(?:^|/)(?:node_modules|vendor|webpack)(?:/|$)",
+    "TESTCEPTION_DANTE_SRC_CODE_FOLDER": "src",
+    "TESTCEPTION_WAIT_SCALE": "1.0"
+  },
+  "runner_exit_code": 130
+}

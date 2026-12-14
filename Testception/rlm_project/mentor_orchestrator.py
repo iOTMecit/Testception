@@ -4,7 +4,12 @@ import sys
 import ast
 import re
 from crawljax_parser import extract_actionable_skeleton, generate_worker_prompt
-from worker_agent import ask_worker_llm, build_fallback_decision, validate_llm_decision
+# TESTCEPTION_RQ2_MENTOR_HISTORY_V3
+from worker_agent import (
+    ask_worker_llm, build_fallback_decision, validate_llm_decision,
+    remember_conversation_turn, get_conversation_history_stats,
+    get_conversation_history_mode, reset_conversation_history,
+)
 from dante_suite_generator import generate_dante_suites
 from pathlib import Path
 
@@ -2807,20 +2812,20 @@ def recursive_explore(
         )
 
         decision = None
+        decision_from_valid_llm = False
 
         for attempt in range(2):
             llm_text = ask_worker_llm(
-                prompt,
-                elements=elements,
+                prompt, elements=elements,
                 visited_ids=memory_visited_ids[current_state],
-                preferred_xpaths=preferred_xpaths,
-                max_actions=15
+                preferred_xpaths=preferred_xpaths, max_actions=15,
+                state_key=current_state,
             )
-
             parsed = parse_llm_response(llm_text)
+            provider_fallback = bool(isinstance(parsed, dict) and parsed.get("_testception_provider_error"))
             decision = validate_llm_decision(parsed, elements) if parsed else None
-
             if decision:
+                decision_from_valid_llm = not provider_fallback
                 break
 
             print(f"⚠️ Parse/validate başarısız (deneme {attempt + 1}): {repr(llm_text)}")
@@ -2861,6 +2866,8 @@ def recursive_explore(
         first_action = actions_list[0]
         if first_action.get("selected_id") == "NONE" or first_action.get("action") == "BACKTRACK":
             print(f"🔙 Worker LLM backtrack istedi: {decision.get('scenario_reason', '')}")
+            if decision_from_valid_llm:
+                remember_conversation_turn(current_state,prompt,{"scenario_reason":decision.get("scenario_reason",""),"actions":[{"selected_id":"NONE","action":"BACKTRACK","input_value":"","robust_xpath":""}]})
             add_scenario_if_new(current_path.copy())
 
             if try_resume_after_graph_gap(
@@ -2891,6 +2898,7 @@ def recursive_explore(
         dom_only_leaf = False
 
         seen_action_keys_in_response = set()
+        effective_history_actions = []
 
         for act in actions_list:
             sid = act.get("selected_id")
@@ -3111,6 +3119,7 @@ def recursive_explore(
 
             temp_path.append(step)
             applied_any_action = True
+            effective_history_actions.append({"selected_id":sid,"action":action,"input_value":input_value,"robust_xpath":stable_xpath})
             if (
                 action == "click"
                 and exploration_mode == "DOM_FALLBACK"
@@ -3156,6 +3165,11 @@ def recursive_explore(
                 f"   ✅ LLM Adım: {action.upper()} -> {step['element']} | "
                 f"{stable_xpath} | value={repr(input_value)} | feature={feature}"
             )
+
+        if decision_from_valid_llm and effective_history_actions:
+            remember_conversation_turn(current_state,prompt,{"scenario_reason":scenario_reason,"actions":effective_history_actions})
+        elif decision_from_valid_llm and not effective_history_actions and get_conversation_history_mode() != "NOHISTORY":
+            print("🧠 HISTORY_COMMIT_SKIPPED | "+f"mode={get_conversation_history_mode()} | state={current_state.replace('.html','')} | reason=no_effective_action")
 
         if dom_only_leaf:
             add_scenario_if_new(
@@ -3310,6 +3324,7 @@ if __name__ == "__main__":
             "exploration exhaustion."
         )
 
+    reset_conversation_history()
     initial_unexplored = count_unexplored_recorded_edges()
     print(
         f"🧭 Initial unique unexplored result.json edges: "
@@ -3337,10 +3352,11 @@ if __name__ == "__main__":
             "incelenmeli."
         )
 
+    history_stats=get_conversation_history_stats()
+    print("🧠 HISTORY_SUMMARY | "+f"mode={history_stats.get('mode')} | stored_turns={history_stats.get('turns')} | states={history_stats.get('states')} | selection_calls={history_stats.get('selection_calls')}")
+    if history_stats.get("mode") in {"LOCAL","GLOBAL"}:
+        print("🧠 HISTORY_RETENTION_SUMMARY | "+f"calls={history_stats.get('selection_calls',0)} | retained_avg={history_stats.get('retained_turns_avg',0.0):.2f} | retained_min={history_stats.get('retained_turns_min',0)} | retained_max={history_stats.get('retained_turns_max',0)} | max_input_utilization={history_stats.get('max_input_utilization_pct',0.0):.2f}%")
     print("=" * 50)
-
-
-
 
     generate_dante_suites(
             all_test_scenarios,

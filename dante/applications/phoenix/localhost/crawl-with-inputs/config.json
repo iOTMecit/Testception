@@ -38,8 +38,8 @@
         "text" : "",
         "id" : "id2047526627",
         "eventType" : "click",
-        "withXpathExpression" : null,
-        "eventableCondition" : null
+        "eventableCondition" : null,
+        "withXpathExpression" : null
       }, {
         "tagName" : "BUTTON",
         "attributeName" : "",
@@ -47,8 +47,8 @@
         "text" : "",
         "id" : "id1908316405",
         "eventType" : "click",
-        "withXpathExpression" : null,
-        "eventableCondition" : null
+        "eventableCondition" : null,
+        "withXpathExpression" : null
       }, {
         "tagName" : "INPUT",
         "attributeName" : "type",
@@ -56,13 +56,13 @@
         "text" : "",
         "id" : "id1873653341",
         "eventType" : "click",
-        "withXpathExpression" : "//INPUT[@type='submit']",
         "eventableCondition" : {
           "id" : "id1873653341",
           "conditions" : [ ],
           "inXPath" : "//INPUT[@type='submit']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//INPUT[@type='submit']"
       }, {
         "tagName" : "INPUT",
         "attributeName" : "type",
@@ -70,13 +70,13 @@
         "text" : "",
         "id" : "id25126016",
         "eventType" : "click",
-        "withXpathExpression" : "//INPUT[@type='button']",
         "eventableCondition" : {
           "id" : "id25126016",
           "conditions" : [ ],
           "inXPath" : "//INPUT[@type='button']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//INPUT[@type='button']"
       }, {
         "tagName" : "BUTTON",
         "attributeName" : "",
@@ -84,13 +84,13 @@
         "text" : "Sign in",
         "id" : "id66233253",
         "eventType" : "click",
-        "withXpathExpression" : "//BUTTON[text()='Sign in']",
         "eventableCondition" : {
           "id" : "id66233253",
           "conditions" : [ ],
           "inXPath" : "//BUTTON[text()='Sign in']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//BUTTON[text()='Sign in']"
       }, {
         "tagName" : "A",
         "attributeName" : "id",
@@ -98,13 +98,13 @@
         "text" : "",
         "id" : "id2008362258",
         "eventType" : "click",
-        "withXpathExpression" : "//A[@id='add_new_board']",
         "eventableCondition" : {
           "id" : "id2008362258",
           "conditions" : [ ],
           "inXPath" : "//A[@id='add_new_board']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//A[@id='add_new_board']"
       }, {
         "tagName" : "A",
         "attributeName" : "",
@@ -112,13 +112,13 @@
         "text" : "",
         "id" : "id760563749",
         "eventType" : "click",
-        "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[1]",
         "eventableCondition" : {
           "id" : "id760563749",
           "conditions" : [ ],
           "inXPath" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[1]",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[1]"
       }, {
         "tagName" : "DIV",
         "attributeName" : "class",
@@ -126,13 +126,13 @@
         "text" : "",
         "id" : "id1753447031",
         "eventType" : "click",
-        "withXpathExpression" : "//DIV[@class='board add-new']",
         "eventableCondition" : {
           "id" : "id1753447031",
           "conditions" : [ ],
           "inXPath" : "//DIV[@class='board add-new']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//DIV[@class='board add-new']"
       }, {
         "tagName" : "DIV",
         "attributeName" : "class",
@@ -140,13 +140,13 @@
         "text" : "",
         "id" : "id1810132623",
         "eventType" : "click",
-        "withXpathExpression" : "//DIV[@class='board']",
         "eventableCondition" : {
           "id" : "id1810132623",
           "conditions" : [ ],
           "inXPath" : "//DIV[@class='board']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//DIV[@class='board']"
       }, {
         "tagName" : "BUTTON",
         "attributeName" : "",
@@ -154,13 +154,13 @@
         "text" : "Create board",
         "id" : "id895947612",
         "eventType" : "click",
-        "withXpathExpression" : "//BUTTON[text()='Create board']",
         "eventableCondition" : {
           "id" : "id895947612",
           "conditions" : [ ],
           "inXPath" : "//BUTTON[text()='Create board']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//BUTTON[text()='Create board']"
       }, {
         "tagName" : "A",
         "attributeName" : "",
@@ -168,13 +168,13 @@
         "text" : "Boards",
         "id" : "id846492085",
         "eventType" : "click",
-        "withXpathExpression" : "//A[text()='Boards']",
         "eventableCondition" : {
           "id" : "id846492085",
           "conditions" : [ ],
           "inXPath" : "//A[text()='Boards']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//A[text()='Boards']"
       }, {
         "tagName" : "A",
         "attributeName" : "",
@@ -182,13 +182,13 @@
         "text" : "Add new board...",
         "id" : "id1096283470",
         "eventType" : "click",
-        "withXpathExpression" : "//A[text()='Add new board...']",
         "eventableCondition" : {
           "id" : "id1096283470",
           "conditions" : [ ],
           "inXPath" : "//A[text()='Add new board...']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//A[text()='Add new board...']"
       }, {
         "tagName" : "DIV",
         "attributeName" : "",
@@ -196,13 +196,13 @@
         "text" : "Add new list...",
         "id" : "id152005629",
         "eventType" : "click",
-        "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]",
         "eventableCondition" : {
           "id" : "id152005629",
           "conditions" : [ ],
           "inXPath" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"
       }, {
         "tagName" : "DIV",
         "attributeName" : "",
@@ -210,13 +210,13 @@
         "text" : "Add new list...",
         "id" : "id75457651",
         "eventType" : "click",
-        "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]",
         "eventableCondition" : {
           "id" : "id75457651",
           "conditions" : [ ],
           "inXPath" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]"
       }, {
         "tagName" : "DIV",
         "attributeName" : "",
@@ -224,13 +224,13 @@
         "text" : "Add new list...",
         "id" : "id362239120",
         "eventType" : "click",
-        "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[3]",
         "eventableCondition" : {
           "id" : "id362239120",
           "conditions" : [ ],
           "inXPath" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[3]",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[3]"
       }, {
         "tagName" : "BUTTON",
         "attributeName" : "",
@@ -238,13 +238,13 @@
         "text" : "Save list",
         "id" : "id1796488937",
         "eventType" : "click",
-        "withXpathExpression" : "//BUTTON[text()='Save list']",
         "eventableCondition" : {
           "id" : "id1796488937",
           "conditions" : [ ],
           "inXPath" : "//BUTTON[text()='Save list']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//BUTTON[text()='Save list']"
       }, {
         "tagName" : "A",
         "attributeName" : "",
@@ -252,13 +252,13 @@
         "text" : "Add a new card...",
         "id" : "id423031029",
         "eventType" : "click",
-        "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1][not(.//DIV[contains(@class, 'card-content')])]",
         "eventableCondition" : {
           "id" : "id423031029",
           "conditions" : [ ],
           "inXPath" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1][not(.//DIV[contains(@class, 'card-content')])]",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1][not(.//DIV[contains(@class, 'card-content')])]"
       }, {
         "tagName" : "A",
         "attributeName" : "",
@@ -266,13 +266,13 @@
         "text" : "Add a new card...",
         "id" : "id1712669532",
         "eventType" : "click",
-        "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2][not(.//DIV[contains(@class, 'card-content')])]",
         "eventableCondition" : {
           "id" : "id1712669532",
           "conditions" : [ ],
           "inXPath" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2][not(.//DIV[contains(@class, 'card-content')])]",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2][not(.//DIV[contains(@class, 'card-content')])]"
       }, {
         "tagName" : "A",
         "attributeName" : "",
@@ -280,13 +280,13 @@
         "text" : "Add a new card...",
         "id" : "id1225373914",
         "eventType" : "click",
-        "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[3][not(.//DIV[contains(@class, 'card-content')])]",
         "eventableCondition" : {
           "id" : "id1225373914",
           "conditions" : [ ],
           "inXPath" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[3][not(.//DIV[contains(@class, 'card-content')])]",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[3][not(.//DIV[contains(@class, 'card-content')])]"
       }, {
         "tagName" : "BUTTON",
         "attributeName" : "",
@@ -294,13 +294,13 @@
         "text" : "Add",
         "id" : "id60830820",
         "eventType" : "click",
-        "withXpathExpression" : "//BUTTON[text()='Add']",
         "eventableCondition" : {
           "id" : "id60830820",
           "conditions" : [ ],
           "inXPath" : "//BUTTON[text()='Add']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//BUTTON[text()='Add']"
       }, {
         "tagName" : "DIV",
         "attributeName" : "class",
@@ -308,13 +308,13 @@
         "text" : "",
         "id" : "id759156157",
         "eventType" : "click",
-        "withXpathExpression" : "//DIV[@class='card-content']",
         "eventableCondition" : {
           "id" : "id759156157",
           "conditions" : [ ],
           "inXPath" : "//DIV[@class='card-content']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//DIV[@class='card-content']"
       }, {
         "tagName" : "A",
         "attributeName" : "",
@@ -322,13 +322,13 @@
         "text" : "Edit",
         "id" : "id1635546341",
         "eventType" : "click",
-        "withXpathExpression" : "//A[text()='Edit']",
         "eventableCondition" : {
           "id" : "id1635546341",
           "conditions" : [ ],
           "inXPath" : "//A[text()='Edit']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//A[text()='Edit']"
       }, {
         "tagName" : "BUTTON",
         "attributeName" : "",
@@ -336,13 +336,13 @@
         "text" : "Save card",
         "id" : "id1698156408",
         "eventType" : "click",
-        "withXpathExpression" : "//BUTTON[text()='Save card']",
         "eventableCondition" : {
           "id" : "id1698156408",
           "conditions" : [ ],
           "inXPath" : "//BUTTON[text()='Save card']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//BUTTON[text()='Save card']"
       }, {
         "tagName" : "BUTTON",
         "attributeName" : "",
@@ -350,13 +350,13 @@
         "text" : "Save comment",
         "id" : "id1740035246",
         "eventType" : "click",
-        "withXpathExpression" : "//BUTTON[text()='Save comment']",
         "eventableCondition" : {
           "id" : "id1740035246",
           "conditions" : [ ],
           "inXPath" : "//BUTTON[text()='Save comment']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//BUTTON[text()='Save comment']"
       }, {
         "tagName" : "A",
         "attributeName" : "",
@@ -364,13 +364,13 @@
         "text" : "Members",
         "id" : "id884457408",
         "eventType" : "click",
-        "withXpathExpression" : "//A[text()='Members']",
         "eventableCondition" : {
           "id" : "id884457408",
           "conditions" : [ ],
           "inXPath" : "//A[text()='Members']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//A[text()='Members']"
       }, {
         "tagName" : "A",
         "attributeName" : "",
@@ -378,13 +378,13 @@
         "text" : "Tags",
         "id" : "id913190639",
         "eventType" : "click",
-        "withXpathExpression" : "//A[text()='Tags']",
         "eventableCondition" : {
           "id" : "id913190639",
           "conditions" : [ ],
           "inXPath" : "//A[text()='Tags']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//A[text()='Tags']"
       }, {
         "tagName" : "A",
         "attributeName" : "",
@@ -392,13 +392,13 @@
         "text" : "",
         "id" : "id1845066581",
         "eventType" : "click",
-        "withXpathExpression" : "//DIV[contains(@class, 'members-selector')]//LI[1]",
         "eventableCondition" : {
           "id" : "id1845066581",
           "conditions" : [ ],
           "inXPath" : "//DIV[contains(@class, 'members-selector')]//LI[1]",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//DIV[contains(@class, 'members-selector')]//LI[1]"
       }, {
         "tagName" : "A",
         "attributeName" : "",
@@ -406,13 +406,13 @@
         "text" : "",
         "id" : "id1018937824",
         "eventType" : "click",
-        "withXpathExpression" : "//DIV[contains(@class, 'members-selector')]//LI[2]",
         "eventableCondition" : {
           "id" : "id1018937824",
           "conditions" : [ ],
           "inXPath" : "//DIV[contains(@class, 'members-selector')]//LI[2]",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//DIV[contains(@class, 'members-selector')]//LI[2]"
       }, {
         "tagName" : "A",
         "attributeName" : "class",
@@ -420,13 +420,13 @@
         "text" : "",
         "id" : "id905654280",
         "eventType" : "click",
-        "withXpathExpression" : "//A[@class='tag green ']",
         "eventableCondition" : {
           "id" : "id905654280",
           "conditions" : [ ],
           "inXPath" : "//A[@class='tag green ']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//A[@class='tag green ']"
       }, {
         "tagName" : "A",
         "attributeName" : "class",
@@ -434,13 +434,13 @@
         "text" : "",
         "id" : "id1915058446",
         "eventType" : "click",
-        "withXpathExpression" : "//A[@class='tag yellow ']",
         "eventableCondition" : {
           "id" : "id1915058446",
           "conditions" : [ ],
           "inXPath" : "//A[@class='tag yellow ']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//A[@class='tag yellow ']"
       } ],
       "excludedElements" : [ {
         "tagName" : "A",
@@ -449,13 +449,13 @@
         "text" : "",
         "id" : "id1286783232",
         "eventType" : "click",
-        "withXpathExpression" : "//A[@href='/sign_up']",
         "eventableCondition" : {
           "id" : "id1286783232",
           "conditions" : [ ],
           "inXPath" : "//A[@href='/sign_up']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//A[@href='/sign_up']"
       }, {
         "tagName" : "A",
         "attributeName" : "",
@@ -463,13 +463,13 @@
         "text" : "Create new account",
         "id" : "id1874154700",
         "eventType" : "click",
-        "withXpathExpression" : "//A[text()='Create new account']",
         "eventableCondition" : {
           "id" : "id1874154700",
           "conditions" : [ ],
           "inXPath" : "//A[text()='Create new account']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//A[text()='Create new account']"
       }, {
         "tagName" : "BUTTON",
         "attributeName" : "",
@@ -477,13 +477,13 @@
         "text" : "Sign up",
         "id" : "id1632392469",
         "eventType" : "click",
-        "withXpathExpression" : "//BUTTON[text()='Sign up']",
         "eventableCondition" : {
           "id" : "id1632392469",
           "conditions" : [ ],
           "inXPath" : "//BUTTON[text()='Sign up']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//BUTTON[text()='Sign up']"
       }, {
         "tagName" : "A",
         "attributeName" : "class",
@@ -491,13 +491,13 @@
         "text" : "",
         "id" : "id1419810764",
         "eventType" : "click",
-        "withXpathExpression" : "//A[@class='close']",
         "eventableCondition" : {
           "id" : "id1419810764",
           "conditions" : [ ],
           "inXPath" : "//A[@class='close']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//A[@class='close']"
       }, {
         "tagName" : "A",
         "attributeName" : "class",
@@ -505,13 +505,13 @@
         "text" : "",
         "id" : "id922151033",
         "eventType" : "click",
-        "withXpathExpression" : "//A[@class='delete']",
         "eventableCondition" : {
           "id" : "id922151033",
           "conditions" : [ ],
           "inXPath" : "//A[@class='delete']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//A[@class='delete']"
       }, {
         "tagName" : "I",
         "attributeName" : "class",
@@ -519,13 +519,13 @@
         "text" : "",
         "id" : "id1516369375",
         "eventType" : "click",
-        "withXpathExpression" : "//I[@class='fa fa-close']",
         "eventableCondition" : {
           "id" : "id1516369375",
           "conditions" : [ ],
           "inXPath" : "//I[@class='fa fa-close']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//I[@class='fa fa-close']"
       }, {
         "tagName" : "I",
         "attributeName" : "class",
@@ -533,13 +533,13 @@
         "text" : "",
         "id" : "id55909012",
         "eventType" : "click",
-        "withXpathExpression" : "//I[@class='fa fa-trash-o']",
         "eventableCondition" : {
           "id" : "id55909012",
           "conditions" : [ ],
           "inXPath" : "//I[@class='fa fa-trash-o']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//I[@class='fa fa-trash-o']"
       }, {
         "tagName" : "BUTTON",
         "attributeName" : "",
@@ -547,13 +547,13 @@
         "text" : "Add member",
         "id" : "id1394336709",
         "eventType" : "click",
-        "withXpathExpression" : "//BUTTON[text()='Add member']",
         "eventableCondition" : {
           "id" : "id1394336709",
           "conditions" : [ ],
           "inXPath" : "//BUTTON[text()='Add member']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//BUTTON[text()='Add member']"
       }, {
         "tagName" : "A",
         "attributeName" : "href",
@@ -561,13 +561,13 @@
         "text" : "",
         "id" : "id1387228415",
         "eventType" : "click",
-        "withXpathExpression" : "//A[@href='https://trello.com']",
         "eventableCondition" : {
           "id" : "id1387228415",
           "conditions" : [ ],
           "inXPath" : "//A[@href='https://trello.com']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//A[@href='https://trello.com']"
       }, {
         "tagName" : "A",
         "attributeName" : "href",
@@ -575,13 +575,13 @@
         "text" : "",
         "id" : "id120960120",
         "eventType" : "click",
-        "withXpathExpression" : "//A[@href='https://diacode.com']",
         "eventableCondition" : {
           "id" : "id120960120",
           "conditions" : [ ],
           "inXPath" : "//A[@href='https://diacode.com']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//A[@href='https://diacode.com']"
       }, {
         "tagName" : "A",
         "attributeName" : "href",
@@ -589,13 +589,13 @@
         "text" : "",
         "id" : "id748658608",
         "eventType" : "click",
-        "withXpathExpression" : "//A[@href='https://twitter.com/bigardone']",
         "eventableCondition" : {
           "id" : "id748658608",
           "conditions" : [ ],
           "inXPath" : "//A[@href='https://twitter.com/bigardone']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//A[@href='https://twitter.com/bigardone']"
       }, {
         "tagName" : "A",
         "attributeName" : "",
@@ -603,13 +603,13 @@
         "text" : "Trello",
         "id" : "id546718765",
         "eventType" : "click",
-        "withXpathExpression" : "//A[text()='Trello']",
         "eventableCondition" : {
           "id" : "id546718765",
           "conditions" : [ ],
           "inXPath" : "//A[text()='Trello']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//A[text()='Trello']"
       }, {
         "tagName" : "A",
         "attributeName" : "",
@@ -617,13 +617,13 @@
         "text" : "Diacode",
         "id" : "id167185492",
         "eventType" : "click",
-        "withXpathExpression" : "//A[text()='Diacode']",
         "eventableCondition" : {
           "id" : "id167185492",
           "conditions" : [ ],
           "inXPath" : "//A[text()='Diacode']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//A[text()='Diacode']"
       }, {
         "tagName" : "A",
         "attributeName" : "",
@@ -631,13 +631,13 @@
         "text" : "@bigardone",
         "id" : "id592179046",
         "eventType" : "click",
-        "withXpathExpression" : "//A[text()='@bigardone']",
         "eventableCondition" : {
           "id" : "id592179046",
           "conditions" : [ ],
           "inXPath" : "//A[text()='@bigardone']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//A[text()='@bigardone']"
       }, {
         "tagName" : "A",
         "attributeName" : "",
@@ -645,13 +645,13 @@
         "text" : "Sign out",
         "id" : "id1937348256",
         "eventType" : "click",
-        "withXpathExpression" : "//A[text()='Sign out']",
         "eventableCondition" : {
           "id" : "id1937348256",
           "conditions" : [ ],
           "inXPath" : "//A[text()='Sign out']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//A[text()='Sign out']"
       }, {
         "tagName" : "A",
         "attributeName" : "class",
@@ -659,13 +659,13 @@
         "text" : "",
         "id" : "id1641808846",
         "eventType" : "click",
-        "withXpathExpression" : "//A[@class='current-user']",
         "eventableCondition" : {
           "id" : "id1641808846",
           "conditions" : [ ],
           "inXPath" : "//A[@class='current-user']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//A[@class='current-user']"
       }, {
         "tagName" : "A",
         "attributeName" : "",
@@ -673,13 +673,13 @@
         "text" : "",
         "id" : "id1358444045",
         "eventType" : "click",
-        "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]",
         "eventableCondition" : {
           "id" : "id1358444045",
           "conditions" : [ ],
           "inXPath" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]"
       }, {
         "tagName" : "A",
         "attributeName" : "",
@@ -687,13 +687,13 @@
         "text" : "cancel",
         "id" : "id750044075",
         "eventType" : "click",
-        "withXpathExpression" : "//A[text()='cancel']",
         "eventableCondition" : {
           "id" : "id750044075",
           "conditions" : [ ],
           "inXPath" : "//A[text()='cancel']",
           "linkedInputFields" : [ ]
-        }
+        },
+        "withXpathExpression" : "//A[text()='cancel']"
       } ],
       "filterAttributeNames" : [ "closure_hashcode_(\\w)*", "jquery[0-9]+" ]
     },
@@ -866,7 +866,6 @@
           "text" : "Sign in",
           "id" : "id1007251739",
           "eventType" : "click",
-          "withXpathExpression" : "//BUTTON[text()='Sign in']",
           "eventableCondition" : {
             "id" : "id1007251739",
             "conditions" : [ ],
@@ -1054,7 +1053,8 @@
               } ],
               "eventable" : null
             } ]
-          }
+          },
+          "withXpathExpression" : "//BUTTON[text()='Sign in']"
         }
       }, {
         "formInputs" : [ {
@@ -1084,7 +1084,6 @@
           "text" : "Create board",
           "id" : "id853993923",
           "eventType" : "click",
-          "withXpathExpression" : "//BUTTON[text()='Create board']",
           "eventableCondition" : {
             "id" : "id853993923",
             "conditions" : [ ],
@@ -1223,7 +1222,8 @@
               } ],
               "eventable" : null
             } ]
-          }
+          },
+          "withXpathExpression" : "//BUTTON[text()='Create board']"
         }
       }, {
         "formInputs" : [ {
@@ -1253,7 +1253,6 @@
           "text" : "Save list",
           "id" : "id591723622",
           "eventType" : "click",
-          "withXpathExpression" : "//BUTTON[text()='Save list']",
           "eventableCondition" : {
             "id" : "id591723622",
             "conditions" : [ ],
@@ -1392,7 +1391,8 @@
               } ],
               "eventable" : null
             } ]
-          }
+          },
+          "withXpathExpression" : "//BUTTON[text()='Save list']"
         }
       }, {
         "formInputs" : [ {
@@ -1422,7 +1422,6 @@
           "text" : "Add",
           "id" : "id1778535015",
           "eventType" : "click",
-          "withXpathExpression" : "//BUTTON[text()='Add']",
           "eventableCondition" : {
             "id" : "id1778535015",
             "conditions" : [ ],
@@ -1561,7 +1560,8 @@
               } ],
               "eventable" : null
             } ]
-          }
+          },
+          "withXpathExpression" : "//BUTTON[text()='Add']"
         }
       }, {
         "formInputs" : [ {
@@ -1598,7 +1598,6 @@
           "text" : "Save card",
           "id" : "id1725097945",
           "eventType" : "click",
-          "withXpathExpression" : "//BUTTON[text()='Save card']",
           "eventableCondition" : {
             "id" : "id1725097945",
             "conditions" : [ ],
@@ -1786,7 +1785,8 @@
               } ],
               "eventable" : null
             } ]
-          }
+          },
+          "withXpathExpression" : "//BUTTON[text()='Save card']"
         }
       }, {
         "formInputs" : [ {
@@ -1810,7 +1810,6 @@
           "text" : "Save comment",
           "id" : "id1781256139",
           "eventType" : "click",
-          "withXpathExpression" : "//BUTTON[text()='Save comment']",
           "eventableCondition" : {
             "id" : "id1781256139",
             "conditions" : [ ],
@@ -1907,7 +1906,8 @@
               } ],
               "eventable" : null
             } ]
-          }
+          },
+          "withXpathExpression" : "//BUTTON[text()='Save comment']"
         }
       } ],
       "crawlElements" : [ {
@@ -1917,7 +1917,6 @@
         "text" : "Sign in",
         "id" : "id1007251739",
         "eventType" : "click",
-        "withXpathExpression" : "//BUTTON[text()='Sign in']",
         "eventableCondition" : {
           "id" : "id1007251739",
           "conditions" : [ ],
@@ -2131,7 +2130,8 @@
             } ],
             "eventable" : null
           } ]
-        }
+        },
+        "withXpathExpression" : "//BUTTON[text()='Sign in']"
       }, {
         "tagName" : "BUTTON",
         "attributeName" : "",
@@ -2139,7 +2139,6 @@
         "text" : "Create board",
         "id" : "id853993923",
         "eventType" : "click",
-        "withXpathExpression" : "//BUTTON[text()='Create board']",
         "eventableCondition" : {
           "id" : "id853993923",
           "conditions" : [ ],
@@ -2297,7 +2296,8 @@
             } ],
             "eventable" : null
           } ]
-        }
+        },
+        "withXpathExpression" : "//BUTTON[text()='Create board']"
       }, {
         "tagName" : "BUTTON",
         "attributeName" : "",
@@ -2305,7 +2305,6 @@
         "text" : "Save list",
         "id" : "id591723622",
         "eventType" : "click",
-        "withXpathExpression" : "//BUTTON[text()='Save list']",
         "eventableCondition" : {
           "id" : "id591723622",
           "conditions" : [ ],
@@ -2463,7 +2462,8 @@
             } ],
             "eventable" : null
           } ]
-        }
+        },
+        "withXpathExpression" : "//BUTTON[text()='Save list']"
       }, {
         "tagName" : "BUTTON",
         "attributeName" : "",
@@ -2471,7 +2471,6 @@
         "text" : "Add",
         "id" : "id1778535015",
         "eventType" : "click",
-        "withXpathExpression" : "//BUTTON[text()='Add']",
         "eventableCondition" : {
           "id" : "id1778535015",
           "conditions" : [ ],
@@ -2629,7 +2628,8 @@
             } ],
             "eventable" : null
           } ]
-        }
+        },
+        "withXpathExpression" : "//BUTTON[text()='Add']"
       }, {
         "tagName" : "BUTTON",
         "attributeName" : "",
@@ -2637,7 +2637,6 @@
         "text" : "Save card",
         "id" : "id1725097945",
         "eventType" : "click",
-        "withXpathExpression" : "//BUTTON[text()='Save card']",
         "eventableCondition" : {
           "id" : "id1725097945",
           "conditions" : [ ],
@@ -2851,7 +2850,8 @@
             } ],
             "eventable" : null
           } ]
-        }
+        },
+        "withXpathExpression" : "//BUTTON[text()='Save card']"
       }, {
         "tagName" : "BUTTON",
         "attributeName" : "",
@@ -2859,7 +2859,6 @@
         "text" : "Save comment",
         "id" : "id1781256139",
         "eventType" : "click",
-        "withXpathExpression" : "//BUTTON[text()='Save comment']",
         "eventableCondition" : {
           "id" : "id1781256139",
           "conditions" : [ ],
@@ -2969,7 +2968,8 @@
             } ],
             "eventable" : null
           } ]
-        }
+        },
+        "withXpathExpression" : "//BUTTON[text()='Save comment']"
       } ]
     },
     "testInvariantsWhileCrawling" : true,
@@ -2990,8 +2990,8 @@
       "text" : "",
       "id" : "id2047526627",
       "eventType" : "click",
-      "withXpathExpression" : null,
-      "eventableCondition" : null
+      "eventableCondition" : null,
+      "withXpathExpression" : null
     }, {
       "tagName" : "BUTTON",
       "attributeName" : "",
@@ -2999,8 +2999,8 @@
       "text" : "",
       "id" : "id1908316405",
       "eventType" : "click",
-      "withXpathExpression" : null,
-      "eventableCondition" : null
+      "eventableCondition" : null,
+      "withXpathExpression" : null
     }, {
       "tagName" : "INPUT",
       "attributeName" : "type",
@@ -3008,13 +3008,13 @@
       "text" : "",
       "id" : "id1873653341",
       "eventType" : "click",
-      "withXpathExpression" : "//INPUT[@type='submit']",
       "eventableCondition" : {
         "id" : "id1873653341",
         "conditions" : [ ],
         "inXPath" : "//INPUT[@type='submit']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//INPUT[@type='submit']"
     }, {
       "tagName" : "INPUT",
       "attributeName" : "type",
@@ -3022,13 +3022,13 @@
       "text" : "",
       "id" : "id25126016",
       "eventType" : "click",
-      "withXpathExpression" : "//INPUT[@type='button']",
       "eventableCondition" : {
         "id" : "id25126016",
         "conditions" : [ ],
         "inXPath" : "//INPUT[@type='button']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//INPUT[@type='button']"
     }, {
       "tagName" : "BUTTON",
       "attributeName" : "",
@@ -3036,13 +3036,13 @@
       "text" : "Sign in",
       "id" : "id66233253",
       "eventType" : "click",
-      "withXpathExpression" : "//BUTTON[text()='Sign in']",
       "eventableCondition" : {
         "id" : "id66233253",
         "conditions" : [ ],
         "inXPath" : "//BUTTON[text()='Sign in']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//BUTTON[text()='Sign in']"
     }, {
       "tagName" : "A",
       "attributeName" : "id",
@@ -3050,13 +3050,13 @@
       "text" : "",
       "id" : "id2008362258",
       "eventType" : "click",
-      "withXpathExpression" : "//A[@id='add_new_board']",
       "eventableCondition" : {
         "id" : "id2008362258",
         "conditions" : [ ],
         "inXPath" : "//A[@id='add_new_board']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//A[@id='add_new_board']"
     }, {
       "tagName" : "A",
       "attributeName" : "",
@@ -3064,13 +3064,13 @@
       "text" : "",
       "id" : "id760563749",
       "eventType" : "click",
-      "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[1]",
       "eventableCondition" : {
         "id" : "id760563749",
         "conditions" : [ ],
         "inXPath" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[1]",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[1]"
     }, {
       "tagName" : "DIV",
       "attributeName" : "class",
@@ -3078,13 +3078,13 @@
       "text" : "",
       "id" : "id1753447031",
       "eventType" : "click",
-      "withXpathExpression" : "//DIV[@class='board add-new']",
       "eventableCondition" : {
         "id" : "id1753447031",
         "conditions" : [ ],
         "inXPath" : "//DIV[@class='board add-new']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//DIV[@class='board add-new']"
     }, {
       "tagName" : "DIV",
       "attributeName" : "class",
@@ -3092,13 +3092,13 @@
       "text" : "",
       "id" : "id1810132623",
       "eventType" : "click",
-      "withXpathExpression" : "//DIV[@class='board']",
       "eventableCondition" : {
         "id" : "id1810132623",
         "conditions" : [ ],
         "inXPath" : "//DIV[@class='board']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//DIV[@class='board']"
     }, {
       "tagName" : "BUTTON",
       "attributeName" : "",
@@ -3106,13 +3106,13 @@
       "text" : "Create board",
       "id" : "id895947612",
       "eventType" : "click",
-      "withXpathExpression" : "//BUTTON[text()='Create board']",
       "eventableCondition" : {
         "id" : "id895947612",
         "conditions" : [ ],
         "inXPath" : "//BUTTON[text()='Create board']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//BUTTON[text()='Create board']"
     }, {
       "tagName" : "A",
       "attributeName" : "",
@@ -3120,13 +3120,13 @@
       "text" : "Boards",
       "id" : "id846492085",
       "eventType" : "click",
-      "withXpathExpression" : "//A[text()='Boards']",
       "eventableCondition" : {
         "id" : "id846492085",
         "conditions" : [ ],
         "inXPath" : "//A[text()='Boards']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//A[text()='Boards']"
     }, {
       "tagName" : "A",
       "attributeName" : "",
@@ -3134,13 +3134,13 @@
       "text" : "Add new board...",
       "id" : "id1096283470",
       "eventType" : "click",
-      "withXpathExpression" : "//A[text()='Add new board...']",
       "eventableCondition" : {
         "id" : "id1096283470",
         "conditions" : [ ],
         "inXPath" : "//A[text()='Add new board...']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//A[text()='Add new board...']"
     }, {
       "tagName" : "DIV",
       "attributeName" : "",
@@ -3148,13 +3148,13 @@
       "text" : "Add new list...",
       "id" : "id152005629",
       "eventType" : "click",
-      "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]",
       "eventableCondition" : {
         "id" : "id152005629",
         "conditions" : [ ],
         "inXPath" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]"
     }, {
       "tagName" : "DIV",
       "attributeName" : "",
@@ -3162,13 +3162,13 @@
       "text" : "Add new list...",
       "id" : "id75457651",
       "eventType" : "click",
-      "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]",
       "eventableCondition" : {
         "id" : "id75457651",
         "conditions" : [ ],
         "inXPath" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]"
     }, {
       "tagName" : "DIV",
       "attributeName" : "",
@@ -3176,13 +3176,13 @@
       "text" : "Add new list...",
       "id" : "id362239120",
       "eventType" : "click",
-      "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[3]",
       "eventableCondition" : {
         "id" : "id362239120",
         "conditions" : [ ],
         "inXPath" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[3]",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[3]"
     }, {
       "tagName" : "BUTTON",
       "attributeName" : "",
@@ -3190,13 +3190,13 @@
       "text" : "Save list",
       "id" : "id1796488937",
       "eventType" : "click",
-      "withXpathExpression" : "//BUTTON[text()='Save list']",
       "eventableCondition" : {
         "id" : "id1796488937",
         "conditions" : [ ],
         "inXPath" : "//BUTTON[text()='Save list']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//BUTTON[text()='Save list']"
     }, {
       "tagName" : "A",
       "attributeName" : "",
@@ -3204,13 +3204,13 @@
       "text" : "Add a new card...",
       "id" : "id423031029",
       "eventType" : "click",
-      "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1][not(.//DIV[contains(@class, 'card-content')])]",
       "eventableCondition" : {
         "id" : "id423031029",
         "conditions" : [ ],
         "inXPath" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1][not(.//DIV[contains(@class, 'card-content')])]",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1][not(.//DIV[contains(@class, 'card-content')])]"
     }, {
       "tagName" : "A",
       "attributeName" : "",
@@ -3218,13 +3218,13 @@
       "text" : "Add a new card...",
       "id" : "id1712669532",
       "eventType" : "click",
-      "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2][not(.//DIV[contains(@class, 'card-content')])]",
       "eventableCondition" : {
         "id" : "id1712669532",
         "conditions" : [ ],
         "inXPath" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2][not(.//DIV[contains(@class, 'card-content')])]",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2][not(.//DIV[contains(@class, 'card-content')])]"
     }, {
       "tagName" : "A",
       "attributeName" : "",
@@ -3232,13 +3232,13 @@
       "text" : "Add a new card...",
       "id" : "id1225373914",
       "eventType" : "click",
-      "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[3][not(.//DIV[contains(@class, 'card-content')])]",
       "eventableCondition" : {
         "id" : "id1225373914",
         "conditions" : [ ],
         "inXPath" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[3][not(.//DIV[contains(@class, 'card-content')])]",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[3][not(.//DIV[contains(@class, 'card-content')])]"
     }, {
       "tagName" : "BUTTON",
       "attributeName" : "",
@@ -3246,13 +3246,13 @@
       "text" : "Add",
       "id" : "id60830820",
       "eventType" : "click",
-      "withXpathExpression" : "//BUTTON[text()='Add']",
       "eventableCondition" : {
         "id" : "id60830820",
         "conditions" : [ ],
         "inXPath" : "//BUTTON[text()='Add']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//BUTTON[text()='Add']"
     }, {
       "tagName" : "DIV",
       "attributeName" : "class",
@@ -3260,13 +3260,13 @@
       "text" : "",
       "id" : "id759156157",
       "eventType" : "click",
-      "withXpathExpression" : "//DIV[@class='card-content']",
       "eventableCondition" : {
         "id" : "id759156157",
         "conditions" : [ ],
         "inXPath" : "//DIV[@class='card-content']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//DIV[@class='card-content']"
     }, {
       "tagName" : "A",
       "attributeName" : "",
@@ -3274,13 +3274,13 @@
       "text" : "Edit",
       "id" : "id1635546341",
       "eventType" : "click",
-      "withXpathExpression" : "//A[text()='Edit']",
       "eventableCondition" : {
         "id" : "id1635546341",
         "conditions" : [ ],
         "inXPath" : "//A[text()='Edit']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//A[text()='Edit']"
     }, {
       "tagName" : "BUTTON",
       "attributeName" : "",
@@ -3288,13 +3288,13 @@
       "text" : "Save card",
       "id" : "id1698156408",
       "eventType" : "click",
-      "withXpathExpression" : "//BUTTON[text()='Save card']",
       "eventableCondition" : {
         "id" : "id1698156408",
         "conditions" : [ ],
         "inXPath" : "//BUTTON[text()='Save card']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//BUTTON[text()='Save card']"
     }, {
       "tagName" : "BUTTON",
       "attributeName" : "",
@@ -3302,13 +3302,13 @@
       "text" : "Save comment",
       "id" : "id1740035246",
       "eventType" : "click",
-      "withXpathExpression" : "//BUTTON[text()='Save comment']",
       "eventableCondition" : {
         "id" : "id1740035246",
         "conditions" : [ ],
         "inXPath" : "//BUTTON[text()='Save comment']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//BUTTON[text()='Save comment']"
     }, {
       "tagName" : "A",
       "attributeName" : "",
@@ -3316,13 +3316,13 @@
       "text" : "Members",
       "id" : "id884457408",
       "eventType" : "click",
-      "withXpathExpression" : "//A[text()='Members']",
       "eventableCondition" : {
         "id" : "id884457408",
         "conditions" : [ ],
         "inXPath" : "//A[text()='Members']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//A[text()='Members']"
     }, {
       "tagName" : "A",
       "attributeName" : "",
@@ -3330,13 +3330,13 @@
       "text" : "Tags",
       "id" : "id913190639",
       "eventType" : "click",
-      "withXpathExpression" : "//A[text()='Tags']",
       "eventableCondition" : {
         "id" : "id913190639",
         "conditions" : [ ],
         "inXPath" : "//A[text()='Tags']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//A[text()='Tags']"
     }, {
       "tagName" : "A",
       "attributeName" : "",
@@ -3344,13 +3344,13 @@
       "text" : "",
       "id" : "id1845066581",
       "eventType" : "click",
-      "withXpathExpression" : "//DIV[contains(@class, 'members-selector')]//LI[1]",
       "eventableCondition" : {
         "id" : "id1845066581",
         "conditions" : [ ],
         "inXPath" : "//DIV[contains(@class, 'members-selector')]//LI[1]",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//DIV[contains(@class, 'members-selector')]//LI[1]"
     }, {
       "tagName" : "A",
       "attributeName" : "",
@@ -3358,13 +3358,13 @@
       "text" : "",
       "id" : "id1018937824",
       "eventType" : "click",
-      "withXpathExpression" : "//DIV[contains(@class, 'members-selector')]//LI[2]",
       "eventableCondition" : {
         "id" : "id1018937824",
         "conditions" : [ ],
         "inXPath" : "//DIV[contains(@class, 'members-selector')]//LI[2]",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//DIV[contains(@class, 'members-selector')]//LI[2]"
     }, {
       "tagName" : "A",
       "attributeName" : "class",
@@ -3372,13 +3372,13 @@
       "text" : "",
       "id" : "id905654280",
       "eventType" : "click",
-      "withXpathExpression" : "//A[@class='tag green ']",
       "eventableCondition" : {
         "id" : "id905654280",
         "conditions" : [ ],
         "inXPath" : "//A[@class='tag green ']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//A[@class='tag green ']"
     }, {
       "tagName" : "A",
       "attributeName" : "class",
@@ -3386,13 +3386,13 @@
       "text" : "",
       "id" : "id1915058446",
       "eventType" : "click",
-      "withXpathExpression" : "//A[@class='tag yellow ']",
       "eventableCondition" : {
         "id" : "id1915058446",
         "conditions" : [ ],
         "inXPath" : "//A[@class='tag yellow ']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//A[@class='tag yellow ']"
     }, {
       "tagName" : "A",
       "attributeName" : "href",
@@ -3400,13 +3400,13 @@
       "text" : "",
       "id" : "id1286783232",
       "eventType" : "click",
-      "withXpathExpression" : "//A[@href='/sign_up']",
       "eventableCondition" : {
         "id" : "id1286783232",
         "conditions" : [ ],
         "inXPath" : "//A[@href='/sign_up']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//A[@href='/sign_up']"
     }, {
       "tagName" : "A",
       "attributeName" : "",
@@ -3414,13 +3414,13 @@
       "text" : "Create new account",
       "id" : "id1874154700",
       "eventType" : "click",
-      "withXpathExpression" : "//A[text()='Create new account']",
       "eventableCondition" : {
         "id" : "id1874154700",
         "conditions" : [ ],
         "inXPath" : "//A[text()='Create new account']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//A[text()='Create new account']"
     }, {
       "tagName" : "BUTTON",
       "attributeName" : "",
@@ -3428,13 +3428,13 @@
       "text" : "Sign up",
       "id" : "id1632392469",
       "eventType" : "click",
-      "withXpathExpression" : "//BUTTON[text()='Sign up']",
       "eventableCondition" : {
         "id" : "id1632392469",
         "conditions" : [ ],
         "inXPath" : "//BUTTON[text()='Sign up']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//BUTTON[text()='Sign up']"
     }, {
       "tagName" : "A",
       "attributeName" : "class",
@@ -3442,13 +3442,13 @@
       "text" : "",
       "id" : "id1419810764",
       "eventType" : "click",
-      "withXpathExpression" : "//A[@class='close']",
       "eventableCondition" : {
         "id" : "id1419810764",
         "conditions" : [ ],
         "inXPath" : "//A[@class='close']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//A[@class='close']"
     }, {
       "tagName" : "A",
       "attributeName" : "class",
@@ -3456,13 +3456,13 @@
       "text" : "",
       "id" : "id922151033",
       "eventType" : "click",
-      "withXpathExpression" : "//A[@class='delete']",
       "eventableCondition" : {
         "id" : "id922151033",
         "conditions" : [ ],
         "inXPath" : "//A[@class='delete']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//A[@class='delete']"
     }, {
       "tagName" : "I",
       "attributeName" : "class",
@@ -3470,13 +3470,13 @@
       "text" : "",
       "id" : "id1516369375",
       "eventType" : "click",
-      "withXpathExpression" : "//I[@class='fa fa-close']",
       "eventableCondition" : {
         "id" : "id1516369375",
         "conditions" : [ ],
         "inXPath" : "//I[@class='fa fa-close']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//I[@class='fa fa-close']"
     }, {
       "tagName" : "I",
       "attributeName" : "class",
@@ -3484,13 +3484,13 @@
       "text" : "",
       "id" : "id55909012",
       "eventType" : "click",
-      "withXpathExpression" : "//I[@class='fa fa-trash-o']",
       "eventableCondition" : {
         "id" : "id55909012",
         "conditions" : [ ],
         "inXPath" : "//I[@class='fa fa-trash-o']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//I[@class='fa fa-trash-o']"
     }, {
       "tagName" : "BUTTON",
       "attributeName" : "",
@@ -3498,13 +3498,13 @@
       "text" : "Add member",
       "id" : "id1394336709",
       "eventType" : "click",
-      "withXpathExpression" : "//BUTTON[text()='Add member']",
       "eventableCondition" : {
         "id" : "id1394336709",
         "conditions" : [ ],
         "inXPath" : "//BUTTON[text()='Add member']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//BUTTON[text()='Add member']"
     }, {
       "tagName" : "A",
       "attributeName" : "href",
@@ -3512,13 +3512,13 @@
       "text" : "",
       "id" : "id1387228415",
       "eventType" : "click",
-      "withXpathExpression" : "//A[@href='https://trello.com']",
       "eventableCondition" : {
         "id" : "id1387228415",
         "conditions" : [ ],
         "inXPath" : "//A[@href='https://trello.com']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//A[@href='https://trello.com']"
     }, {
       "tagName" : "A",
       "attributeName" : "href",
@@ -3526,13 +3526,13 @@
       "text" : "",
       "id" : "id120960120",
       "eventType" : "click",
-      "withXpathExpression" : "//A[@href='https://diacode.com']",
       "eventableCondition" : {
         "id" : "id120960120",
         "conditions" : [ ],
         "inXPath" : "//A[@href='https://diacode.com']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//A[@href='https://diacode.com']"
     }, {
       "tagName" : "A",
       "attributeName" : "href",
@@ -3540,13 +3540,13 @@
       "text" : "",
       "id" : "id748658608",
       "eventType" : "click",
-      "withXpathExpression" : "//A[@href='https://twitter.com/bigardone']",
       "eventableCondition" : {
         "id" : "id748658608",
         "conditions" : [ ],
         "inXPath" : "//A[@href='https://twitter.com/bigardone']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//A[@href='https://twitter.com/bigardone']"
     }, {
       "tagName" : "A",
       "attributeName" : "",
@@ -3554,13 +3554,13 @@
       "text" : "Trello",
       "id" : "id546718765",
       "eventType" : "click",
-      "withXpathExpression" : "//A[text()='Trello']",
       "eventableCondition" : {
         "id" : "id546718765",
         "conditions" : [ ],
         "inXPath" : "//A[text()='Trello']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//A[text()='Trello']"
     }, {
       "tagName" : "A",
       "attributeName" : "",
@@ -3568,13 +3568,13 @@
       "text" : "Diacode",
       "id" : "id167185492",
       "eventType" : "click",
-      "withXpathExpression" : "//A[text()='Diacode']",
       "eventableCondition" : {
         "id" : "id167185492",
         "conditions" : [ ],
         "inXPath" : "//A[text()='Diacode']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//A[text()='Diacode']"
     }, {
       "tagName" : "A",
       "attributeName" : "",
@@ -3582,13 +3582,13 @@
       "text" : "@bigardone",
       "id" : "id592179046",
       "eventType" : "click",
-      "withXpathExpression" : "//A[text()='@bigardone']",
       "eventableCondition" : {
         "id" : "id592179046",
         "conditions" : [ ],
         "inXPath" : "//A[text()='@bigardone']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//A[text()='@bigardone']"
     }, {
       "tagName" : "A",
       "attributeName" : "",
@@ -3596,13 +3596,13 @@
       "text" : "Sign out",
       "id" : "id1937348256",
       "eventType" : "click",
-      "withXpathExpression" : "//A[text()='Sign out']",
       "eventableCondition" : {
         "id" : "id1937348256",
         "conditions" : [ ],
         "inXPath" : "//A[text()='Sign out']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//A[text()='Sign out']"
     }, {
       "tagName" : "A",
       "attributeName" : "class",
@@ -3610,13 +3610,13 @@
       "text" : "",
       "id" : "id1641808846",
       "eventType" : "click",
-      "withXpathExpression" : "//A[@class='current-user']",
       "eventableCondition" : {
         "id" : "id1641808846",
         "conditions" : [ ],
         "inXPath" : "//A[@class='current-user']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//A[@class='current-user']"
     }, {
       "tagName" : "A",
       "attributeName" : "",
@@ -3624,13 +3624,13 @@
       "text" : "",
       "id" : "id1358444045",
       "eventType" : "click",
-      "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]",
       "eventableCondition" : {
         "id" : "id1358444045",
         "conditions" : [ ],
         "inXPath" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "/HTML[1]/BODY[1]/MAIN[1]/DIV[1]/DIV[1]/HEADER[1]"
     }, {
       "tagName" : "A",
       "attributeName" : "",
@@ -3638,13 +3638,13 @@
       "text" : "cancel",
       "id" : "id750044075",
       "eventType" : "click",
-      "withXpathExpression" : "//A[text()='cancel']",
       "eventableCondition" : {
         "id" : "id750044075",
         "conditions" : [ ],
         "inXPath" : "//A[text()='cancel']",
         "linkedInputFields" : [ ]
-      }
+      },
+      "withXpathExpression" : "//A[text()='cancel']"
     }, {
       "tagName" : "BUTTON",
       "attributeName" : "",
@@ -3652,7 +3652,6 @@
       "text" : "Sign in",
       "id" : "id1007251739",
       "eventType" : "click",
-      "withXpathExpression" : "//BUTTON[text()='Sign in']",
       "eventableCondition" : {
         "id" : "id1007251739",
         "conditions" : [ ],
@@ -3892,7 +3891,8 @@
           } ],
           "eventable" : null
         } ]
-      }
+      },
+      "withXpathExpression" : "//BUTTON[text()='Sign in']"
     }, {
       "tagName" : "BUTTON",
       "attributeName" : "",
@@ -3900,7 +3900,6 @@
       "text" : "Create board",
       "id" : "id853993923",
       "eventType" : "click",
-      "withXpathExpression" : "//BUTTON[text()='Create board']",
       "eventableCondition" : {
         "id" : "id853993923",
         "conditions" : [ ],
@@ -4077,7 +4076,8 @@
           } ],
           "eventable" : null
         } ]
-      }
+      },
+      "withXpathExpression" : "//BUTTON[text()='Create board']"
     }, {
       "tagName" : "BUTTON",
       "attributeName" : "",
@@ -4085,7 +4085,6 @@
       "text" : "Save list",
       "id" : "id591723622",
       "eventType" : "click",
-      "withXpathExpression" : "//BUTTON[text()='Save list']",
       "eventableCondition" : {
         "id" : "id591723622",
         "conditions" : [ ],
@@ -4262,7 +4261,8 @@
           } ],
           "eventable" : null
         } ]
-      }
+      },
+      "withXpathExpression" : "//BUTTON[text()='Save list']"
     }, {
       "tagName" : "BUTTON",
       "attributeName" : "",
@@ -4270,7 +4270,6 @@
       "text" : "Add",
       "id" : "id1778535015",
       "eventType" : "click",
-      "withXpathExpression" : "//BUTTON[text()='Add']",
       "eventableCondition" : {
         "id" : "id1778535015",
         "conditions" : [ ],
@@ -4447,7 +4446,8 @@
           } ],
           "eventable" : null
         } ]
-      }
+      },
+      "withXpathExpression" : "//BUTTON[text()='Add']"
     }, {
       "tagName" : "BUTTON",
       "attributeName" : "",
@@ -4455,7 +4455,6 @@
       "text" : "Save card",
       "id" : "id1725097945",
       "eventType" : "click",
-      "withXpathExpression" : "//BUTTON[text()='Save card']",
       "eventableCondition" : {
         "id" : "id1725097945",
         "conditions" : [ ],
@@ -4695,7 +4694,8 @@
           } ],
           "eventable" : null
         } ]
-      }
+      },
+      "withXpathExpression" : "//BUTTON[text()='Save card']"
     }, {
       "tagName" : "BUTTON",
       "attributeName" : "",
@@ -4703,7 +4703,6 @@
       "text" : "Save comment",
       "id" : "id1781256139",
       "eventType" : "click",
-      "withXpathExpression" : "//BUTTON[text()='Save comment']",
       "eventableCondition" : {
         "id" : "id1781256139",
         "conditions" : [ ],
@@ -4826,7 +4825,8 @@
           } ],
           "eventable" : null
         } ]
-      }
+      },
+      "withXpathExpression" : "//BUTTON[text()='Save comment']"
     } ]
   },
   "maximumStates" : 0,

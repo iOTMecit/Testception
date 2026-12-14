@@ -1,0 +1,613 @@
+{
+  "generatedAt": "2026-11-11T16:53:58.389170961Z",
+  "mode": "DANTE",
+  "metric": "v8_precise_js_byte_coverage",
+  "successfulTestsOnlyInCoveredUnion": true,
+  "knownBytes": 631056,
+  "coveredBytes": 341131,
+  "coveragePercent": 54.057168,
+  "includeRegex": "^http://localhost:3000/.*\\.js(?:\\?.*)?$",
+  "excludeRegex": "(?!)",
+  "scripts": [
+    {
+      "url": "http://localhost:3000/resources/js.js",
+      "knownBytes": 3994,
+      "coveredBytes": 3994,
+      "coveragePercent": 100.000000,
+      "knownRanges": [{"startOffset":0,"endOffset":3994}],
+      "coveredRanges": [{"startOffset":0,"endOffset":3994}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app.js",
+      "knownBytes": 4862,
+      "coveredBytes": 4735,
+      "coveragePercent": 97.387906,
+      "knownRanges": [{"startOffset":0,"endOffset":4862}],
+      "coveredRanges": [{"startOffset":0,"endOffset":810}, {"startOffset":849,"endOffset":4038}, {"startOffset":4073,"endOffset":4805}, {"startOffset":4858,"endOffset":4862}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/abstract/dialog.js",
+      "knownBytes": 2185,
+      "coveredBytes": 2185,
+      "coveragePercent": 100.000000,
+      "knownRanges": [{"startOffset":0,"endOffset":2185}],
+      "coveredRanges": [{"startOffset":0,"endOffset":2185}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/abstract/page.js",
+      "knownBytes": 4169,
+      "coveredBytes": 3300,
+      "coveragePercent": 79.155673,
+      "knownRanges": [{"startOffset":0,"endOffset":4169}],
+      "coveredRanges": [{"startOffset":0,"endOffset":278}, {"startOffset":437,"endOffset":681}, {"startOffset":729,"endOffset":788}, {"startOffset":941,"endOffset":1756}, {"startOffset":1842,"endOffset":2135}, {"startOffset":2558,"endOffset":4169}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/collections/plans.js",
+      "knownBytes": 439,
+      "coveredBytes": 385,
+      "coveragePercent": 87.699317,
+      "knownRanges": [{"startOffset":0,"endOffset":439}],
+      "coveredRanges": [{"startOffset":0,"endOffset":380}, {"startOffset":434,"endOffset":439}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/collections/transactions.js",
+      "knownBytes": 6282,
+      "coveredBytes": 627,
+      "coveragePercent": 9.980898,
+      "knownRanges": [{"startOffset":0,"endOffset":6282}],
+      "coveredRanges": [{"startOffset":0,"endOffset":221}, {"startOffset":300,"endOffset":311}, {"startOffset":585,"endOffset":615}, {"startOffset":1179,"endOffset":1213}, {"startOffset":1528,"endOffset":1562}, {"startOffset":1878,"endOffset":1915}, {"startOffset":2040,"endOffset":2067}, {"startOffset":2357,"endOffset":2382}, {"startOffset":2974,"endOffset":2993}, {"startOffset":3056,"endOffset":3077}, {"startOffset":3475,"endOffset":3496}, {"startOffset":3720,"endOffset":3738}, {"startOffset":4061,"endOffset":4082}, {"startOffset":4483,"endOffset":4501}, {"startOffset":4824,"endOffset":4841}, {"startOffset":5442,"endOffset":5458}, {"startOffset":5635,"endOffset":5651}, {"startOffset":5828,"endOffset":5847}, {"startOffset":6027,"endOffset":6045}, {"startOffset":6278,"endOffset":6282}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/collections/users.js",
+      "knownBytes": 162,
+      "coveredBytes": 100,
+      "coveragePercent": 61.728395,
+      "knownRanges": [{"startOffset":0,"endOffset":162}],
+      "coveredRanges": [{"startOffset":0,"endOffset":95}, {"startOffset":157,"endOffset":162}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/collections/wallets.js",
+      "knownBytes": 585,
+      "coveredBytes": 585,
+      "coveragePercent": 100.000000,
+      "knownRanges": [{"startOffset":0,"endOffset":585}],
+      "coveredRanges": [{"startOffset":0,"endOffset":585}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/collections/wallets_accesses.js",
+      "knownBytes": 404,
+      "coveredBytes": 165,
+      "coveragePercent": 40.841584,
+      "knownRanges": [{"startOffset":0,"endOffset":404}],
+      "coveredRanges": [{"startOffset":0,"endOffset":145}, {"startOffset":330,"endOffset":346}, {"startOffset":400,"endOffset":404}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/exchange.js",
+      "knownBytes": 1321,
+      "coveredBytes": 872,
+      "coveragePercent": 66.010598,
+      "knownRanges": [{"startOffset":0,"endOffset":1321}],
+      "coveredRanges": [{"startOffset":0,"endOffset":856}, {"startOffset":927,"endOffset":939}, {"startOffset":1317,"endOffset":1321}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/helper.js",
+      "knownBytes": 911,
+      "coveredBytes": 911,
+      "coveragePercent": 100.000000,
+      "knownRanges": [{"startOffset":0,"endOffset":911}],
+      "coveredRanges": [{"startOffset":0,"endOffset":911}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/i18n.js",
+      "knownBytes": 1657,
+      "coveredBytes": 1342,
+      "coveragePercent": 80.989740,
+      "knownRanges": [{"startOffset":0,"endOffset":1657}],
+      "coveredRanges": [{"startOffset":0,"endOffset":255}, {"startOffset":310,"endOffset":818}, {"startOffset":937,"endOffset":975}, {"startOffset":1116,"endOffset":1657}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/local_storage.js",
+      "knownBytes": 1108,
+      "coveredBytes": 779,
+      "coveragePercent": 70.306859,
+      "knownRanges": [{"startOffset":0,"endOffset":1108}],
+      "coveredRanges": [{"startOffset":0,"endOffset":511}, {"startOffset":585,"endOffset":595}, {"startOffset":656,"endOffset":672}, {"startOffset":866,"endOffset":1108}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/log.js",
+      "knownBytes": 1356,
+      "coveredBytes": 1356,
+      "coveragePercent": 100.000000,
+      "knownRanges": [{"startOffset":0,"endOffset":1356}],
+      "coveredRanges": [{"startOffset":0,"endOffset":1356}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/models/plan.js",
+      "knownBytes": 6874,
+      "coveredBytes": 280,
+      "coveragePercent": 4.073320,
+      "knownRanges": [{"startOffset":0,"endOffset":6874}],
+      "coveredRanges": [{"startOffset":0,"endOffset":189}, {"startOffset":303,"endOffset":323}, {"startOffset":456,"endOffset":477}, {"startOffset":853,"endOffset":869}, {"startOffset":996,"endOffset":1009}, {"startOffset":6077,"endOffset":6093}, {"startOffset":6869,"endOffset":6874}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/models/transaction.js",
+      "knownBytes": 738,
+      "coveredBytes": 98,
+      "coveragePercent": 13.279133,
+      "knownRanges": [{"startOffset":0,"endOffset":738}],
+      "coveredRanges": [{"startOffset":0,"endOffset":82}, {"startOffset":385,"endOffset":396}, {"startOffset":733,"endOffset":738}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/models/user.js",
+      "knownBytes": 9664,
+      "coveredBytes": 2747,
+      "coveragePercent": 28.425083,
+      "knownRanges": [{"startOffset":0,"endOffset":9664}],
+      "coveredRanges": [{"startOffset":0,"endOffset":1547}, {"startOffset":1578,"endOffset":1590}, {"startOffset":1656,"endOffset":2093}, {"startOffset":2954,"endOffset":2970}, {"startOffset":4026,"endOffset":4644}, {"startOffset":5273,"endOffset":5298}, {"startOffset":6308,"endOffset":6328}, {"startOffset":7220,"endOffset":7231}, {"startOffset":8192,"endOffset":8204}, {"startOffset":8711,"endOffset":8729}, {"startOffset":9094,"endOffset":9119}, {"startOffset":9658,"endOffset":9664}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/models/wallet.js",
+      "knownBytes": 5035,
+      "coveredBytes": 383,
+      "coveragePercent": 7.606753,
+      "knownRanges": [{"startOffset":0,"endOffset":5035}],
+      "coveredRanges": [{"startOffset":0,"endOffset":206}, {"startOffset":274,"endOffset":285}, {"startOffset":410,"endOffset":422}, {"startOffset":644,"endOffset":667}, {"startOffset":1043,"endOffset":1059}, {"startOffset":1444,"endOffset":1476}, {"startOffset":2956,"endOffset":2973}, {"startOffset":3524,"endOffset":3542}, {"startOffset":4070,"endOffset":4088}, {"startOffset":4683,"endOffset":4708}, {"startOffset":5030,"endOffset":5035}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/models/wallets_access.js",
+      "knownBytes": 710,
+      "coveredBytes": 237,
+      "coveragePercent": 33.380282,
+      "knownRanges": [{"startOffset":0,"endOffset":710}],
+      "coveredRanges": [{"startOffset":0,"endOffset":211}, {"startOffset":548,"endOffset":570}, {"startOffset":706,"endOffset":710}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/router.js",
+      "knownBytes": 3121,
+      "coveredBytes": 2755,
+      "coveragePercent": 88.272989,
+      "knownRanges": [{"startOffset":0,"endOffset":3121}],
+      "coveredRanges": [{"startOffset":0,"endOffset":1018}, {"startOffset":1084,"endOffset":1164}, {"startOffset":1304,"endOffset":1317}, {"startOffset":1385,"endOffset":1401}, {"startOffset":1493,"endOffset":3121}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/settings.js",
+      "knownBytes": 6469,
+      "coveredBytes": 6469,
+      "coveragePercent": 100.000000,
+      "knownRanges": [{"startOffset":0,"endOffset":6469}],
+      "coveredRanges": [{"startOffset":0,"endOffset":6469}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/template_manager.js",
+      "knownBytes": 10610,
+      "coveredBytes": 5570,
+      "coveragePercent": 52.497644,
+      "knownRanges": [{"startOffset":0,"endOffset":10610}],
+      "coveredRanges": [{"startOffset":0,"endOffset":561}, {"startOffset":1218,"endOffset":1441}, {"startOffset":1741,"endOffset":2172}, {"startOffset":2250,"endOffset":2258}, {"startOffset":2329,"endOffset":2337}, {"startOffset":2380,"endOffset":2388}, {"startOffset":2458,"endOffset":2466}, {"startOffset":2512,"endOffset":2520}, {"startOffset":2727,"endOffset":2735}, {"startOffset":2777,"endOffset":2785}, {"startOffset":2891,"endOffset":2899}, {"startOffset":3028,"endOffset":3036}, {"startOffset":3110,"endOffset":3118}, {"startOffset":3203,"endOffset":3211}, {"startOffset":3286,"endOffset":3294}, {"startOffset":3342,"endOffset":3350}, {"startOffset":3455,"endOffset":3463}, {"startOffset":3566,"endOffset":3574}, {"startOffset":3714,"endOffset":3722}, {"startOffset":3769,"endOffset":3777}, {"startOffset":3841,"endOffset":3849}, {"startOffset":3912,"endOffset":3920}, {"startOffset":3983,"endOffset":3991}, {"startOffset":4132,"endOffset":4140}, {"startOffset":4195,"endOffset":4203}, {"startOffset":4247,"endOffset":4255}, {"startOffset":4361,"endOffset":4369}, {"startOffset":4449,"endOffset":4457}, {"startOffset":4541,"endOffset":4549}, {"startOffset":4633,"endOffset":4641}, {"startOffset":4746,"endOffset":4754}, {"startOffset":4802,"endOffset":4810}, {"startOffset":5121,"endOffset":5129}, {"startOffset":5310,"endOffset":5318}, {"startOffset":5500,"endOffset":5508}, {"startOffset":5681,"endOffset":5689}, {"startOffset":5748,"endOffset":5756}, {"startOffset":5814,"endOffset":5822}, {"startOffset":5866,"endOffset":5874}, {"startOffset":5923,"endOffset":6001}, {"startOffset":6139,"endOffset":6217}, {"startOffset":6393,"endOffset":6471}, {"startOffset":6777,"endOffset":10610}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/view_stack.js",
+      "knownBytes": 1508,
+      "coveredBytes": 1400,
+      "coveragePercent": 92.838196,
+      "knownRanges": [{"startOffset":0,"endOffset":1508}],
+      "coveredRanges": [{"startOffset":0,"endOffset":983}, {"startOffset":1042,"endOffset":1328}, {"startOffset":1377,"endOffset":1508}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/charts/balance.js",
+      "knownBytes": 9756,
+      "coveredBytes": 372,
+      "coveragePercent": 3.813038,
+      "knownRanges": [{"startOffset":0,"endOffset":9756}],
+      "coveredRanges": [{"startOffset":0,"endOffset":196}, {"startOffset":1236,"endOffset":1251}, {"startOffset":1959,"endOffset":1970}, {"startOffset":2332,"endOffset":2354}, {"startOffset":2457,"endOffset":2479}, {"startOffset":2649,"endOffset":2683}, {"startOffset":2723,"endOffset":2745}, {"startOffset":3440,"endOffset":3454}, {"startOffset":9433,"endOffset":9444}, {"startOffset":9476,"endOffset":9486}, {"startOffset":9528,"endOffset":9539}, {"startOffset":9752,"endOffset":9756}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/add_profit.js",
+      "knownBytes": 607,
+      "coveredBytes": 214,
+      "coveragePercent": 35.255354,
+      "knownRanges": [{"startOffset":0,"endOffset":607}],
+      "coveredRanges": [{"startOffset":0,"endOffset":197}, {"startOffset":273,"endOffset":286}, {"startOffset":603,"endOffset":607}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/add_wallet.js",
+      "knownBytes": 1185,
+      "coveredBytes": 212,
+      "coveragePercent": 17.890295,
+      "knownRanges": [{"startOffset":0,"endOffset":1185}],
+      "coveredRanges": [{"startOffset":0,"endOffset":195}, {"startOffset":225,"endOffset":238}, {"startOffset":1181,"endOffset":1185}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/change_language.js",
+      "knownBytes": 1008,
+      "coveredBytes": 279,
+      "coveragePercent": 27.678571,
+      "knownRanges": [{"startOffset":0,"endOffset":1008}],
+      "coveredRanges": [{"startOffset":0,"endOffset":248}, {"startOffset":426,"endOffset":440}, {"startOffset":945,"endOffset":958}, {"startOffset":1004,"endOffset":1008}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/edit_wallet.js",
+      "knownBytes": 1102,
+      "coveredBytes": 215,
+      "coveragePercent": 19.509982,
+      "knownRanges": [{"startOffset":0,"endOffset":1102}],
+      "coveredRanges": [{"startOffset":0,"endOffset":198}, {"startOffset":402,"endOffset":415}, {"startOffset":1098,"endOffset":1102}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/fill_profile.js",
+      "knownBytes": 1296,
+      "coveredBytes": 249,
+      "coveragePercent": 19.212963,
+      "knownRanges": [{"startOffset":0,"endOffset":1296}],
+      "coveredRanges": [{"startOffset":0,"endOffset":245}, {"startOffset":1292,"endOffset":1296}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/hide_wallet.js",
+      "knownBytes": 583,
+      "coveredBytes": 240,
+      "coveragePercent": 41.166381,
+      "knownRanges": [{"startOffset":0,"endOffset":583}],
+      "coveredRanges": [{"startOffset":0,"endOffset":209}, {"startOffset":413,"endOffset":427}, {"startOffset":520,"endOffset":533}, {"startOffset":579,"endOffset":583}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/logout.js",
+      "knownBytes": 321,
+      "coveredBytes": 184,
+      "coveragePercent": 57.320872,
+      "knownRanges": [{"startOffset":0,"endOffset":321}],
+      "coveredRanges": [{"startOffset":0,"endOffset":180}, {"startOffset":317,"endOffset":321}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/registration.js",
+      "knownBytes": 1334,
+      "coveredBytes": 887,
+      "coveragePercent": 66.491754,
+      "knownRanges": [{"startOffset":0,"endOffset":1334}],
+      "coveredRanges": [{"startOffset":0,"endOffset":808}, {"startOffset":1255,"endOffset":1334}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/remove_access.js",
+      "knownBytes": 953,
+      "coveredBytes": 246,
+      "coveragePercent": 25.813221,
+      "knownRanges": [{"startOffset":0,"endOffset":953}],
+      "coveredRanges": [{"startOffset":0,"endOffset":215}, {"startOffset":596,"endOffset":610}, {"startOffset":843,"endOffset":856}, {"startOffset":949,"endOffset":953}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/remove_plan.js",
+      "knownBytes": 688,
+      "coveredBytes": 240,
+      "coveragePercent": 34.883721,
+      "knownRanges": [{"startOffset":0,"endOffset":688}],
+      "coveredRanges": [{"startOffset":0,"endOffset":209}, {"startOffset":413,"endOffset":427}, {"startOffset":625,"endOffset":638}, {"startOffset":684,"endOffset":688}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/remove_transaction.js",
+      "knownBytes": 1196,
+      "coveredBytes": 261,
+      "coveragePercent": 21.822742,
+      "knownRanges": [{"startOffset":0,"endOffset":1196}],
+      "coveredRanges": [{"startOffset":0,"endOffset":230}, {"startOffset":577,"endOffset":591}, {"startOffset":1058,"endOffset":1071}, {"startOffset":1192,"endOffset":1196}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/restore.js",
+      "knownBytes": 1196,
+      "coveredBytes": 235,
+      "coveragePercent": 19.648829,
+      "knownRanges": [{"startOffset":0,"endOffset":1196}],
+      "coveredRanges": [{"startOffset":0,"endOffset":231}, {"startOffset":1192,"endOffset":1196}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/set_total_to.js",
+      "knownBytes": 616,
+      "coveredBytes": 218,
+      "coveragePercent": 35.389610,
+      "knownRanges": [{"startOffset":0,"endOffset":616}],
+      "coveredRanges": [{"startOffset":0,"endOffset":201}, {"startOffset":277,"endOffset":290}, {"startOffset":612,"endOffset":616}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/signin.js",
+      "knownBytes": 1716,
+      "coveredBytes": 250,
+      "coveragePercent": 14.568765,
+      "knownRanges": [{"startOffset":0,"endOffset":1716}],
+      "coveredRanges": [{"startOffset":0,"endOffset":231}, {"startOffset":1297,"endOffset":1312}, {"startOffset":1712,"endOffset":1716}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/transaction_details.js",
+      "knownBytes": 902,
+      "coveredBytes": 291,
+      "coveragePercent": 32.261641,
+      "knownRanges": [{"startOffset":0,"endOffset":902}],
+      "coveredRanges": [{"startOffset":0,"endOffset":259}, {"startOffset":379,"endOffset":394}, {"startOffset":773,"endOffset":786}, {"startOffset":898,"endOffset":902}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/dialogs/wallet_accesses.js",
+      "knownBytes": 2216,
+      "coveredBytes": 320,
+      "coveragePercent": 14.440433,
+      "knownRanges": [{"startOffset":0,"endOffset":2216}],
+      "coveredRanges": [{"startOffset":0,"endOffset":257}, {"startOffset":572,"endOffset":587}, {"startOffset":1041,"endOffset":1050}, {"startOffset":1419,"endOffset":1430}, {"startOffset":1487,"endOffset":1498}, {"startOffset":1545,"endOffset":1558}, {"startOffset":2212,"endOffset":2216}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/header.js",
+      "knownBytes": 867,
+      "coveredBytes": 867,
+      "coveragePercent": 100.000000,
+      "knownRanges": [{"startOffset":0,"endOffset":867}],
+      "coveredRanges": [{"startOffset":0,"endOffset":867}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/pages/404.js",
+      "knownBytes": 229,
+      "coveredBytes": 155,
+      "coveragePercent": 67.685590,
+      "knownRanges": [{"startOffset":0,"endOffset":229}],
+      "coveredRanges": [{"startOffset":0,"endOffset":135}, {"startOffset":171,"endOffset":186}, {"startOffset":224,"endOffset":229}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/pages/import_xls.js",
+      "knownBytes": 12488,
+      "coveredBytes": 1499,
+      "coveragePercent": 12.003523,
+      "knownRanges": [{"startOffset":0,"endOffset":12488}],
+      "coveredRanges": [{"startOffset":0,"endOffset":1008}, {"startOffset":1042,"endOffset":1057}, {"startOffset":1105,"endOffset":1123}, {"startOffset":1172,"endOffset":1188}, {"startOffset":1237,"endOffset":1252}, {"startOffset":1318,"endOffset":1329}, {"startOffset":1658,"endOffset":1669}, {"startOffset":1729,"endOffset":1884}, {"startOffset":2126,"endOffset":2145}, {"startOffset":4347,"endOffset":4425}, {"startOffset":5440,"endOffset":5464}, {"startOffset":5887,"endOffset":5905}, {"startOffset":6782,"endOffset":6804}, {"startOffset":10308,"endOffset":10328}, {"startOffset":10483,"endOffset":10495}, {"startOffset":11305,"endOffset":11326}, {"startOffset":11508,"endOffset":11524}, {"startOffset":11989,"endOffset":12004}, {"startOffset":12483,"endOffset":12488}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/pages/index.js",
+      "knownBytes": 2741,
+      "coveredBytes": 2664,
+      "coveragePercent": 97.190806,
+      "knownRanges": [{"startOffset":0,"endOffset":2741}],
+      "coveredRanges": [{"startOffset":0,"endOffset":802}, {"startOffset":879,"endOffset":2741}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/pages/plan.js",
+      "knownBytes": 3712,
+      "coveredBytes": 275,
+      "coveragePercent": 7.408405,
+      "knownRanges": [{"startOffset":0,"endOffset":3712}],
+      "coveredRanges": [{"startOffset":0,"endOffset":191}, {"startOffset":230,"endOffset":238}, {"startOffset":347,"endOffset":358}, {"startOffset":638,"endOffset":654}, {"startOffset":902,"endOffset":920}, {"startOffset":2413,"endOffset":2424}, {"startOffset":2927,"endOffset":2942}, {"startOffset":3707,"endOffset":3712}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/pages/plans.js",
+      "knownBytes": 12951,
+      "coveredBytes": 4164,
+      "coveragePercent": 32.151957,
+      "knownRanges": [{"startOffset":0,"endOffset":12951}],
+      "coveredRanges": [{"startOffset":0,"endOffset":1125}, {"startOffset":1304,"endOffset":1315}, {"startOffset":2011,"endOffset":2024}, {"startOffset":2711,"endOffset":3579}, {"startOffset":3641,"endOffset":4355}, {"startOffset":4417,"endOffset":4476}, {"startOffset":4578,"endOffset":4601}, {"startOffset":4746,"endOffset":4773}, {"startOffset":5002,"endOffset":5030}, {"startOffset":5219,"endOffset":5247}, {"startOffset":6884,"endOffset":6907}, {"startOffset":8823,"endOffset":8852}, {"startOffset":9161,"endOffset":9190}, {"startOffset":9849,"endOffset":9863}, {"startOffset":11540,"endOffset":11554}, {"startOffset":11603,"endOffset":11617}, {"startOffset":11666,"endOffset":12281}, {"startOffset":12421,"endOffset":12951}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/pages/profile.js",
+      "knownBytes": 1685,
+      "coveredBytes": 497,
+      "coveragePercent": 29.495549,
+      "knownRanges": [{"startOffset":0,"endOffset":1685}],
+      "coveredRanges": [{"startOffset":0,"endOffset":289}, {"startOffset":627,"endOffset":647}, {"startOffset":998,"endOffset":1009}, {"startOffset":1298,"endOffset":1309}, {"startOffset":1485,"endOffset":1641}, {"startOffset":1675,"endOffset":1685}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/pages/update_password.js",
+      "knownBytes": 2663,
+      "coveredBytes": 279,
+      "coveragePercent": 10.476906,
+      "knownRanges": [{"startOffset":0,"endOffset":2663}],
+      "coveredRanges": [{"startOffset":0,"endOffset":221}, {"startOffset":264,"endOffset":277}, {"startOffset":1134,"endOffset":1148}, {"startOffset":2055,"endOffset":2066}, {"startOffset":2318,"endOffset":2333}, {"startOffset":2658,"endOffset":2663}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/pages/wallet.js",
+      "knownBytes": 4844,
+      "coveredBytes": 421,
+      "coveragePercent": 8.691164,
+      "knownRanges": [{"startOffset":0,"endOffset":4844}],
+      "coveredRanges": [{"startOffset":0,"endOffset":290}, {"startOffset":433,"endOffset":441}, {"startOffset":552,"endOffset":567}, {"startOffset":659,"endOffset":673}, {"startOffset":764,"endOffset":779}, {"startOffset":1848,"endOffset":1859}, {"startOffset":2697,"endOffset":2717}, {"startOffset":3234,"endOffset":3245}, {"startOffset":3596,"endOffset":3613}, {"startOffset":4082,"endOffset":4097}, {"startOffset":4839,"endOffset":4844}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/pages/wallets.js",
+      "knownBytes": 3561,
+      "coveredBytes": 2068,
+      "coveragePercent": 58.073575,
+      "knownRanges": [{"startOffset":0,"endOffset":3561}],
+      "coveredRanges": [{"startOffset":0,"endOffset":564}, {"startOffset":772,"endOffset":1026}, {"startOffset":1302,"endOffset":1324}, {"startOffset":1453,"endOffset":1475}, {"startOffset":1604,"endOffset":1619}, {"startOffset":1780,"endOffset":1796}, {"startOffset":2024,"endOffset":2041}, {"startOffset":2206,"endOffset":2219}, {"startOffset":2380,"endOffset":3509}, {"startOffset":3545,"endOffset":3561}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/parts/profile_change_password.js",
+      "knownBytes": 2164,
+      "coveredBytes": 223,
+      "coveragePercent": 10.304991,
+      "knownRanges": [{"startOffset":0,"endOffset":2164}],
+      "coveredRanges": [{"startOffset":0,"endOffset":167}, {"startOffset":901,"endOffset":915}, {"startOffset":1822,"endOffset":1838}, {"startOffset":1931,"endOffset":1942}, {"startOffset":2028,"endOffset":2039}, {"startOffset":2160,"endOffset":2164}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/parts/profile_remove_account.js",
+      "knownBytes": 1712,
+      "coveredBytes": 305,
+      "coveragePercent": 17.815421,
+      "knownRanges": [{"startOffset":0,"endOffset":1712}],
+      "coveredRanges": [{"startOffset":0,"endOffset":225}, {"startOffset":532,"endOffset":557}, {"startOffset":742,"endOffset":756}, {"startOffset":1374,"endOffset":1389}, {"startOffset":1481,"endOffset":1492}, {"startOffset":1577,"endOffset":1588}, {"startOffset":1708,"endOffset":1712}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/parts/transactions.js",
+      "knownBytes": 2109,
+      "coveredBytes": 420,
+      "coveragePercent": 19.914651,
+      "knownRanges": [{"startOffset":0,"endOffset":2109}],
+      "coveredRanges": [{"startOffset":0,"endOffset":314}, {"startOffset":359,"endOffset":372}, {"startOffset":417,"endOffset":433}, {"startOffset":481,"endOffset":504}, {"startOffset":896,"endOffset":912}, {"startOffset":1276,"endOffset":1287}, {"startOffset":1482,"endOffset":1494}, {"startOffset":1561,"endOffset":1572}, {"startOffset":2105,"endOffset":2109}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/parts/wallet_plans.js",
+      "knownBytes": 2079,
+      "coveredBytes": 208,
+      "coveragePercent": 10.004810,
+      "knownRanges": [{"startOffset":0,"endOffset":2079}],
+      "coveredRanges": [{"startOffset":0,"endOffset":159}, {"startOffset":663,"endOffset":674}, {"startOffset":749,"endOffset":772}, {"startOffset":970,"endOffset":981}, {"startOffset":2075,"endOffset":2079}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/tours/wallet.js",
+      "knownBytes": 2755,
+      "coveredBytes": 80,
+      "coveragePercent": 2.903811,
+      "knownRanges": [{"startOffset":0,"endOffset":2755}],
+      "coveredRanges": [{"startOffset":0,"endOffset":69}, {"startOffset":142,"endOffset":151}, {"startOffset":2753,"endOffset":2755}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/app/views/tours/wallets.js",
+      "knownBytes": 1640,
+      "coveredBytes": 908,
+      "coveragePercent": 55.365854,
+      "knownRanges": [{"startOffset":0,"endOffset":1640}],
+      "coveredRanges": [{"startOffset":0,"endOffset":71}, {"startOffset":145,"endOffset":301}, {"startOffset":412,"endOffset":469}, {"startOffset":532,"endOffset":844}, {"startOffset":1086,"endOffset":1256}, {"startOffset":1498,"endOffset":1640}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/functions.js",
+      "knownBytes": 5910,
+      "coveredBytes": 5453,
+      "coveragePercent": 92.267343,
+      "knownRanges": [{"startOffset":0,"endOffset":5910}],
+      "coveredRanges": [{"startOffset":0,"endOffset":4830}, {"startOffset":5136,"endOffset":5757}, {"startOffset":5908,"endOffset":5910}]
+    },
+    {
+      "url": "http://localhost:3000/scripts/setup.js",
+      "knownBytes": 45,
+      "coveredBytes": 45,
+      "coveragePercent": 100.000000,
+      "knownRanges": [{"startOffset":0,"endOffset":45}],
+      "coveredRanges": [{"startOffset":0,"endOffset":45}]
+    },
+    {
+      "url": "http://localhost:3000/vendors/backbone.paginator/lib/backbone.paginator.min.js",
+      "knownBytes": 10708,
+      "coveredBytes": 1474,
+      "coveragePercent": 13.765409,
+      "knownRanges": [{"startOffset":0,"endOffset":10708}],
+      "coveredRanges": [{"startOffset":0,"endOffset":517}, {"startOffset":567,"endOffset":597}, {"startOffset":1121,"endOffset":1732}, {"startOffset":2598,"endOffset":2619}, {"startOffset":2883,"endOffset":2912}, {"startOffset":4591,"endOffset":4604}, {"startOffset":5278,"endOffset":5291}, {"startOffset":5590,"endOffset":5602}, {"startOffset":6605,"endOffset":6622}, {"startOffset":6726,"endOffset":6739}, {"startOffset":6851,"endOffset":6865}, {"startOffset":6908,"endOffset":6925}, {"startOffset":6967,"endOffset":6980}, {"startOffset":7022,"endOffset":7035}, {"startOffset":7077,"endOffset":7086}, {"startOffset":7631,"endOffset":7648}, {"startOffset":7854,"endOffset":7860}, {"startOffset":8157,"endOffset":8169}, {"startOffset":8459,"endOffset":8466}, {"startOffset":8624,"endOffset":8636}, {"startOffset":8857,"endOffset":8871}, {"startOffset":8931,"endOffset":8938}, {"startOffset":10045,"endOffset":10062}, {"startOffset":10266,"endOffset":10278}, {"startOffset":10680,"endOffset":10708}]
+    },
+    {
+      "url": "http://localhost:3000/vendors/backbone/backbone.js",
+      "knownBytes": 59498,
+      "coveredBytes": 52058,
+      "coveragePercent": 87.495378,
+      "knownRanges": [{"startOffset":0,"endOffset":59498}],
+      "coveredRanges": [{"startOffset":0,"endOffset":1626}, {"startOffset":1697,"endOffset":10849}, {"startOffset":10910,"endOffset":11016}, {"startOffset":11075,"endOffset":13530}, {"startOffset":13636,"endOffset":14062}, {"startOffset":14181,"endOffset":14633}, {"startOffset":15013,"endOffset":15142}, {"startOffset":15275,"endOffset":15401}, {"startOffset":15467,"endOffset":15672}, {"startOffset":16174,"endOffset":18489}, {"startOffset":19188,"endOffset":19383}, {"startOffset":19633,"endOffset":19937}, {"startOffset":20007,"endOffset":20223}, {"startOffset":20326,"endOffset":21156}, {"startOffset":21290,"endOffset":23530}, {"startOffset":24175,"endOffset":27828}, {"startOffset":27991,"endOffset":28057}, {"startOffset":28181,"endOffset":28252}, {"startOffset":28405,"endOffset":28479}, {"startOffset":28589,"endOffset":28663}, {"startOffset":28735,"endOffset":28964}, {"startOffset":29020,"endOffset":29523}, {"startOffset":29584,"endOffset":29773}, {"startOffset":30263,"endOffset":30388}, {"startOffset":30647,"endOffset":30722}, {"startOffset":30793,"endOffset":31786}, {"startOffset":32268,"endOffset":32575}, {"startOffset":32641,"endOffset":33485}, {"startOffset":33620,"endOffset":35455}, {"startOffset":35654,"endOffset":37633}, {"startOffset":37670,"endOffset":37809}, {"startOffset":37899,"endOffset":43428}, {"startOffset":43579,"endOffset":44126}, {"startOffset":44201,"endOffset":48169}, {"startOffset":48251,"endOffset":49767}, {"startOffset":49893,"endOffset":53650}, {"startOffset":53834,"endOffset":54211}, {"startOffset":54547,"endOffset":57074}, {"startOffset":57387,"endOffset":59102}, {"startOffset":59189,"endOffset":59355}, {"startOffset":59475,"endOffset":59498}]
+    },
+    {
+      "url": "http://localhost:3000/vendors/bootstrap-clickonmouseover/bootstrap.clickonmouseover.js",
+      "knownBytes": 2894,
+      "coveredBytes": 2754,
+      "coveragePercent": 95.162405,
+      "knownRanges": [{"startOffset":0,"endOffset":2894}],
+      "coveredRanges": [{"startOffset":0,"endOffset":2715}, {"startOffset":2855,"endOffset":2894}]
+    },
+    {
+      "url": "http://localhost:3000/vendors/bootstrap-tour/build/js/bootstrap-tour.js",
+      "knownBytes": 32336,
+      "coveredBytes": 20352,
+      "coveragePercent": 62.939139,
+      "knownRanges": [{"startOffset":0,"endOffset":32336}],
+      "coveredRanges": [{"startOffset":0,"endOffset":2305}, {"startOffset":2321,"endOffset":2374}, {"startOffset":2391,"endOffset":2552}, {"startOffset":2569,"endOffset":2587}, {"startOffset":2604,"endOffset":2623}, {"startOffset":2650,"endOffset":2670}, {"startOffset":2697,"endOffset":2724}, {"startOffset":2741,"endOffset":3067}, {"startOffset":3256,"endOffset":3288}, {"startOffset":3367,"endOffset":5049}, {"startOffset":5120,"endOffset":5722}, {"startOffset":5872,"endOffset":5901}, {"startOffset":6051,"endOffset":6257}, {"startOffset":6936,"endOffset":7070}, {"startOffset":7228,"endOffset":7258}, {"startOffset":7733,"endOffset":7764}, {"startOffset":8525,"endOffset":12451}, {"startOffset":12591,"endOffset":13187}, {"startOffset":13295,"endOffset":13984}, {"startOffset":14331,"endOffset":14847}, {"startOffset":15250,"endOffset":15288}, {"startOffset":15691,"endOffset":16438}, {"startOffset":16597,"endOffset":16638}, {"startOffset":16870,"endOffset":16919}, {"startOffset":17471,"endOffset":17505}, {"startOffset":18139,"endOffset":18394}, {"startOffset":18473,"endOffset":19346}, {"startOffset":19555,"endOffset":21543}, {"startOffset":21698,"endOffset":23003}, {"startOffset":23109,"endOffset":23147}, {"startOffset":23294,"endOffset":24406}, {"startOffset":24509,"endOffset":25197}, {"startOffset":25281,"endOffset":25436}, {"startOffset":25520,"endOffset":25674}, {"startOffset":25757,"endOffset":25886}, {"startOffset":26190,"endOffset":26418}, {"startOffset":27023,"endOffset":27346}, {"startOffset":27457,"endOffset":27568}, {"startOffset":27841,"endOffset":27879}, {"startOffset":27968,"endOffset":28008}, {"startOffset":28185,"endOffset":28229}, {"startOffset":29184,"endOffset":29228}, {"startOffset":29557,"endOffset":29603}, {"startOffset":30472,"endOffset":30665}, {"startOffset":30813,"endOffset":30846}, {"startOffset":30974,"endOffset":31007}, {"startOffset":31096,"endOffset":31130}, {"startOffset":31193,"endOffset":31226}, {"startOffset":31289,"endOffset":31324}, {"startOffset":31764,"endOffset":31795}, {"startOffset":32258,"endOffset":32336}]
+    },
+    {
+      "url": "http://localhost:3000/vendors/bootstrap/js/button.js",
+      "knownBytes": 3274,
+      "coveredBytes": 2322,
+      "coveragePercent": 70.922419,
+      "knownRanges": [{"startOffset":0,"endOffset":3274}],
+      "coveredRanges": [{"startOffset":0,"endOffset":1488}, {"startOffset":2112,"endOffset":2720}, {"startOffset":2775,"endOffset":2898}, {"startOffset":3067,"endOffset":3156}, {"startOffset":3260,"endOffset":3274}]
+    },
+    {
+      "url": "http://localhost:3000/vendors/bootstrap/js/collapse.js",
+      "knownBytes": 5963,
+      "coveredBytes": 4616,
+      "coveragePercent": 77.410699,
+      "knownRanges": [{"startOffset":0,"endOffset":5963}],
+      "coveredRanges": [{"startOffset":0,"endOffset":2845}, {"startOffset":3814,"endOffset":3957}, {"startOffset":4278,"endOffset":5491}, {"startOffset":5548,"endOffset":5963}]
+    },
+    {
+      "url": "http://localhost:3000/vendors/bootstrap/js/dropdown.js",
+      "knownBytes": 4697,
+      "coveredBytes": 1638,
+      "coveragePercent": 34.873323,
+      "knownRanges": [{"startOffset":0,"endOffset":4697}],
+      "coveredRanges": [{"startOffset":0,"endOffset":625}, {"startOffset":701,"endOffset":763}, {"startOffset":1610,"endOffset":1643}, {"startOffset":2620,"endOffset":2728}, {"startOffset":3155,"endOffset":3164}, {"startOffset":3527,"endOffset":3597}, {"startOffset":3873,"endOffset":4062}, {"startOffset":4119,"endOffset":4325}, {"startOffset":4361,"endOffset":4697}]
+    },
+    {
+      "url": "http://localhost:3000/vendors/bootstrap/js/modal.js",
+      "knownBytes": 9988,
+      "coveredBytes": 8773,
+      "coveragePercent": 87.835402,
+      "knownRanges": [{"startOffset":0,"endOffset":9988}],
+      "coveredRanges": [{"startOffset":0,"endOffset":1059}, {"startOffset":1133,"endOffset":1367}, {"startOffset":1464,"endOffset":2002}, {"startOffset":2172,"endOffset":2876}, {"startOffset":2955,"endOffset":6664}, {"startOffset":6705,"endOffset":9107}, {"startOffset":9161,"endOffset":9274}, {"startOffset":9974,"endOffset":9988}]
+    },
+    {
+      "url": "http://localhost:3000/vendors/bootstrap/js/popover.js",
+      "knownBytes": 3163,
+      "coveredBytes": 3107,
+      "coveragePercent": 98.229529,
+      "knownRanges": [{"startOffset":0,"endOffset":3163}],
+      "coveredRanges": [{"startOffset":0,"endOffset":3094}, {"startOffset":3150,"endOffset":3163}]
+    },
+    {
+      "url": "http://localhost:3000/vendors/bootstrap/js/tooltip.js",
+      "knownBytes": 15348,
+      "coveredBytes": 11320,
+      "coveragePercent": 73.755538,
+      "knownRanges": [{"startOffset":0,"endOffset":15348}],
+      "coveredRanges": [{"startOffset":0,"endOffset":607}, {"startOffset":846,"endOffset":2649}, {"startOffset":2694,"endOffset":3051}, {"startOffset":3278,"endOffset":3308}, {"startOffset":3962,"endOffset":3992}, {"startOffset":4542,"endOffset":9182}, {"startOffset":9389,"endOffset":9418}, {"startOffset":10079,"endOffset":10112}, {"startOffset":10324,"endOffset":10359}, {"startOffset":10403,"endOffset":13732}, {"startOffset":13825,"endOffset":13856}, {"startOffset":13897,"endOffset":13929}, {"startOffset":13971,"endOffset":14009}, {"startOffset":14059,"endOffset":14090}, {"startOffset":14436,"endOffset":14468}, {"startOffset":14642,"endOffset":14710}, {"startOffset":15097,"endOffset":15279}, {"startOffset":15335,"endOffset":15348}]
+    },
+    {
+      "url": "http://localhost:3000/vendors/eonasdan-bootstrap-datetimepicker/build/js/bootstrap-datetimepicker.min.js",
+      "knownBytes": 38510,
+      "coveredBytes": 2399,
+      "coveragePercent": 6.229551,
+      "knownRanges": [{"startOffset":0,"endOffset":38510}],
+      "coveredRanges": [{"startOffset":0,"endOffset":526}, {"startOffset":34597,"endOffset":34625}, {"startOffset":35247,"endOffset":36858}, {"startOffset":37033,"endOffset":37039}, {"startOffset":37237,"endOffset":37251}, {"startOffset":37412,"endOffset":37428}, {"startOffset":37589,"endOffset":37595}, {"startOffset":37725,"endOffset":37732}, {"startOffset":37857,"endOffset":37865}, {"startOffset":37995,"endOffset":38005}, {"startOffset":38130,"endOffset":38137}, {"startOffset":38160,"endOffset":38168}, {"startOffset":38191,"endOffset":38208}, {"startOffset":38312,"endOffset":38315}, {"startOffset":38354,"endOffset":38362}, {"startOffset":38386,"endOffset":38510}]
+    },
+    {
+      "url": "http://localhost:3000/vendors/jquery/jquery.min.js",
+      "knownBytes": 93100,
+      "coveredBytes": 71188,
+      "coveragePercent": 76.464017,
+      "knownRanges": [{"startOffset":0,"endOffset":93100}],
+      "coveredRanges": [{"startOffset":0,"endOffset":2197}, {"startOffset":2255,"endOffset":2262}, {"startOffset":2291,"endOffset":2297}, {"startOffset":2327,"endOffset":3147}, {"startOffset":3215,"endOffset":3249}, {"startOffset":3289,"endOffset":3571}, {"startOffset":3609,"endOffset":4213}, {"startOffset":4240,"endOffset":4708}, {"startOffset":5023,"endOffset":5029}, {"startOffset":5041,"endOffset":5053}, {"startOffset":5128,"endOffset":5634}, {"startOffset":5685,"endOffset":6834}, {"startOffset":6872,"endOffset":7498}, {"startOffset":7597,"endOffset":8174}, {"startOffset":8254,"endOffset":9520}, {"startOffset":9652,"endOffset":9762}, {"startOffset":9797,"endOffset":9798}, {"startOffset":9865,"endOffset":11122}, {"startOffset":11378,"endOffset":11400}, {"startOffset":11473,"endOffset":11496}, {"startOffset":11585,"endOffset":11611}, {"startOffset":11731,"endOffset":12066}, {"startOffset":12081,"endOffset":12589}, {"startOffset":12695,"endOffset":12827}, {"startOffset":12966,"endOffset":13002}, {"startOffset":13085,"endOffset":13086}, {"startOffset":13214,"endOffset":13254}, {"startOffset":13344,"endOffset":14425}, {"startOffset":14492,"endOffset":14813}, {"startOffset":15143,"endOffset":15161}, {"startOffset":15200,"endOffset":15811}, {"startOffset":15880,"endOffset":16689}, {"startOffset":16894,"endOffset":17191}, {"startOffset":17211,"endOffset":17797}, {"startOffset":18653,"endOffset":18853}, {"startOffset":18938,"endOffset":18940}, {"startOffset":18968,"endOffset":18990}, {"startOffset":19199,"endOffset":19208}, {"startOffset":19264,"endOffset":19278}, {"startOffset":19365,"endOffset":19375}, {"startOffset":19664,"endOffset":19673}, {"startOffset":19747,"endOffset":19753}, {"startOffset":19778,"endOffset":19785}, {"startOffset":19886,"endOffset":19895}, {"startOffset":19930,"endOffset":19940}, {"startOffset":19975,"endOffset":19984}, {"startOffset":20086,"endOffset":20096}, {"startOffset":20172,"endOffset":20179}, {"startOffset":20296,"endOffset":20304}, {"startOffset":20342,"endOffset":20350}, {"startOffset":20389,"endOffset":20396}, {"startOffset":20435,"endOffset":20443}, {"startOffset":20537,"endOffset":20543}, {"startOffset":20681,"endOffset":20691}, {"startOffset":20712,"endOffset":20722}, {"startOffset":20748,"endOffset":20756}, {"startOffset":20790,"endOffset":20800}, {"startOffset":20855,"endOffset":20864}, {"startOffset":20919,"endOffset":20927}, {"startOffset":20991,"endOffset":20999}, {"startOffset":21062,"endOffset":21892}, {"startOffset":21958,"endOffset":22344}, {"startOffset":23023,"endOffset":23154}, {"startOffset":23188,"endOffset":24334}, {"startOffset":24407,"endOffset":25246}, {"startOffset":25320,"endOffset":25473}, {"startOffset":25551,"endOffset":25616}, {"startOffset":25727,"endOffset":26491}, {"startOffset":26625,"endOffset":26630}, {"startOffset":26686,"endOffset":26693}, {"startOffset":26725,"endOffset":26775}, {"startOffset":26795,"endOffset":26851}, {"startOffset":26871,"endOffset":27033}, {"startOffset":27054,"endOffset":27283}, {"startOffset":27303,"endOffset":27374}, {"startOffset":27711,"endOffset":30138}, {"startOffset":30167,"endOffset":33946}, {"startOffset":33972,"endOffset":34759}, {"startOffset":34785,"endOffset":35354}, {"startOffset":35414,"endOffset":35421}, {"startOffset":35565,"endOffset":35577}, {"startOffset":35619,"endOffset":35628}, {"startOffset":35866,"endOffset":36136}, {"startOffset":36199,"endOffset":36283}, {"startOffset":36383,"endOffset":36497}, {"startOffset":36557,"endOffset":36913}, {"startOffset":36976,"endOffset":37366}, {"startOffset":37433,"endOffset":37445}, {"startOffset":37736,"endOffset":38136}, {"startOffset":38171,"endOffset":38506}, {"startOffset":38571,"endOffset":38585}, {"startOffset":38929,"endOffset":38934}, {"startOffset":39094,"endOffset":39490}, {"startOffset":39714,"endOffset":39736}, {"startOffset":39876,"endOffset":40185}, {"startOffset":40305,"endOffset":40599}, {"startOffset":40736,"endOffset":40737}, {"startOffset":40814,"endOffset":40847}, {"startOffset":40929,"endOffset":40943}, {"startOffset":41107,"endOffset":41178}, {"startOffset":41264,"endOffset":41288}, {"startOffset":41362,"endOffset":41407}, {"startOffset":41446,"endOffset":41474}, {"startOffset":41568,"endOffset":41619}, {"startOffset":41694,"endOffset":41737}, {"startOffset":41775,"endOffset":41780}, {"startOffset":41822,"endOffset":41875}, {"startOffset":41980,"endOffset":42274}, {"startOffset":42347,"endOffset":42390}, {"startOffset":42453,"endOffset":48307}, {"startOffset":48367,"endOffset":48408}, {"startOffset":48507,"endOffset":48517}, {"startOffset":48561,"endOffset":48590}, {"startOffset":48655,"endOffset":48962}, {"startOffset":49056,"endOffset":49789}, {"startOffset":49861,"endOffset":50203}, {"startOffset":50517,"endOffset":50531}, {"startOffset":50666,"endOffset":50676}, {"startOffset":50757,"endOffset":50816}, {"startOffset":51469,"endOffset":51477}, {"startOffset":51631,"endOffset":51641}, {"startOffset":51714,"endOffset":51951}, {"startOffset":52001,"endOffset":52292}, {"startOffset":52346,"endOffset":52435}, {"startOffset":52479,"endOffset":53256}, {"startOffset":53317,"endOffset":53578}, {"startOffset":53631,"endOffset":53786}, {"startOffset":54083,"endOffset":54090}, {"startOffset":54247,"endOffset":54399}, {"startOffset":54478,"endOffset":54481}, {"startOffset":54542,"endOffset":54630}, {"startOffset":54671,"endOffset":54685}, {"startOffset":54732,"endOffset":54738}, {"startOffset":54777,"endOffset":54783}, {"startOffset":54826,"endOffset":54835}, {"startOffset":54877,"endOffset":54886}, {"startOffset":54932,"endOffset":54943}, {"startOffset":54991,"endOffset":55002}, {"startOffset":55054,"endOffset":55064}, {"startOffset":55126,"endOffset":55189}, {"startOffset":55300,"endOffset":55687}, {"startOffset":55721,"endOffset":55729}, {"startOffset":55865,"endOffset":56091}, {"startOffset":56120,"endOffset":56214}, {"startOffset":56255,"endOffset":58020}, {"startOffset":58130,"endOffset":58137}, {"startOffset":58259,"endOffset":59803}, {"startOffset":59881,"endOffset":60566}, {"startOffset":60831,"endOffset":61068}, {"startOffset":61694,"endOffset":62286}, {"startOffset":62347,"endOffset":64316}, {"startOffset":64411,"endOffset":64483}, {"startOffset":64527,"endOffset":64770}, {"startOffset":64949,"endOffset":65064}, {"startOffset":65182,"endOffset":66605}, {"startOffset":66731,"endOffset":68261}, {"startOffset":68295,"endOffset":68299}, {"startOffset":68576,"endOffset":69942}, {"startOffset":69970,"endOffset":70161}, {"startOffset":70290,"endOffset":70295}, {"startOffset":70588,"endOffset":70664}, {"startOffset":70745,"endOffset":70811}, {"startOffset":70920,"endOffset":71141}, {"startOffset":71185,"endOffset":71270}, {"startOffset":71387,"endOffset":71571}, {"startOffset":71620,"endOffset":71636}, {"startOffset":72069,"endOffset":72107}, {"startOffset":72216,"endOffset":72327}, {"startOffset":72362,"endOffset":72431}, {"startOffset":72646,"endOffset":72986}, {"startOffset":73043,"endOffset":73049}, {"startOffset":73092,"endOffset":73100}, {"startOffset":73140,"endOffset":73150}, {"startOffset":73192,"endOffset":73204}, {"startOffset":73287,"endOffset":74290}, {"startOffset":74720,"endOffset":74827}, {"startOffset":74859,"endOffset":75834}, {"startOffset":75963,"endOffset":75986}, {"startOffset":76017,"endOffset":76128}, {"startOffset":76170,"endOffset":76286}, {"startOffset":76342,"endOffset":77869}, {"startOffset":77899,"endOffset":78695}, {"startOffset":78738,"endOffset":78749}, {"startOffset":78792,"endOffset":80104}, {"startOffset":80141,"endOffset":80170}, {"startOffset":80250,"endOffset":80277}, {"startOffset":80756,"endOffset":80835}, {"startOffset":80901,"endOffset":81353}, {"startOffset":81408,"endOffset":81443}, {"startOffset":81466,"endOffset":81476}, {"startOffset":81579,"endOffset":81630}, {"startOffset":81671,"endOffset":81729}, {"startOffset":81806,"endOffset":81841}, {"startOffset":81884,"endOffset":82982}, {"startOffset":83004,"endOffset":85041}, {"startOffset":85174,"endOffset":85185}, {"startOffset":85226,"endOffset":85422}, {"startOffset":85449,"endOffset":85473}, {"startOffset":85558,"endOffset":87873}, {"startOffset":87971,"endOffset":88223}, {"startOffset":88267,"endOffset":88647}, {"startOffset":89018,"endOffset":89850}, {"startOffset":89871,"endOffset":90397}, {"startOffset":90471,"endOffset":91376}, {"startOffset":91745,"endOffset":91759}, {"startOffset":91918,"endOffset":92853}, {"startOffset":92883,"endOffset":93066}, {"startOffset":93086,"endOffset":93100}]
+    },
+    {
+      "url": "http://localhost:3000/vendors/jsmart/jsmart.js",
+      "knownBytes": 107490,
+      "coveredBytes": 54365,
+      "coveragePercent": 50.576798,
+      "knownRanges": [{"startOffset":0,"endOffset":107490}],
+      "coveredRanges": [{"startOffset":0,"endOffset":5842}, {"startOffset":6063,"endOffset":7476}, {"startOffset":7501,"endOffset":12066}, {"startOffset":12970,"endOffset":12998}, {"startOffset":15669,"endOffset":15783}, {"startOffset":15909,"endOffset":15935}, {"startOffset":16234,"endOffset":16262}, {"startOffset":16494,"endOffset":16604}, {"startOffset":17066,"endOffset":17092}, {"startOffset":17960,"endOffset":17988}, {"startOffset":19439,"endOffset":25674}, {"startOffset":26459,"endOffset":26561}, {"startOffset":26595,"endOffset":26706}, {"startOffset":26897,"endOffset":27001}, {"startOffset":28358,"endOffset":28386}, {"startOffset":28762,"endOffset":28796}, {"startOffset":30482,"endOffset":30586}, {"startOffset":30731,"endOffset":30837}, {"startOffset":30950,"endOffset":31058}, {"startOffset":31186,"endOffset":31294}, {"startOffset":31423,"endOffset":31529}, {"startOffset":31825,"endOffset":31853}, {"startOffset":32387,"endOffset":38834}, {"startOffset":38958,"endOffset":40855}, {"startOffset":41064,"endOffset":41150}, {"startOffset":41371,"endOffset":41464}, {"startOffset":41856,"endOffset":42168}, {"startOffset":42360,"endOffset":42647}, {"startOffset":42761,"endOffset":42866}, {"startOffset":42984,"endOffset":43077}, {"startOffset":43194,"endOffset":43282}, {"startOffset":43393,"endOffset":43483}, {"startOffset":43877,"endOffset":44217}, {"startOffset":44449,"endOffset":44558}, {"startOffset":44691,"endOffset":44811}, {"startOffset":45171,"endOffset":45259}, {"startOffset":45376,"endOffset":45466}, {"startOffset":45583,"endOffset":45671}, {"startOffset":45784,"endOffset":45872}, {"startOffset":45986,"endOffset":46073}, {"startOffset":46186,"endOffset":46290}, {"startOffset":46557,"endOffset":46653}, {"startOffset":47146,"endOffset":53236}, {"startOffset":53268,"endOffset":54049}, {"startOffset":54559,"endOffset":57920}, {"startOffset":58456,"endOffset":61528}, {"startOffset":61677,"endOffset":61788}, {"startOffset":63000,"endOffset":63037}, {"startOffset":63235,"endOffset":63531}, {"startOffset":63923,"endOffset":64160}, {"startOffset":64238,"endOffset":64401}, {"startOffset":64475,"endOffset":64744}, {"startOffset":64824,"endOffset":65002}, {"startOffset":65078,"endOffset":65456}, {"startOffset":65869,"endOffset":65908}, {"startOffset":66584,"endOffset":66720}, {"startOffset":67043,"endOffset":67746}, {"startOffset":67824,"endOffset":67916}, {"startOffset":68468,"endOffset":68560}, {"startOffset":68712,"endOffset":68803}, {"startOffset":68909,"endOffset":68999}, {"startOffset":69424,"endOffset":69514}, {"startOffset":70381,"endOffset":70475}, {"startOffset":70584,"endOffset":70677}, {"startOffset":72415,"endOffset":72506}, {"startOffset":74486,"endOffset":74526}, {"startOffset":75024,"endOffset":75108}, {"startOffset":76338,"endOffset":76428}, {"startOffset":76753,"endOffset":76844}, {"startOffset":77125,"endOffset":77226}, {"startOffset":79202,"endOffset":79298}, {"startOffset":80320,"endOffset":80418}, {"startOffset":81614,"endOffset":81711}, {"startOffset":81853,"endOffset":81955}, {"startOffset":82712,"endOffset":82808}, {"startOffset":86201,"endOffset":86294}, {"startOffset":86740,"endOffset":86844}, {"startOffset":87336,"endOffset":87433}, {"startOffset":87546,"endOffset":87638}, {"startOffset":88496,"endOffset":88589}, {"startOffset":88774,"endOffset":88871}, {"startOffset":89070,"endOffset":89162}, {"startOffset":92570,"endOffset":92660}, {"startOffset":93239,"endOffset":93329}, {"startOffset":93416,"endOffset":93509}, {"startOffset":95107,"endOffset":95245}, {"startOffset":96072,"endOffset":96161}, {"startOffset":96269,"endOffset":97150}, {"startOffset":97280,"endOffset":97382}, {"startOffset":97564,"endOffset":97665}, {"startOffset":97855,"endOffset":97952}, {"startOffset":98132,"endOffset":98229}, {"startOffset":98426,"endOffset":98738}, {"startOffset":99410,"endOffset":102185}, {"startOffset":102613,"endOffset":102704}, {"startOffset":102771,"endOffset":102862}, {"startOffset":102941,"endOffset":103159}, {"startOffset":103383,"endOffset":103476}, {"startOffset":104034,"endOffset":104127}, {"startOffset":104303,"endOffset":104396}, {"startOffset":104450,"endOffset":104549}, {"startOffset":104670,"endOffset":104761}, {"startOffset":104931,"endOffset":105027}, {"startOffset":105205,"endOffset":105299}, {"startOffset":106005,"endOffset":106096}, {"startOffset":106163,"endOffset":106257}, {"startOffset":107349,"endOffset":107388}, {"startOffset":107482,"endOffset":107490}]
+    },
+    {
+      "url": "http://localhost:3000/vendors/magnific-popup/dist/jquery.magnific-popup.min.js",
+      "knownBytes": 20216,
+      "coveredBytes": 14054,
+      "coveragePercent": 69.519193,
+      "knownRanges": [{"startOffset":0,"endOffset":20216}],
+      "coveredRanges": [{"startOffset":0,"endOffset":2446}, {"startOffset":2467,"endOffset":2519}, {"startOffset":2568,"endOffset":3340}, {"startOffset":3378,"endOffset":3396}, {"startOffset":3422,"endOffset":4113}, {"startOffset":4291,"endOffset":4299}, {"startOffset":5019,"endOffset":7387}, {"startOffset":7428,"endOffset":7483}, {"startOffset":7787,"endOffset":7879}, {"startOffset":7943,"endOffset":8135}, {"startOffset":8233,"endOffset":8670}, {"startOffset":8968,"endOffset":9035}, {"startOffset":9131,"endOffset":9138}, {"startOffset":9215,"endOffset":10238}, {"startOffset":10293,"endOffset":10452}, {"startOffset":10467,"endOffset":10480}, {"startOffset":10825,"endOffset":11181}, {"startOffset":11652,"endOffset":12417}, {"startOffset":12495,"endOffset":12986}, {"startOffset":13213,"endOffset":13455}, {"startOffset":13630,"endOffset":14365}, {"startOffset":14457,"endOffset":14558}, {"startOffset":14605,"endOffset":14721}, {"startOffset":15023,"endOffset":15026}, {"startOffset":15075,"endOffset":15096}, {"startOffset":15425,"endOffset":15433}, {"startOffset":15675,"endOffset":15683}, {"startOffset":15737,"endOffset":15752}, {"startOffset":15795,"endOffset":15811}, {"startOffset":15866,"endOffset":15878}, {"startOffset":16266,"endOffset":16305}, {"startOffset":16450,"endOffset":17035}, {"startOffset":17050,"endOffset":17063}, {"startOffset":17419,"endOffset":18054}, {"startOffset":18110,"endOffset":18129}, {"startOffset":18190,"endOffset":18654}, {"startOffset":18674,"endOffset":18684}, {"startOffset":18704,"endOffset":18911}, {"startOffset":18983,"endOffset":18995}, {"startOffset":19061,"endOffset":19067}, {"startOffset":19133,"endOffset":19139}, {"startOffset":19203,"endOffset":19686}, {"startOffset":19746,"endOffset":19856}, {"startOffset":19926,"endOffset":20066}, {"startOffset":20142,"endOffset":20164}, {"startOffset":20202,"endOffset":20216}]
+    },
+    {
+      "url": "http://localhost:3000/vendors/moment/min/moment.min.js",
+      "knownBytes": 35415,
+      "coveredBytes": 10650,
+      "coveragePercent": 30.072003,
+      "knownRanges": [{"startOffset":0,"endOffset":35415}],
+      "coveredRanges": [{"startOffset":0,"endOffset":311}, {"startOffset":356,"endOffset":448}, {"startOffset":617,"endOffset":821}, {"startOffset":2534,"endOffset":2548}, {"startOffset":2829,"endOffset":3373}, {"startOffset":3525,"endOffset":3548}, {"startOffset":3627,"endOffset":3628}, {"startOffset":4025,"endOffset":4076}, {"startOffset":4104,"endOffset":4132}, {"startOffset":4187,"endOffset":4199}, {"startOffset":4270,"endOffset":4272}, {"startOffset":4825,"endOffset":4954}, {"startOffset":4982,"endOffset":4983}, {"startOffset":5225,"endOffset":5306}, {"startOffset":5330,"endOffset":5382}, {"startOffset":5428,"endOffset":5430}, {"startOffset":7067,"endOffset":7102}, {"startOffset":7182,"endOffset":7186}, {"startOffset":12380,"endOffset":12405}, {"startOffset":12500,"endOffset":12502}, {"startOffset":15168,"endOffset":15192}, {"startOffset":15407,"endOffset":15408}, {"startOffset":18840,"endOffset":18879}, {"startOffset":20237,"endOffset":20262}, {"startOffset":20338,"endOffset":20340}, {"startOffset":21360,"endOffset":21531}, {"startOffset":23534,"endOffset":23556}, {"startOffset":23585,"endOffset":23586}, {"startOffset":23629,"endOffset":23651}, {"startOffset":23683,"endOffset":23684}, {"startOffset":24622,"endOffset":25272}, {"startOffset":25305,"endOffset":25319}, {"startOffset":25376,"endOffset":25391}, {"startOffset":25443,"endOffset":25522}, {"startOffset":25549,"endOffset":25568}, {"startOffset":25665,"endOffset":26569}, {"startOffset":26623,"endOffset":26640}, {"startOffset":26674,"endOffset":26880}, {"startOffset":26941,"endOffset":26950}, {"startOffset":26993,"endOffset":27015}, {"startOffset":27058,"endOffset":27243}, {"startOffset":27283,"endOffset":27408}, {"startOffset":27442,"endOffset":27455}, {"startOffset":27467,"endOffset":27577}, {"startOffset":27640,"endOffset":27747}, {"startOffset":27810,"endOffset":27870}, {"startOffset":27912,"endOffset":27954}, {"startOffset":27966,"endOffset":28414}, {"startOffset":28477,"endOffset":28494}, {"startOffset":28532,"endOffset":28549}, {"startOffset":28590,"endOffset":28877}, {"startOffset":28917,"endOffset":28933}, {"startOffset":28979,"endOffset":29035}, {"startOffset":29066,"endOffset":29141}, {"startOffset":29203,"endOffset":29229}, {"startOffset":29270,"endOffset":29323}, {"startOffset":29380,"endOffset":29394}, {"startOffset":29453,"endOffset":29468}, {"startOffset":29522,"endOffset":29707}, {"startOffset":29792,"endOffset":29810}, {"startOffset":29838,"endOffset":30040}, {"startOffset":30078,"endOffset":30213}, {"startOffset":30269,"endOffset":30284}, {"startOffset":30327,"endOffset":30593}, {"startOffset":30637,"endOffset":30654}, {"startOffset":30697,"endOffset":30747}, {"startOffset":30787,"endOffset":30807}, {"startOffset":30848,"endOffset":30869}, {"startOffset":30910,"endOffset":30932}, {"startOffset":30973,"endOffset":30996}, {"startOffset":31037,"endOffset":31061}, {"startOffset":31102,"endOffset":33850}, {"startOffset":33945,"endOffset":34978}, {"startOffset":35030,"endOffset":35038}, {"startOffset":35074,"endOffset":35415}]
+    },
+    {
+      "url": "http://localhost:3000/vendors/mprogress/build/js/mprogress.min.js",
+      "knownBytes": 7836,
+      "coveredBytes": 6341,
+      "coveragePercent": 80.921388,
+      "knownRanges": [{"startOffset":0,"endOffset":7836}],
+      "coveredRanges": [{"startOffset":0,"endOffset":398}, {"startOffset":435,"endOffset":953}, {"startOffset":1040,"endOffset":1050}, {"startOffset":1137,"endOffset":1150}, {"startOffset":1271,"endOffset":1279}, {"startOffset":1321,"endOffset":1329}, {"startOffset":1370,"endOffset":1381}, {"startOffset":1448,"endOffset":2694}, {"startOffset":3215,"endOffset":3545}, {"startOffset":3650,"endOffset":3792}, {"startOffset":3815,"endOffset":3883}, {"startOffset":3906,"endOffset":4105}, {"startOffset":4219,"endOffset":4424}, {"startOffset":4491,"endOffset":7655}, {"startOffset":7815,"endOffset":7836}]
+    },
+    {
+      "url": "http://localhost:3000/vendors/underscore/underscore-min.js",
+      "knownBytes": 15626,
+      "coveredBytes": 7001,
+      "coveragePercent": 44.803533,
+      "knownRanges": [{"startOffset":0,"endOffset":15626}],
+      "coveredRanges": [{"startOffset":0,"endOffset":405}, {"startOffset":490,"endOffset":707}, {"startOffset":738,"endOffset":753}, {"startOffset":788,"endOffset":803}, {"startOffset":842,"endOffset":857}, {"startOffset":900,"endOffset":908}, {"startOffset":947,"endOffset":1531}, {"startOffset":1755,"endOffset":1778}, {"startOffset":1995,"endOffset":2012}, {"startOffset":2120,"endOffset":2260}, {"startOffset":2321,"endOffset":2336}, {"startOffset":2509,"endOffset":2717}, {"startOffset":2807,"endOffset":2941}, {"startOffset":2985,"endOffset":2994}, {"startOffset":3040,"endOffset":3053}, {"startOffset":3097,"endOffset":3104}, {"startOffset":3356,"endOffset":3363}, {"startOffset":3611,"endOffset":3622}, {"startOffset":3772,"endOffset":3782}, {"startOffset":3916,"endOffset":3926}, {"startOffset":4192,"endOffset":4218}, {"startOffset":4319,"endOffset":4333}, {"startOffset":4382,"endOffset":4396}, {"startOffset":4419,"endOffset":4433}, {"startOffset":4474,"endOffset":4490}, {"startOffset":4607,"endOffset":4618}, {"startOffset":4718,"endOffset":4726}, {"startOffset":4802,"endOffset":4815}, {"startOffset":4926,"endOffset":4949}, {"startOffset":5024,"endOffset":5035}, {"startOffset":5108,"endOffset":5116}, {"startOffset":5212,"endOffset":5234}, {"startOffset":5282,"endOffset":5293}, {"startOffset":5335,"endOffset":5342}, {"startOffset":5529,"endOffset":5540}, {"startOffset":5574,"endOffset":5585}, {"startOffset":5640,"endOffset":5657}, {"startOffset":5945,"endOffset":5954}, {"startOffset":6002,"endOffset":6018}, {"startOffset":6214,"endOffset":6228}, {"startOffset":6333,"endOffset":6340}, {"startOffset":6473,"endOffset":6483}, {"startOffset":6596,"endOffset":6607}, {"startOffset":6799,"endOffset":6814}, {"startOffset":6957,"endOffset":6966}, {"startOffset":7108,"endOffset":7115}, {"startOffset":7127,"endOffset":7320}, {"startOffset":7524,"endOffset":7929}, {"startOffset":8081,"endOffset":8090}, {"startOffset":8186,"endOffset":8195}, {"startOffset":8265,"endOffset":8330}, {"startOffset":8404,"endOffset":8625}, {"startOffset":8878,"endOffset":8886}, {"startOffset":8922,"endOffset":8932}, {"startOffset":8994,"endOffset":9005}, {"startOffset":9139,"endOffset":9148}, {"startOffset":9224,"endOffset":9478}, {"startOffset":9566,"endOffset":9575}, {"startOffset":9670,"endOffset":10284}, {"startOffset":10451,"endOffset":10701}, {"startOffset":10729,"endOffset":11857}, {"startOffset":11897,"endOffset":11911}, {"startOffset":11958,"endOffset":12218}, {"startOffset":12255,"endOffset":12350}, {"startOffset":12404,"endOffset":12413}, {"startOffset":12454,"endOffset":12467}, {"startOffset":12533,"endOffset":12543}, {"startOffset":12571,"endOffset":12586}, {"startOffset":12616,"endOffset":12679}, {"startOffset":12708,"endOffset":12720}, {"startOffset":12741,"endOffset":12753}, {"startOffset":12793,"endOffset":12801}, {"startOffset":12813,"endOffset":12825}, {"startOffset":12869,"endOffset":12880}, {"startOffset":13059,"endOffset":13068}, {"startOffset":13161,"endOffset":13171}, {"startOffset":13247,"endOffset":13264}, {"startOffset":13302,"endOffset":13418}, {"startOffset":13442,"endOffset":13510}, {"startOffset":13574,"endOffset":13982}, {"startOffset":14010,"endOffset":14022}, {"startOffset":14772,"endOffset":14781}, {"startOffset":14825,"endOffset":14832}, {"startOffset":14878,"endOffset":14964}, {"startOffset":15051,"endOffset":15170}, {"startOffset":15297,"endOffset":15371}, {"startOffset":15435,"endOffset":15456}, {"startOffset":15488,"endOffset":15551}, {"startOffset":15571,"endOffset":15626}]
+    }
+  ]
+}

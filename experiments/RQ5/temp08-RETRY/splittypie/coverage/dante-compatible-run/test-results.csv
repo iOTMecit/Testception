@@ -1,0 +1,10 @@
+test_name,status,known_bytes,executed_bytes_in_delta,delta_percent
+"tests.GeneratedTestSuiteFiredTest#test000",PASSED,272515,103570,38.005247
+"tests.GeneratedTestSuiteFiredTest#test001",PASSED,272515,102553,37.632057
+"tests.GeneratedTestSuiteFiredTest#test002",PASSED,272515,102553,37.632057
+"tests.GeneratedTestSuiteFiredTest#test003",PASSED,272515,103387,37.938095
+"tests.GeneratedTestSuiteFiredTest#test004",PASSED,272515,103387,37.938095
+"tests.GeneratedTestSuiteFiredTest#test005",PASSED,272515,103387,37.938095
+"tests.GeneratedTestSuiteFiredTest#test006",PASSED,272515,103387,37.938095
+"tests.GeneratedTestSuiteFiredTest#test007",PASSED,272515,103387,37.938095
+"tests.GeneratedTestSuiteFiredTest#test008",PASSED,272515,103387,37.938095

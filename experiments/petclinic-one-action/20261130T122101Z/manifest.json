@@ -1,0 +1,15 @@
+{
+  "pilot": "petclinic-single-Owners-click",
+  "one_business_action": "click Owners",
+  "url": "http://localhost:3000",
+  "test_method": "tests.GeneratedTestSuiteFiredTest#test998",
+  "two_passes": [
+    "dante-compatible",
+    "modern-raw"
+  ],
+  "reset_script": "/home/mecit/workspace/Testception-github/dante/applications/petclinic/testsuite-petclinic-selenium4/scripts/reset-petclinic.sh",
+  "reset_script_sha256": "8f68d6aecfaa1b9d9b7ecfe78e675f14c36bdd81b8657b3aeafaac78baa3a438",
+  "original_java_sha256": "2aca0a89f6fa403f3c8f704cd1c05648ffefa7d0f238c3700fc1b9cedf543390",
+  "pilot_java_sha256": "451e82eb8e8290ef4a07b9999aecbab73afe1d7fe940fc258d868991cc661803",
+  "note": "Only the Modern/raw pass is compared with DevTools; use same reset & collection window."
+}

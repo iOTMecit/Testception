@@ -1,0 +1,13 @@
+manifest_source=/home/mecit/workspace/Testception-github/experiments/five-runs/20261130-234639-petclinic-manifest/petclinic/run-2/manifest-archive/20261130T221536Z-petclinic-full/manifest.json
+experiment_id=20261130T221536Z-petclinic-full
+manifest_started_utc=2026-11-30T22:15:36.110080+00:00
+command=/home/mecit/workspace/Testception-github/run-testception.sh petclinic --full --reuse-crawl --headless --fast
+application=PASS
+current_run_start=PASS
+full=PASS
+reuse_crawl=PASS
+headless=PASS
+fast=PASS
+completed=PASS
+runner_return_code_zero=PASS
+manifest_verification=PASS

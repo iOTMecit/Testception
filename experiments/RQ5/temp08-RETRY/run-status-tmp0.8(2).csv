@@ -1,0 +1,6 @@
+application,variant,exit_code,log_file,metrics_file,coverage_status
+dimeshift,temp08-RETRY,0,experiments/RQ5/dimeshift-temp08-RETRY.log,experiments/RQ5/dimeshift-temp08-RETRY-llm-calls.jsonl,summary
+petclinic,temp08-RETRY,1,experiments/RQ5/petclinic-temp08-RETRY.log,experiments/RQ5/petclinic-temp08-RETRY-llm-calls.jsonl,not-copied
+phoenix,temp08-RETRY,0,experiments/RQ5/phoenix-temp08-RETRY.log,experiments/RQ5/phoenix-temp08-RETRY-llm-calls.jsonl,summary
+retroboard,temp08-RETRY,1,experiments/RQ5/retroboard-temp08-RETRY.log,experiments/RQ5/retroboard-temp08-RETRY-llm-calls.jsonl,not-copied
+splittypie,temp08-RETRY,0,experiments/RQ5/splittypie-temp08-RETRY.log,experiments/RQ5/splittypie-temp08-RETRY-llm-calls.jsonl,summary

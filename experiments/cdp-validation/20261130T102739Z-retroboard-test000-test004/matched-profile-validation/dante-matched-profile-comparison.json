@@ -1,0 +1,15 @@
+{
+  "previous_pilot": {
+    "excludes": "",
+    "covered": 1610242,
+    "known": 3170261,
+    "percent": 50.7921
+  },
+  "reprocessed_pilot": {
+    "excludes": "i18n:__tests__",
+    "covered": 40584,
+    "known": 116915,
+    "percent": 34.7124
+  },
+  "same_filter_as_76_test_full_run": true
+}

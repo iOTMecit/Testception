@@ -1,0 +1,2 @@
+application,variant,exit_code,llm_calls,prompt_tokens,completion_tokens,total_tokens,cost_usd,median_api_latency_seconds,llm_generation_hms,test_execution_hms,total_runner_hms,dante_compatible_pct,modern_application_pct,raw_bundle_pct,coverage_copy_status
+splittypie,temp08-retry3,0,361,2383709,95769,2479478,0.36018255,4.7991,00:38:25,03:37:14,04:15:59,71.9662,80.964990,70.639967,summary

@@ -1,0 +1,2126 @@
+{
+  "states" : {
+    "state70" : {
+      "name" : "state70",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ ],
+      "fanIn" : 1,
+      "fanOut" : 0,
+      "id" : 70,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : true,
+      "distToNearestState" : 0.0,
+      "cluster" : -1,
+      "timeAdded" : 1793468029230,
+      "nearestState" : "state48"
+    },
+    "state53" : {
+      "name" : "state53",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ {
+        "top" : 167,
+        "left" : 406,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]",
+        "width" : 51,
+        "height" : 34
+      }, {
+        "top" : 165,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[1]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 207,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[2]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 338,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[1]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 380,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[2]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 422,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[3]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 122,
+        "left" : 932,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]/DIV[2]/BUTTON[1]",
+        "width" : 52,
+        "height" : 22
+      }, {
+        "top" : 122,
+        "left" : 988,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]/DIV[2]/BUTTON[2]",
+        "width" : 48,
+        "height" : 22
+      }, {
+        "top" : 122,
+        "left" : 1040,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]/DIV[2]/BUTTON[3]",
+        "width" : 125,
+        "height" : 22
+      } ],
+      "fanIn" : 0,
+      "fanOut" : 1,
+      "id" : 53,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : true,
+      "distToNearestState" : 0.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467857670,
+      "nearestState" : "state30"
+    },
+    "state75" : {
+      "name" : "state75",
+      "url" : "http://localhost:3000/plans",
+      "candidateElements" : [ {
+        "top" : 195,
+        "left" : 975,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/A[1]",
+        "width" : 539,
+        "height" : 42
+      }, {
+        "top" : 257,
+        "left" : 406,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/BUTTON[1]",
+        "width" : 57,
+        "height" : 34
+      }, {
+        "top" : 257,
+        "left" : 467,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/BUTTON[2]",
+        "width" : 55,
+        "height" : 34
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 0,
+      "id" : 75,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : true,
+      "distToNearestState" : 0.0,
+      "cluster" : -1,
+      "timeAdded" : 1793468063449,
+      "nearestState" : "state73"
+    },
+    "state30" : {
+      "name" : "state30",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ {
+        "top" : 111,
+        "left" : 390,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]",
+        "width" : 848,
+        "height" : 47
+      }, {
+        "top" : 167,
+        "left" : 406,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]",
+        "width" : 51,
+        "height" : 34
+      }, {
+        "top" : 165,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[1]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 207,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[2]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 338,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[1]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 380,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[2]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 422,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[3]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 122,
+        "left" : 947,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]/DIV[2]/BUTTON[1]",
+        "width" : 52,
+        "height" : 22
+      }, {
+        "top" : 122,
+        "left" : 1003,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]/DIV[2]/BUTTON[2]",
+        "width" : 48,
+        "height" : 22
+      }, {
+        "top" : 122,
+        "left" : 1055,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]/DIV[2]/BUTTON[3]",
+        "width" : 125,
+        "height" : 22
+      } ],
+      "fanIn" : 0,
+      "fanOut" : 1,
+      "id" : 30,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : 3.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467703832,
+      "nearestState" : "state12"
+    },
+    "state52" : {
+      "name" : "state52",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ {
+        "top" : 1115,
+        "left" : 398,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[24]/BUTTON[1]",
+        "width" : 718,
+        "height" : 30
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 0,
+      "id" : 52,
+      "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[24]/BUTTON[1]" ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : 19.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467849038,
+      "nearestState" : "state12"
+    },
+    "state74" : {
+      "name" : "state74",
+      "url" : "http://localhost:3000/plans",
+      "candidateElements" : [ {
+        "top" : 195,
+        "left" : 975,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/A[1]",
+        "width" : 539,
+        "height" : 42
+      }, {
+        "top" : 257,
+        "left" : 406,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/BUTTON[1]",
+        "width" : 57,
+        "height" : 34
+      }, {
+        "top" : 257,
+        "left" : 467,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/BUTTON[2]",
+        "width" : 55,
+        "height" : 34
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 2,
+      "id" : 74,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : 4.0,
+      "cluster" : -1,
+      "timeAdded" : 1793468058352,
+      "nearestState" : "state72"
+    },
+    "state51" : {
+      "name" : "state51",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ {
+        "top" : 167,
+        "left" : 406,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]",
+        "width" : 51,
+        "height" : 34
+      }, {
+        "top" : 165,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[1]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 207,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[2]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 338,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[1]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 380,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[2]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 422,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[3]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 122,
+        "left" : 932,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]/DIV[2]/BUTTON[1]",
+        "width" : 52,
+        "height" : 22
+      }, {
+        "top" : 122,
+        "left" : 988,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]/DIV[2]/BUTTON[2]",
+        "width" : 48,
+        "height" : 22
+      }, {
+        "top" : 122,
+        "left" : 1040,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]/DIV[2]/BUTTON[3]",
+        "width" : 125,
+        "height" : 22
+      } ],
+      "fanIn" : 0,
+      "fanOut" : 1,
+      "id" : 51,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : true,
+      "distToNearestState" : 0.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467836683,
+      "nearestState" : "state30"
+    },
+    "state73" : {
+      "name" : "state73",
+      "url" : "http://localhost:3000/plans",
+      "candidateElements" : [ {
+        "top" : 195,
+        "left" : 975,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/A[1]",
+        "width" : 539,
+        "height" : 42
+      }, {
+        "top" : 257,
+        "left" : 406,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/BUTTON[1]",
+        "width" : 57,
+        "height" : 34
+      }, {
+        "top" : 257,
+        "left" : 467,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/BUTTON[2]",
+        "width" : 55,
+        "height" : 34
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 3,
+      "id" : 73,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : 14.0,
+      "cluster" : -1,
+      "timeAdded" : 1793468053369,
+      "nearestState" : "state12"
+    },
+    "state50" : {
+      "name" : "state50",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ {
+        "top" : 306,
+        "left" : 406,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[3]/BUTTON[1]",
+        "width" : 718,
+        "height" : 30
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 50,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : true,
+      "distToNearestState" : 0.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467829763,
+      "nearestState" : "state48"
+    },
+    "state72" : {
+      "name" : "state72",
+      "url" : "http://localhost:3000/plans",
+      "candidateElements" : [ {
+        "top" : 195,
+        "left" : 975,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/A[1]",
+        "width" : 539,
+        "height" : 42
+      }, {
+        "top" : 257,
+        "left" : 406,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/BUTTON[1]",
+        "width" : 57,
+        "height" : 34
+      }, {
+        "top" : 257,
+        "left" : 467,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/BUTTON[2]",
+        "width" : 55,
+        "height" : 34
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 2,
+      "id" : 72,
+      "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/BUTTON[2]" ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : 9.0,
+      "cluster" : -1,
+      "timeAdded" : 1793468048325,
+      "nearestState" : "state14"
+    },
+    "state5" : {
+      "name" : "state5",
+      "url" : "http://localhost:3000/",
+      "candidateElements" : [ {
+        "top" : 0,
+        "left" : 1406,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[7]/A[1]",
+        "width" : 74,
+        "height" : 45
+      }, {
+        "top" : 249,
+        "left" : 1023,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[3]/A[1]",
+        "width" : 67,
+        "height" : 30
+      }, {
+        "top" : 249,
+        "left" : 1098,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[3]/A[2]",
+        "width" : 145,
+        "height" : 30
+      }, {
+        "top" : 44,
+        "left" : 1231,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]",
+        "width" : 12,
+        "height" : 21
+      }, {
+        "top" : 200,
+        "left" : 676,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[4]/INPUT[1]",
+        "width" : 70,
+        "height" : 34
+      } ],
+      "fanIn" : 2,
+      "fanOut" : 2,
+      "id" : 5,
+      "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[7]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[7]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[7]/A[1]" ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : 8.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467595904,
+      "nearestState" : "state4"
+    },
+    "state7" : {
+      "name" : "state7",
+      "url" : "http://localhost:3000/",
+      "candidateElements" : [ {
+        "top" : 0,
+        "left" : 1406,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[7]/A[1]",
+        "width" : 74,
+        "height" : 45
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 0,
+      "id" : 7,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : true,
+      "distToNearestState" : 0.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467604943,
+      "nearestState" : "index"
+    },
+    "state4" : {
+      "name" : "state4",
+      "url" : "http://localhost:3000/",
+      "candidateElements" : [ {
+        "top" : 0,
+        "left" : 1406,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[7]/A[1]",
+        "width" : 74,
+        "height" : 45
+      }, {
+        "top" : 298,
+        "left" : 1184,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[4]/DIV[1]/A[1]",
+        "width" : 59,
+        "height" : 30
+      }, {
+        "top" : 44,
+        "left" : 1231,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]",
+        "width" : 12,
+        "height" : 21
+      }, {
+        "top" : 249,
+        "left" : 676,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[5]/INPUT[1]",
+        "width" : 76,
+        "height" : 34
+      } ],
+      "fanIn" : 3,
+      "fanOut" : 3,
+      "id" : 4,
+      "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[7]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[6]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[6]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[6]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[6]/A[1]" ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : 15.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467589897,
+      "nearestState" : "index"
+    },
+    "state35" : {
+      "name" : "state35",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ {
+        "top" : 374,
+        "left" : 1186,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/A[1]",
+        "width" : 328,
+        "height" : 34
+      }, {
+        "top" : 209,
+        "left" : 1186,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/BUTTON[1]",
+        "width" : 328,
+        "height" : 34
+      }, {
+        "top" : 292,
+        "left" : 406,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[3]/BUTTON[1]",
+        "width" : 718,
+        "height" : 30
+      }, {
+        "top" : 151,
+        "left" : 676,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[3]/INPUT[1]",
+        "width" : 47,
+        "height" : 34
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 35,
+      "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/BUTTON[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[3]/BUTTON[1]" ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : 16.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467727973,
+      "nearestState" : "state28"
+    },
+    "state57" : {
+      "name" : "state57",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ ],
+      "fanIn" : 1,
+      "fanOut" : 0,
+      "id" : 57,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : true,
+      "distToNearestState" : 0.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467892595,
+      "nearestState" : "state48"
+    },
+    "state34" : {
+      "name" : "state34",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ {
+        "top" : 245,
+        "left" : 1449,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/A[1]",
+        "width" : 65,
+        "height" : 17
+      }, {
+        "top" : 374,
+        "left" : 1186,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/A[1]",
+        "width" : 328,
+        "height" : 34
+      }, {
+        "top" : 209,
+        "left" : 1186,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/BUTTON[1]",
+        "width" : 328,
+        "height" : 34
+      }, {
+        "top" : 253,
+        "left" : 406,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/BUTTON[1]",
+        "width" : 718,
+        "height" : 30
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 4,
+      "id" : 34,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : 18.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467721761,
+      "nearestState" : "state33"
+    },
+    "state12" : {
+      "name" : "state12",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ {
+        "top" : 0,
+        "left" : 1046,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[2]/A[1]",
+        "width" : 75,
+        "height" : 45
+      }, {
+        "top" : 0,
+        "left" : 1122,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[3]/A[1]",
+        "width" : 67,
+        "height" : 45
+      }, {
+        "top" : 65,
+        "left" : 405,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]",
+        "width" : 37,
+        "height" : 16
+      }, {
+        "top" : 127,
+        "left" : 533,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]",
+        "width" : 33,
+        "height" : 22
+      }, {
+        "top" : 165,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[1]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 207,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[2]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 338,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[1]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 380,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[2]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 422,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[3]/A[1]",
+        "width" : 231,
+        "height" : 40
+      } ],
+      "fanIn" : 2,
+      "fanOut" : 2,
+      "id" : 12,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : 29.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467623070,
+      "nearestState" : "state4"
+    },
+    "state56" : {
+      "name" : "state56",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ {
+        "top" : 1428,
+        "left" : 398,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[32]/BUTTON[1]",
+        "width" : 718,
+        "height" : 30
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 56,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : 15.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467886439,
+      "nearestState" : "state33"
+    },
+    "state33" : {
+      "name" : "state33",
+      "url" : "http://localhost:3000/wallets/2",
+      "candidateElements" : [ {
+        "top" : 65,
+        "left" : 464,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]",
+        "width" : 45,
+        "height" : 16
+      }, {
+        "top" : 245,
+        "left" : 1449,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/A[1]",
+        "width" : 65,
+        "height" : 17
+      }, {
+        "top" : 374,
+        "left" : 1186,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/A[1]",
+        "width" : 328,
+        "height" : 34
+      }, {
+        "top" : 209,
+        "left" : 1186,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/BUTTON[1]",
+        "width" : 328,
+        "height" : 34
+      }, {
+        "top" : 255,
+        "left" : 406,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/BUTTON[1]",
+        "width" : 718,
+        "height" : 30
+      } ],
+      "fanIn" : 8,
+      "fanOut" : 1,
+      "id" : 33,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : 9.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467716727,
+      "nearestState" : "state28"
+    },
+    "state55" : {
+      "name" : "state55",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ {
+        "top" : 214,
+        "left" : 406,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]",
+        "width" : 359,
+        "height" : 30
+      }, {
+        "top" : 214,
+        "left" : 765,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/BUTTON[1]",
+        "width" : 359,
+        "height" : 30
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 2,
+      "id" : 55,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : 3.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467876596,
+      "nearestState" : "state48"
+    },
+    "state77" : {
+      "name" : "state77",
+      "url" : "http://localhost:3000/plans",
+      "candidateElements" : [ ],
+      "fanIn" : 3,
+      "fanOut" : 0,
+      "id" : 77,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : true,
+      "distToNearestState" : 0.0,
+      "cluster" : -1,
+      "timeAdded" : 1793468083055,
+      "nearestState" : "state14"
+    },
+    "state10" : {
+      "name" : "state10",
+      "url" : "http://localhost:3000/",
+      "candidateElements" : [ {
+        "top" : 200,
+        "left" : 1177,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[4]/DIV[1]/A[1]",
+        "width" : 67,
+        "height" : 30
+      }, {
+        "top" : 151,
+        "left" : 676,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[3]/INPUT[1]",
+        "width" : 75,
+        "height" : 34
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 10,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : 9.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467615724,
+      "nearestState" : "state5"
+    },
+    "state54" : {
+      "name" : "state54",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ {
+        "top" : 306,
+        "left" : 406,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[3]/BUTTON[1]",
+        "width" : 718,
+        "height" : 30
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 54,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : 1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467870197,
+      "nearestState" : "state48"
+    },
+    "state17" : {
+      "name" : "state17",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ {
+        "top" : 127,
+        "left" : 533,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]",
+        "width" : 33,
+        "height" : 22
+      }, {
+        "top" : 165,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[1]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 207,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[2]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 338,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[1]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 380,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[2]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 422,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[3]/A[1]",
+        "width" : 231,
+        "height" : 40
+      } ],
+      "fanIn" : 0,
+      "fanOut" : 1,
+      "id" : 17,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : true,
+      "distToNearestState" : 0.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467644019,
+      "nearestState" : "state12"
+    },
+    "state38" : {
+      "name" : "state38",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ {
+        "top" : 167,
+        "left" : 406,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]",
+        "width" : 51,
+        "height" : 34
+      }, {
+        "top" : 165,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[1]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 207,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[2]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 338,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[1]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 380,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[2]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 422,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[3]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 122,
+        "left" : 932,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]/DIV[2]/BUTTON[1]",
+        "width" : 52,
+        "height" : 22
+      }, {
+        "top" : 122,
+        "left" : 988,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]/DIV[2]/BUTTON[2]",
+        "width" : 48,
+        "height" : 22
+      }, {
+        "top" : 122,
+        "left" : 1040,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]/DIV[2]/BUTTON[3]",
+        "width" : 125,
+        "height" : 22
+      } ],
+      "fanIn" : 0,
+      "fanOut" : 1,
+      "id" : 38,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : true,
+      "distToNearestState" : 0.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467750572,
+      "nearestState" : "state30"
+    },
+    "state16" : {
+      "name" : "state16",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ {
+        "top" : 127,
+        "left" : 533,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]",
+        "width" : 33,
+        "height" : 22
+      }, {
+        "top" : 165,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[1]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 207,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[2]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 338,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[1]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 380,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[2]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 422,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[3]/A[1]",
+        "width" : 231,
+        "height" : 40
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 0,
+      "id" : 16,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : true,
+      "distToNearestState" : 0.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467638325,
+      "nearestState" : "state12"
+    },
+    "state37" : {
+      "name" : "state37",
+      "url" : "http://localhost:3000/plans",
+      "candidateElements" : [ {
+        "top" : 185,
+        "left" : 406,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/BUTTON[1]",
+        "width" : 98,
+        "height" : 34
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 37,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : true,
+      "distToNearestState" : 0.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467744677,
+      "nearestState" : "state14"
+    },
+    "state59" : {
+      "name" : "state59",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ {
+        "top" : 214,
+        "left" : 765,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/BUTTON[1]",
+        "width" : 359,
+        "height" : 30
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 0,
+      "id" : 59,
+      "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/BUTTON[1]" ],
+      "hasNearDuplicate" : true,
+      "distToNearestState" : 0.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467917756,
+      "nearestState" : "state48"
+    },
+    "state36" : {
+      "name" : "state36",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ {
+        "top" : 374,
+        "left" : 1186,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/A[1]",
+        "width" : 328,
+        "height" : 34
+      }, {
+        "top" : 209,
+        "left" : 1186,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/BUTTON[1]",
+        "width" : 328,
+        "height" : 34
+      }, {
+        "top" : 488,
+        "left" : 406,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[8]/BUTTON[1]",
+        "width" : 718,
+        "height" : 30
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 3,
+      "id" : 36,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : 14.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467738651,
+      "nearestState" : "state33"
+    },
+    "state14" : {
+      "name" : "state14",
+      "url" : "http://localhost:3000/plans",
+      "candidateElements" : [ {
+        "top" : 65,
+        "left" : 405,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/UL[1]/LI[1]/A[1]",
+        "width" : 37,
+        "height" : 16
+      }, {
+        "top" : 185,
+        "left" : 406,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/BUTTON[1]",
+        "width" : 98,
+        "height" : 34
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 14,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : 26.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467630631,
+      "nearestState" : "state12"
+    },
+    "state58" : {
+      "name" : "state58",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ {
+        "top" : 167,
+        "left" : 406,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]",
+        "width" : 51,
+        "height" : 34
+      }, {
+        "top" : 165,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[1]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 207,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[2]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 338,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[1]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 380,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[2]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 422,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[3]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 122,
+        "left" : 932,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]/DIV[2]/BUTTON[1]",
+        "width" : 52,
+        "height" : 22
+      }, {
+        "top" : 122,
+        "left" : 988,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]/DIV[2]/BUTTON[2]",
+        "width" : 48,
+        "height" : 22
+      }, {
+        "top" : 122,
+        "left" : 1040,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]/DIV[2]/BUTTON[3]",
+        "width" : 125,
+        "height" : 22
+      } ],
+      "fanIn" : 0,
+      "fanOut" : 1,
+      "id" : 58,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : true,
+      "distToNearestState" : 0.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467899540,
+      "nearestState" : "state30"
+    },
+    "state60" : {
+      "name" : "state60",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ {
+        "top" : 167,
+        "left" : 406,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]",
+        "width" : 51,
+        "height" : 34
+      }, {
+        "top" : 165,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[1]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 207,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[2]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 338,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[1]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 380,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[2]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 422,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[3]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 122,
+        "left" : 932,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]/DIV[2]/BUTTON[1]",
+        "width" : 52,
+        "height" : 22
+      }, {
+        "top" : 122,
+        "left" : 988,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]/DIV[2]/BUTTON[2]",
+        "width" : 48,
+        "height" : 22
+      }, {
+        "top" : 122,
+        "left" : 1040,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]/DIV[2]/BUTTON[3]",
+        "width" : 125,
+        "height" : 22
+      } ],
+      "fanIn" : 0,
+      "fanOut" : 1,
+      "id" : 60,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : true,
+      "distToNearestState" : 0.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467924904,
+      "nearestState" : "state30"
+    },
+    "state63" : {
+      "name" : "state63",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ ],
+      "fanIn" : 1,
+      "fanOut" : 0,
+      "id" : 63,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : 2.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467954648,
+      "nearestState" : "state55"
+    },
+    "state84" : {
+      "name" : "state84",
+      "url" : "http://localhost:3000/plans",
+      "candidateElements" : [ {
+        "top" : 480,
+        "left" : 406,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/BUTTON[1]",
+        "width" : 57,
+        "height" : 34
+      }, {
+        "top" : 480,
+        "left" : 467,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/BUTTON[2]",
+        "width" : 136,
+        "height" : 34
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 0,
+      "id" : 84,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : 20.0,
+      "cluster" : -1,
+      "timeAdded" : 1793468160844,
+      "nearestState" : "state36"
+    },
+    "state61" : {
+      "name" : "state61",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ ],
+      "fanIn" : 1,
+      "fanOut" : 0,
+      "id" : 61,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : true,
+      "distToNearestState" : 0.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467933843,
+      "nearestState" : "state48"
+    },
+    "index" : {
+      "name" : "index",
+      "url" : "http://localhost:3000",
+      "candidateElements" : [ {
+        "top" : 0,
+        "left" : 390,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]",
+        "width" : 121,
+        "height" : 46
+      }, {
+        "top" : 0,
+        "left" : 1126,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[1]/A[1]",
+        "width" : 67,
+        "height" : 45
+      }, {
+        "top" : 0,
+        "left" : 1324,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[6]/A[1]",
+        "width" : 82,
+        "height" : 45
+      }, {
+        "top" : 0,
+        "left" : 1406,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[7]/A[1]",
+        "width" : 74,
+        "height" : 45
+      } ],
+      "fanIn" : 0,
+      "fanOut" : 2,
+      "id" : 0,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467577386,
+      "nearestState" : "null"
+    },
+    "state29" : {
+      "name" : "state29",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ {
+        "top" : 165,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[1]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 207,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[2]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 338,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[1]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 380,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[2]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 422,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[3]/A[1]",
+        "width" : 231,
+        "height" : 40
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 0,
+      "id" : 29,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : true,
+      "distToNearestState" : 0.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467698180,
+      "nearestState" : "state12"
+    },
+    "state46" : {
+      "name" : "state46",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ {
+        "top" : 801,
+        "left" : 406,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[16]/BUTTON[1]",
+        "width" : 718,
+        "height" : 30
+      }, {
+        "top" : 200,
+        "left" : 676,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[4]/INPUT[1]",
+        "width" : 51,
+        "height" : 34
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 46,
+      "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[16]/BUTTON[1]" ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : 10.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467799731,
+      "nearestState" : "state28"
+    },
+    "state45" : {
+      "name" : "state45",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ {
+        "top" : 167,
+        "left" : 406,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]",
+        "width" : 51,
+        "height" : 34
+      }, {
+        "top" : 165,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[1]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 207,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[2]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 338,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[1]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 380,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[2]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 422,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[3]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 122,
+        "left" : 932,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]/DIV[2]/BUTTON[1]",
+        "width" : 52,
+        "height" : 22
+      }, {
+        "top" : 122,
+        "left" : 988,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]/DIV[2]/BUTTON[2]",
+        "width" : 48,
+        "height" : 22
+      }, {
+        "top" : 122,
+        "left" : 1040,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]/DIV[2]/BUTTON[3]",
+        "width" : 125,
+        "height" : 22
+      } ],
+      "fanIn" : 0,
+      "fanOut" : 2,
+      "id" : 45,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : true,
+      "distToNearestState" : 0.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467787308,
+      "nearestState" : "state30"
+    },
+    "state44" : {
+      "name" : "state44",
+      "url" : "http://localhost:3000/plans",
+      "candidateElements" : [ {
+        "top" : 185,
+        "left" : 406,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/BUTTON[1]",
+        "width" : 98,
+        "height" : 34
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 0,
+      "id" : 44,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : true,
+      "distToNearestState" : 0.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467781493,
+      "nearestState" : "state14"
+    },
+    "state65" : {
+      "name" : "state65",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ {
+        "top" : 165,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[1]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 207,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[2]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 338,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[1]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 380,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[2]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 422,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[3]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 122,
+        "left" : 932,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]/DIV[2]/BUTTON[1]",
+        "width" : 52,
+        "height" : 22
+      }, {
+        "top" : 122,
+        "left" : 988,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]/DIV[2]/BUTTON[2]",
+        "width" : 48,
+        "height" : 22
+      }, {
+        "top" : 122,
+        "left" : 1040,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]/DIV[2]/BUTTON[3]",
+        "width" : 125,
+        "height" : 22
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 0,
+      "id" : 65,
+      "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[1]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[2]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[1]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[2]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[3]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]/DIV[2]/BUTTON[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]/DIV[2]/BUTTON[2]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]/DIV[2]/BUTTON[3]" ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : 3.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467964423,
+      "nearestState" : "state28"
+    },
+    "state28" : {
+      "name" : "state28",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ {
+        "top" : 165,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[1]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 207,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[2]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 338,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[1]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 380,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[2]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 422,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[3]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 200,
+        "left" : 676,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[4]/INPUT[1]",
+        "width" : 51,
+        "height" : 34
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 28,
+      "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[1]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[2]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[1]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[2]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[3]/A[1]" ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : 15.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467686757,
+      "nearestState" : "state12"
+    },
+    "state49" : {
+      "name" : "state49",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ {
+        "top" : 997,
+        "left" : 398,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[21]/BUTTON[1]",
+        "width" : 718,
+        "height" : 30
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 49,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : 18.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467823583,
+      "nearestState" : "state33"
+    },
+    "state48" : {
+      "name" : "state48",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ {
+        "top" : 214,
+        "left" : 406,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/BUTTON[1]",
+        "width" : 718,
+        "height" : 30
+      }, {
+        "top" : 306,
+        "left" : 406,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[3]/BUTTON[1]",
+        "width" : 718,
+        "height" : 30
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 2,
+      "id" : 48,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : 5.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467813903,
+      "nearestState" : "state34"
+    },
+    "state47" : {
+      "name" : "state47",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ {
+        "top" : 919,
+        "left" : 406,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[19]/BUTTON[1]",
+        "width" : 718,
+        "height" : 30
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 47,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : 9.0,
+      "cluster" : -1,
+      "timeAdded" : 1793467807782,
+      "nearestState" : "state33"
+    },
+    "state69" : {
+      "name" : "state69",
+      "url" : "http://localhost:3000/wallets",
+      "candidateElements" : [ {
+        "top" : 165,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[1]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 207,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/UL[1]/LI[2]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 338,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[1]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 380,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[2]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 422,
+        "left" : 1283,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/DIV[2]/DIV[2]/UL[1]/LI[3]/A[1]",
+        "width" : 231,
+        "height" : 40
+      }, {
+        "top" : 122,
+        "left" : 932,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]/DIV[2]/BUTTON[1]",
+        "width" : 52,
+        "height" : 22
+      }, {
+        "top" : 122,
+        "left" : 988,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]/DIV[2]/BUTTON[2]",
+        "width" : 48,
+        "height" : 22
+      }, {
+        "top" : 122,
+        "left" : 1040,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]/DIV[2]/BUTTON[3]",
+        "width" : 125,
+        "height" : 22
+      } ],
+      "fanIn" : 0,
+      "fanOut" : 1,
+      "id" : 69,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : true,
+      "distToNearestState" : 0.0,
+      "cluster" : -1,
+      "timeAdded" : 1793468007243,
+      "nearestState" : "state30"
+    }
+  },
+  "edges" : [ {
+    "from" : "index",
+    "to" : "state4",
+    "text" : "Register",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[6]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Register, attributes={data-i18n=Register, href=/user/registration}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state4",
+    "to" : "state5",
+    "text" : "Sign In",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[4]/DIV[1]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Sign In, attributes={class=btn btn-default btn-sm, href=http://localhost:3000/user/signin}}",
+    "eventType" : "click",
+    "inputValues" : "id##input_login##foo@bar.com:id##input_email##foo@bar.com:xpath##/HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[3]/INPUT[1]##foobar123"
+  }, {
+    "from" : "state5",
+    "to" : "state4",
+    "text" : "Register",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[3]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Register, attributes={class=btn btn-default btn-sm, href=http://localhost:3000/user/registration}}",
+    "eventType" : "click",
+    "inputValues" : "id##input_username##foo@bar.com,asd@asd.com:xpath##/HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[2]/INPUT[1]##adminadmin,foobar123"
+  }, {
+    "from" : "state4",
+    "to" : "state7",
+    "text" : "×",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=×, attributes={aria-hidden=true, class=close, data-dismiss=modal, type=button}}",
+    "eventType" : "click",
+    "inputValues" : "id##input_login##foo@bar.com:id##input_email##foo@bar.com:xpath##/HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[3]/INPUT[1]##foobar123"
+  }, {
+    "from" : "index",
+    "to" : "state5",
+    "text" : "Sign In",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[7]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Sign In, attributes={class=signin_caller, data-i18n=Sign In, href=/user/signin}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state5",
+    "to" : "state10",
+    "text" : "Restore your password",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[3]/A[2]",
+    "element" : "Element{node=[A: null], tag=A, text=Restore your password, attributes={class=btn btn-default btn-sm, href=http://localhost:3000/user/restore}}",
+    "eventType" : "click",
+    "inputValues" : "id##input_username##foo@bar.com,asd@asd.com:xpath##/HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[2]/INPUT[1]##adminadmin,foobar123"
+  }, {
+    "from" : "state10",
+    "to" : "state4",
+    "text" : "Register",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[4]/DIV[1]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Register, attributes={class=btn btn-default btn-sm, href=http://localhost:3000/user/registration}}",
+    "eventType" : "click",
+    "inputValues" : "id##input_email##foo@bar.com"
+  }, {
+    "from" : "state4",
+    "to" : "state12",
+    "text" : "",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[5]/INPUT[1]",
+    "element" : "Element{node=[INPUT: null], tag=INPUT, text=, attributes={class=btn btn-primary pull-left, data-loading-text=Registration..., id=registration_modal_form_submit, type=submit, value=Sign Up}}",
+    "eventType" : "click",
+    "inputValues" : "id##input_login##foo@bar.com:id##input_email##foo@bar.com:xpath##/HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[3]/INPUT[1]##foobar123"
+  }, {
+    "from" : "state12",
+    "to" : "state14",
+    "text" : "Goals",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/UL[1]/LI[3]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Goals, attributes={class=menu_category menu_category_wallets, data-i18n=Goals, href=/plans}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state14",
+    "to" : "state12",
+    "text" : "Home",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/UL[1]/LI[1]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Home, attributes={href=http://localhost:3000}}",
+    "eventType" : "click",
+    "inputValues" : "xpath##/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]##great plan,plan name,ooooohhh:id##input_goal_balance##100:id##input_start_currency##United States Dollar:id##input_goal_currency##United States Dollar"
+  }, {
+    "from" : "state12",
+    "to" : "state16",
+    "text" : "Home",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/UL[1]/LI[1]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Home, attributes={href=http://localhost:3000}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state17",
+    "to" : "state28",
+    "text" : "Add",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Add, attributes={class=btn btn-primary btn-xs, href=http://localhost:3000/wallets/add, id=add_wallet_button}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state28",
+    "to" : "state29",
+    "text" : "",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[4]/INPUT[1]",
+    "element" : "Element{node=[INPUT: null], tag=INPUT, text=, attributes={class=btn btn-primary pull-left, data-loading-text=Saving..., id=add_wallet_modal_form_submit, type=submit, value=Add}}",
+    "eventType" : "click",
+    "inputValues" : "xpath##/HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[1]/INPUT[1]##Personal,Mine,Others,Yours,Lucky you:id##input_currency##United States Dollar"
+  }, {
+    "from" : "state30",
+    "to" : "state33",
+    "text" : "$0.00 Hide Edit Manage AccessesPersonal",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=$0.00 Hide Edit Manage AccessesPersonal, attributes={class=list-group-item item, data-id=2, href=http://localhost:3000/wallets/2}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state33",
+    "to" : "state34",
+    "text" : "Wallets",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Wallets, attributes={href=http://localhost:3000/wallets}}",
+    "eventType" : "click",
+    "inputValues" : "id##add_transaction_text##transaction:id##add_transaction_amount##20"
+  }, {
+    "from" : "state34",
+    "to" : "state35",
+    "text" : "set total to",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=set total to, attributes={class=action, href=#, id=set_total_to_button}}",
+    "eventType" : "click",
+    "inputValues" : "id##add_transaction_text##transaction:id##add_transaction_amount##20"
+  }, {
+    "from" : "state35",
+    "to" : "state36",
+    "text" : "",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[3]/INPUT[1]",
+    "element" : "Element{node=[INPUT: null], tag=INPUT, text=, attributes={class=btn btn-primary pull-left, data-loading-text=Saving..., type=submit, value=Set}}",
+    "eventType" : "click",
+    "inputValues" : "id##add_transaction_text##transaction:id##add_transaction_amount##20:id##input_total##500,100,5000,1000,10"
+  }, {
+    "from" : "state36",
+    "to" : "state37",
+    "text" : "Set Goal",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Set Goal, attributes={class=btn btn-default btn-block, href=http://localhost:3000/plans}}",
+    "eventType" : "click",
+    "inputValues" : "id##add_transaction_text##transaction:id##add_transaction_amount##20"
+  }, {
+    "from" : "state38",
+    "to" : "state33",
+    "text" : "$0.00 Hide Edit Manage AccessesPersonal",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=$0.00 Hide Edit Manage AccessesPersonal, attributes={class=list-group-item item, data-id=2, href=http://localhost:3000/wallets/2}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state34",
+    "to" : "state44",
+    "text" : "Set Goal",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[3]/DIV[1]/DIV[1]/DIV[2]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Set Goal, attributes={class=btn btn-default btn-block, href=http://localhost:3000/plans}}",
+    "eventType" : "click",
+    "inputValues" : "id##add_transaction_text##transaction:id##add_transaction_amount##20"
+  }, {
+    "from" : "state45",
+    "to" : "state33",
+    "text" : "$0.00 Hide Edit Manage AccessesPersonal",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=$0.00 Hide Edit Manage AccessesPersonal, attributes={class=list-group-item item, data-id=2, href=http://localhost:3000/wallets/2}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state36",
+    "to" : "state46",
+    "text" : "Add Income",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/BUTTON[1]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Add Income, attributes={class=btn btn-success btn-block, id=add_profit_button, type=button}}",
+    "eventType" : "click",
+    "inputValues" : "id##add_transaction_text##transaction:id##add_transaction_amount##20"
+  }, {
+    "from" : "state46",
+    "to" : "state47",
+    "text" : "",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/FORM[1]/FIELDSET[1]/DIV[4]/INPUT[1]",
+    "element" : "Element{node=[INPUT: null], tag=INPUT, text=, attributes={class=btn btn-primary pull-left, data-loading-text=Saving..., type=submit, value=Add}}",
+    "eventType" : "click",
+    "inputValues" : "id##add_transaction_text##transaction:id##add_transaction_amount##20:id##input_amount##10,500,5000,1000,100:id##input_description##description,income description"
+  }, {
+    "from" : "state47",
+    "to" : "state48",
+    "text" : "September 2026",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[19]/BUTTON[1]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=September 2026, attributes={class=btn btn-default btn-sm btn-info btn-block, id=goto_prev, type=button}}",
+    "eventType" : "click",
+    "inputValues" : "id##add_transaction_text##transaction:id##add_transaction_amount##20"
+  }, {
+    "from" : "state48",
+    "to" : "state49",
+    "text" : "October 2026",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/BUTTON[1]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=October 2026, attributes={class=btn btn-default btn-sm  btn-info btn-block, id=goto_next, type=button}}",
+    "eventType" : "click",
+    "inputValues" : "id##add_transaction_text##transaction:id##add_transaction_amount##20"
+  }, {
+    "from" : "state49",
+    "to" : "state50",
+    "text" : "September 2026",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[21]/BUTTON[1]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=September 2026, attributes={class=btn btn-default btn-sm btn-info btn-block, id=goto_prev, type=button}}",
+    "eventType" : "click",
+    "inputValues" : "id##add_transaction_text##transaction:id##add_transaction_amount##20"
+  }, {
+    "from" : "state51",
+    "to" : "state33",
+    "text" : "$0.00 Hide Edit Manage AccessesPersonal",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=$0.00 Hide Edit Manage AccessesPersonal, attributes={class=list-group-item item, data-id=2, href=http://localhost:3000/wallets/2}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state34",
+    "to" : "state52",
+    "text" : "Add Income",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/BUTTON[1]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Add Income, attributes={class=btn btn-success btn-block, id=add_profit_button, type=button}}",
+    "eventType" : "click",
+    "inputValues" : "id##add_transaction_text##transaction:id##add_transaction_amount##20"
+  }, {
+    "from" : "state53",
+    "to" : "state33",
+    "text" : "$0.00 Hide Edit Manage AccessesPersonal",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=$0.00 Hide Edit Manage AccessesPersonal, attributes={class=list-group-item item, data-id=2, href=http://localhost:3000/wallets/2}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state36",
+    "to" : "state54",
+    "text" : "September 2026",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[8]/BUTTON[1]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=September 2026, attributes={class=btn btn-default btn-sm btn-info btn-block, id=goto_prev, type=button}}",
+    "eventType" : "click",
+    "inputValues" : "id##add_transaction_text##transaction:id##add_transaction_amount##20"
+  }, {
+    "from" : "state54",
+    "to" : "state55",
+    "text" : "August 2026",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[3]/BUTTON[1]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=August 2026, attributes={class=btn btn-default btn-sm btn-info btn-block, id=goto_prev, type=button}}",
+    "eventType" : "click",
+    "inputValues" : "id##add_transaction_text##transaction:id##add_transaction_amount##20"
+  }, {
+    "from" : "state55",
+    "to" : "state56",
+    "text" : "October 2026",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/BUTTON[1]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=October 2026, attributes={class=btn btn-default btn-sm btn-info, id=goto_current, type=button}}",
+    "eventType" : "click",
+    "inputValues" : "id##add_transaction_text##transaction:id##add_transaction_amount##20"
+  }, {
+    "from" : "state56",
+    "to" : "state57",
+    "text" : "September 2026",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[32]/BUTTON[1]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=September 2026, attributes={class=btn btn-default btn-sm btn-info btn-block, id=goto_prev, type=button}}",
+    "eventType" : "click",
+    "inputValues" : "id##add_transaction_text##transaction:id##add_transaction_amount##20"
+  }, {
+    "from" : "state58",
+    "to" : "state33",
+    "text" : "$0.00 Hide Edit Manage AccessesPersonal",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=$0.00 Hide Edit Manage AccessesPersonal, attributes={class=list-group-item item, data-id=2, href=http://localhost:3000/wallets/2}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state48",
+    "to" : "state59",
+    "text" : "August 2026",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[3]/BUTTON[1]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=August 2026, attributes={class=btn btn-default btn-sm btn-info btn-block, id=goto_prev, type=button}}",
+    "eventType" : "click",
+    "inputValues" : "id##add_transaction_text##transaction:id##add_transaction_amount##20"
+  }, {
+    "from" : "state60",
+    "to" : "state33",
+    "text" : "$0.00 Hide Edit Manage AccessesPersonal",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=$0.00 Hide Edit Manage AccessesPersonal, attributes={class=list-group-item item, data-id=2, href=http://localhost:3000/wallets/2}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state34",
+    "to" : "state61",
+    "text" : "September 2026",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/BUTTON[1]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=September 2026, attributes={class=btn btn-default btn-sm btn-info btn-block, id=goto_prev, type=button}}",
+    "eventType" : "click",
+    "inputValues" : "id##add_transaction_text##transaction:id##add_transaction_amount##20"
+  }, {
+    "from" : "state55",
+    "to" : "state63",
+    "text" : "September 2026",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/BUTTON[1]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=September 2026, attributes={class=btn btn-default btn-sm btn-info, id=goto_next, type=button}}",
+    "eventType" : "click",
+    "inputValues" : "id##add_transaction_text##transaction:id##add_transaction_amount##20"
+  }, {
+    "from" : "state45",
+    "to" : "state65",
+    "text" : "Add",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Add, attributes={class=btn btn-primary, href=http://localhost:3000/wallets/add, id=add_wallet_button}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state69",
+    "to" : "state33",
+    "text" : "$0.00 Hide Edit Manage AccessesPersonal",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=$0.00 Hide Edit Manage AccessesPersonal, attributes={class=list-group-item item, data-id=2, href=http://localhost:3000/wallets/2}}",
+    "eventType" : "click",
+    "inputValues" : "none"
+  }, {
+    "from" : "state50",
+    "to" : "state70",
+    "text" : "August 2026",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/DIV[3]/BUTTON[1]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=August 2026, attributes={class=btn btn-default btn-sm btn-info btn-block, id=goto_prev, type=button}}",
+    "eventType" : "click",
+    "inputValues" : "id##add_transaction_text##transaction:id##add_transaction_amount##20"
+  }, {
+    "from" : "state37",
+    "to" : "state72",
+    "text" : "Create new",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/BUTTON[1]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Create new, attributes={class=btn btn-primary, id=button_create_new, type=submit}}",
+    "eventType" : "click",
+    "inputValues" : "xpath##/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]##great plan,plan name,ooooohhh:id##input_goal_balance##100:id##input_start_currency##United States Dollar:id##input_goal_currency##United States Dollar"
+  }, {
+    "from" : "state72",
+    "to" : "state73",
+    "text" : "Personal ",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Personal , attributes={class=list-group-item step1_wallet_checkbox , data-id=2, href=#}}",
+    "eventType" : "click",
+    "inputValues" : "xpath##/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]##great plan,plan name,ooooohhh:id##input_goal_balance##100:id##input_start_currency##United States Dollar:id##input_goal_currency##United States Dollar"
+  }, {
+    "from" : "state73",
+    "to" : "state74",
+    "text" : "Personal ",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Personal , attributes={class=list-group-item step1_wallet_checkbox  active, data-id=2, href=#}}",
+    "eventType" : "click",
+    "inputValues" : "xpath##/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]##great plan,plan name,ooooohhh:id##input_goal_balance##100:id##input_start_currency##United States Dollar:id##input_goal_currency##United States Dollar"
+  }, {
+    "from" : "state74",
+    "to" : "state75",
+    "text" : "Personal ",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/DIV[1]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Personal , attributes={class=list-group-item step1_wallet_checkbox, data-id=2, href=#}}",
+    "eventType" : "click",
+    "inputValues" : "xpath##/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]##great plan,plan name,ooooohhh:id##input_goal_balance##100:id##input_start_currency##United States Dollar:id##input_goal_currency##United States Dollar"
+  }, {
+    "from" : "state72",
+    "to" : "state77",
+    "text" : "Back",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/BUTTON[1]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Back, attributes={class=btn btn-default, id=button_step1_back, type=submit}}",
+    "eventType" : "click",
+    "inputValues" : "xpath##/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]##great plan,plan name,ooooohhh:id##input_goal_balance##100:id##input_start_currency##United States Dollar:id##input_goal_currency##United States Dollar"
+  }, {
+    "from" : "state73",
+    "to" : "state77",
+    "text" : "Back",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/BUTTON[1]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Back, attributes={class=btn btn-default, id=button_step1_back, type=submit}}",
+    "eventType" : "click",
+    "inputValues" : "xpath##/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]##great plan,plan name,ooooohhh:id##input_goal_balance##100:id##input_start_currency##United States Dollar:id##input_goal_currency##United States Dollar"
+  }, {
+    "from" : "state74",
+    "to" : "state77",
+    "text" : "Back",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/BUTTON[1]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Back, attributes={class=btn btn-default, id=button_step1_back, type=submit}}",
+    "eventType" : "click",
+    "inputValues" : "xpath##/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]##great plan,plan name,ooooohhh:id##input_goal_balance##100:id##input_start_currency##United States Dollar:id##input_goal_currency##United States Dollar"
+  }, {
+    "from" : "state73",
+    "to" : "state84",
+    "text" : "Next",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/BUTTON[2]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Next, attributes={class=btn btn-primary, id=button_step1_next, type=submit}}",
+    "eventType" : "click",
+    "inputValues" : "xpath##/HTML[1]/BODY[1]/DIV[1]/DIV[2]/DIV[3]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[1]/INPUT[1]##great plan,plan name,ooooohhh:id##input_goal_balance##100:id##input_start_currency##United States Dollar:id##input_goal_currency##United States Dollar"
+  } ],
+  "statistics" : {
+    "duration" : "10 minutes 3 seconds",
+    "crawlPaths" : 20,
+    "averageDomSize" : "17.536 kB",
+    "edges" : 49,
+    "startDate" : "2026-10-31 20:26:04 TRT",
+    "stateStats" : {
+      "leastFanOut" : {
+        "id" : "state70",
+        "count" : 0
+      },
+      "leastFanIn" : {
+        "id" : "state53",
+        "count" : 0
+      },
+      "mostFanOut" : {
+        "id" : "state34",
+        "count" : 4
+      },
+      "mostFanIn" : {
+        "id" : "state33",
+        "count" : 8
+      },
+      "totalNumberOfStates" : 46,
+      "urls" : {
+        "http://localhost:3000/wallets" : [ "state70", "state53", "state30", "state52", "state51", "state50", "state35", "state57", "state34", "state12", "state56", "state55", "state54", "state17", "state38", "state16", "state59", "state36", "state58", "state60", "state63", "state61", "state29", "state46", "state45", "state65", "state28", "state49", "state48", "state47", "state69" ],
+        "http://localhost:3000/plans" : [ "state75", "state74", "state73", "state72", "state77", "state37", "state14", "state84", "state44" ],
+        "http://localhost:3000/" : [ "state5", "state7", "state4", "state10" ],
+        "http://localhost:3000/wallets/2" : [ "state33" ],
+        "http://localhost:3000" : [ "index" ]
+      }
+    },
+    "failedEvents" : 28
+  },
+  "exitStatus" : "MAX_TIME"
+}

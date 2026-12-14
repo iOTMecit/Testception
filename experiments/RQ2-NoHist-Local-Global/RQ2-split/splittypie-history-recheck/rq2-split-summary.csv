@@ -1,0 +1,3 @@
+mode,status,generated_tests,dante_pct,modern_alc_pct,raw_bundle_pct,llm_generation,test_execution,llm_calls,prompt_tokens,completion_tokens,api_cost_usd,run_dir
+LOCAL,SUCCESS,148,70.2199,79.140924,70.525548,00:14:23,01:59:51,255,7386947,23989,0.709597,/home/mecit/workspace/Testception-github/experiments/RQ2-split/splittypie-history-recheck/local
+GLOBAL,SUCCESS,34,70.1072,79.847014,70.577140,00:25:43,00:16:29,160,16682996,12733,2.025904,/home/mecit/workspace/Testception-github/experiments/RQ2-split/splittypie-history-recheck/global

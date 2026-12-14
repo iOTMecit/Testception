@@ -1,0 +1,7 @@
+url,known_bytes,covered_bytes,coverage_percent
+"http://localhost:3000/main.js",306199,289864,94.665234
+"http://localhost:3000/polyfills.js",240551,194431,80.827351
+"http://localhost:3000/runtime.js",5220,5169,99.022989
+"http://localhost:3000/scripts.js",403995,145452,36.003416
+"http://localhost:3000/styles.js",385475,380094,98.604060
+"http://localhost:3000/vendor.js",8101574,4978085,61.445899

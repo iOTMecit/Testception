@@ -1,0 +1,71 @@
+
+============================================================
+ Checking system requirements
+============================================================
+Repository : /home/mecit/workspace/Testception-github
+Application: splittypie
+Strategy   : Checked
+Mode       : coverage
+Headless   : true
+
+============================================================
+ Coverage-only mode
+============================================================
+Existing Selenium4 tests: 213
+
+============================================================
+ Applying adaptive Selenium4 runtime
+============================================================
+Adaptive Selenium4 runtime already installed: /home/mecit/workspace/Testception-github/dante/applications/splittypie/testsuite-splittypie-selenium4/src/test/java/tests/GeneratedTestSuiteFiredTest.java
+Wait scale : 0.20
+Highlight  : false
+Console    : progress
+
+============================================================
+ Preparing Java 17
+============================================================
+openjdk version "17.0.21.0.3" 2026-10-24
+OpenJDK Runtime Environment (build 17.0.21.0.3+1-1-26.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 17.0.21.0.3+1-1-26.04.1-Ubuntu, mixed mode, sharing)
+
+============================================================
+ Configuring application-aware coverage
+============================================================
+Postprocess : false (never)
+
+============================================================
+ Compiling Selenium4 test suite
+============================================================
+Selenium4 compile: PASS
+App URL     : http://localhost:4200
+Coverage mode: sourcemap
+Main script : splittypie
+Sourcemap   : http://localhost:4200/assets/splittypie.map
+Source root : splittypie
+Reset       : /home/mecit/workspace/Testception-github/dante/applications/splittypie/testsuite-splittypie-selenium4/scripts/reset-testception-app.sh
+
+============================================================
+ Running Testception coverage experiment
+============================================================
+[--------------------------------]   0.00%  MODERN_RAW: 0/213  overall: 0/426  elapsed 00:00:10[--------------------------------]   0.23%  MODERN_RAW: 1/213  overall: 1/426  elapsed 00:00:12[--------------------------------]   0.47%  MODERN_RAW: 2/213  overall: 2/426  elapsed 00:00:14[--------------------------------]   0.70%  MODERN_RAW: 3/213  overall: 3/426  elapsed 00:00:16[--------------------------------]   0.94%  MODERN_RAW: 4/213  overall: 4/426  elapsed 00:00:18[--------------------------------]   1.17%  MODERN_RAW: 5/213  overall: 5/426  elapsed 00:00:21[--------------------------------]   1.41%  MODERN_RAW: 6/213  overall: 6/426  elapsed 00:00:24[#-------------------------------]   1.64%  MODERN_RAW: 7/213  overall: 7/426  elapsed 00:00:27[#-------------------------------]   1.88%  MODERN_RAW: 8/213  overall: 8/426  elapsed 00:00:29[#-------------------------------]   2.11%  MODERN_RAW: 9/213  overall: 9/426  elapsed 00:00:31[#-------------------------------]   2.35%  MODERN_RAW: 10/213  overall: 10/426  elapsed 00:00:33[#-------------------------------]   2.58%  MODERN_RAW: 11/213  overall: 11/426  elapsed 00:00:35[#-------------------------------]   2.82%  MODERN_RAW: 12/213  overall: 12/426  elapsed 00:00:37[#-------------------------------]   3.05%  MODERN_RAW: 13/213  overall: 13/426  elapsed 00:00:39[#-------------------------------]   3.29%  MODERN_RAW: 14/213  overall: 14/426  elapsed 00:00:41[#-------------------------------]   3.52%  MODERN_RAW: 15/213  overall: 15/426  elapsed 00:00:50[#-------------------------------]   3.76%  MODERN_RAW: 16/213  overall: 16/426  elapsed 00:01:36[#-------------------------------]   3.99%  MODERN_RAW: 17/213  overall: 17/426  elapsed 00:02:21[#-------------------------------]   4.23%  MODERN_RAW: 18/213  overall: 18/426  elapsed 00:03:04[#-------------------------------]   4.46%  MODERN_RAW: 19/213  overall: 19/426  elapsed 00:03:47[##------------------------------]   4.69%  MODERN_RAW: 20/213  overall: 20/426  elapsed 00:04:30[##------------------------------]   4.93%  MODERN_RAW: 21/213  overall: 21/426  elapsed 00:05:02[##------------------------------]   5.16%  MODERN_RAW: 22/213  overall: 22/426  elapsed 00:05:28[##------------------------------]   5.40%  MODERN_RAW: 23/213  overall: 23/426  elapsed 00:05:53[##------------------------------]   5.63%  MODERN_RAW: 24/213  overall: 24/426  elapsed 00:06:14[##------------------------------]   5.87%  MODERN_RAW: 25/213  overall: 25/426  elapsed 00:06:37[##------------------------------]   6.10%  MODERN_RAW: 26/213  overall: 26/426  elapsed 00:06:59[##------------------------------]   6.34%  MODERN_RAW: 27/213  overall: 27/426  elapsed 00:07:21[##------------------------------]   6.57%  MODERN_RAW: 28/213  overall: 28/426  elapsed 00:07:36[##------------------------------]   6.81%  MODERN_RAW: 29/213  overall: 29/426  elapsed 00:07:49[##------------------------------]   7.04%  MODERN_RAW: 30/213  overall: 30/426  elapsed 00:08:01[##------------------------------]   7.28%  MODERN_RAW: 31/213  overall: 31/426  elapsed 00:08:14[##------------------------------]   7.51%  MODERN_RAW: 32/213  overall: 32/426  elapsed 00:08:18[##------------------------------]   7.75%  MODERN_RAW: 33/213  overall: 33/426  elapsed 00:08:21[###-----------------------------]   7.98%  MODERN_RAW: 34/213  overall: 34/426  elapsed 00:08:23                                                                                                 SELENIUM4_COVERAGE_SUITE: mode=MODERN_RAW | covered=3354835 | total=4752733 | percent=70.5875 | scripts=3 | output=/home/mecit/workspace/Testception-github/coverage-results/splittypie/selenium4-three-metrics/modern-raw-run
+[###-----------------------------]   7.98%  MODERN_RAW: 34/213  overall: 34/426  elapsed 00:08:23                                                                                                 TESTCEPTION_PROGRESS_COMPLETE | observed_test_executions=34/426 | step_skipped=110 | elapsed=00:08:24
+
+============================================================
+ Testception completed successfully
+============================================================
+
+============================================================
+ TESTCEPTION TIMING SUMMARY
+============================================================
+LLM scenario generation : skipped
+Generated test execution: 00:08:24
+Total runner time       : 00:08:25
+Wait scale              : 0.20
+Console mode            : progress
+============================================================
+
+Coverage postprocess : skipped
+DANTE raw artifact   : /home/mecit/workspace/Testception-github/coverage-results/splittypie/selenium4-three-metrics/dante-compatible-run/test-raw-ranges.json
+Modern/raw artifact  : /home/mecit/workspace/Testception-github/coverage-results/splittypie/selenium4-three-metrics/modern-raw-run/suite-coverage.json
+Results: /home/mecit/workspace/Testception-github/coverage-results/splittypie/selenium4-three-metrics
+Log    : /home/mecit/workspace/Testception-github/logs/splittypie-coverage-three-coverage.log

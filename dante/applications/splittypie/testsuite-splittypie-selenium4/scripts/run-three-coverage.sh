@@ -89,12 +89,16 @@ run_phase() {
     )
 }
 
+# TESTCEPTION_TIMELINE_ONLY_V1
+if [[ "${TESTCEPTION_TIMELINE_ONLY:-false}" != "true" ]]; then
 # DANTE needs its own run because V8 precise coverage cannot be detailed=true
 # and detailed=false simultaneously.
 run_phase \
     "dante-compatible" \
     "dante" \
     "${TESTCEPTION_DANTE_INCLUDE_REGEX:-^http://localhost:3000/main\\.js(?:\\?.*)?$}"
+
+fi
 
 run_phase \
     "modern-raw" \

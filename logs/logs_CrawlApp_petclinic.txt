@@ -1,0 +1,41 @@
+PETCLINIC_CONFIG_PROFILE=RECORDED_FULL_FLOW_V4_VISIT_PRIORITY
+Waiting 600000 before killing the crawler
+2026-11-04 00:12:23,378 ERROR com.dante.crawling.CrawlApp - Exception in crawljax: com.google.inject.ProvisionException: Unable to provision, see the following errors:
+
+1) Error in custom provider, org.openqa.selenium.SessionNotCreatedException: session not created: This version of ChromeDriver only supports Chrome version 114
+Current browser version is 154.0.8037.97 with binary path /usr/bin/google-chrome
+Build info: version: '3.141.5', revision: 'd54ebd709a', time: '2018-11-06T11:42:16'
+System info: host: 'mecit', ip: '127.0.1.1', os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-38-generic', java.version: '1.8.0_504'
+Driver info: driver.version: ChromeDriver
+remote stacktrace: #0 0x61cbd1f444e3 <unknown>
+#1 0x61cbd1c73c76 <unknown>
+#2 0x61cbd1ca104a <unknown>
+#3 0x61cbd1c9c4a1 <unknown>
+#4 0x61cbd1c99029 <unknown>
+#5 0x61cbd1cd7ccc <unknown>
+#6 0x61cbd1cd747f <unknown>
+#7 0x61cbd1ccede3 <unknown>
+#8 0x61cbd1ca42dd <unknown>
+#9 0x61cbd1ca534e <unknown>
+#10 0x61cbd1f043e4 <unknown>
+#11 0x61cbd1f083d7 <unknown>
+#12 0x61cbd1f12b20 <unknown>
+#13 0x61cbd1f09023 <unknown>
+#14 0x61cbd1ed71aa <unknown>
+#15 0x61cbd1f2d6b8 <unknown>
+#16 0x61cbd1f2d847 <unknown>
+#17 0x61cbd1f3d243 <unknown>
+#18 0x7d90324a3dfa <unknown>
+#19 0x7d90325375cc <unknown>
+
+  while locating com.crawljax.browser.WebDriverBrowserBuilder
+  while locating com.crawljax.browser.EmbeddedBrowser
+    for the 1st parameter of com.crawljax.core.CrawlerContext.<init>(CrawlerContext.java:33)
+  while locating com.crawljax.core.CrawlerContext
+    for the 1st parameter of com.crawljax.core.Crawler.<init>(Crawler.java:79)
+  while locating com.crawljax.core.Crawler
+    for the 3rd parameter of com.crawljax.core.CrawlTaskConsumer.<init>(CrawlTaskConsumer.java:28)
+  while locating com.crawljax.core.CrawlTaskConsumer
+
+1 error
+Time is up! Shutting down...

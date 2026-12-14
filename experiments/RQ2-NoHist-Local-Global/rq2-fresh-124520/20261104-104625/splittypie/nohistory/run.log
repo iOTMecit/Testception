@@ -1,0 +1,261 @@
+
+============================================================
+ Checking system requirements
+============================================================
+Repository : /home/mecit/workspace/Testception-github
+Application: splittypie
+Strategy   : Checked
+Mode       : full
+Headless   : true
+ChromeDriver: explicit (/home/mecit/bin/chromedriver)
+Crawl mode : reuse existing
+
+============================================================
+ Checking LLM configuration
+============================================================
+LLM backend : remote
+LLM model   : openrouter/openai/gpt-4o-mini
+API key     : configured
+
+============================================================
+ Preparing Python RLM environment
+============================================================
+Requirement already satisfied: beautifulsoup4==4.15.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from -r /home/mecit/workspace/Testception-github/requirements.txt (line 1)) (4.15.0)
+Requirement already satisfied: instructor==1.15.4 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from -r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (1.15.4)
+Requirement already satisfied: litellm==1.94.1 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from -r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (1.94.1)
+Requirement already satisfied: pydantic==2.13.4 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from -r /home/mecit/workspace/Testception-github/requirements.txt (line 4)) (2.13.4)
+Requirement already satisfied: soupsieve>=1.6.1 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from beautifulsoup4==4.15.0->-r /home/mecit/workspace/Testception-github/requirements.txt (line 1)) (2.10)
+Requirement already satisfied: typing-extensions>=4.0.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from beautifulsoup4==4.15.0->-r /home/mecit/workspace/Testception-github/requirements.txt (line 1)) (4.16.0)
+Requirement already satisfied: aiohttp<4.0.0,>=3.9.1 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (3.14.3)
+Requirement already satisfied: docstring-parser<1.0,>=0.16 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (0.18.0)
+Requirement already satisfied: jinja2<4.0.0,>=3.1.4 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (3.1.6)
+Requirement already satisfied: jiter<0.15,>=0.6.1 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (0.14.0)
+Requirement already satisfied: openai<3.0.0,>=2.0.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (2.54.0)
+Requirement already satisfied: pydantic-core<3.0.0,>=2.18.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (2.46.4)
+Requirement already satisfied: requests<3.0.0,>=2.32.3 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (2.34.2)
+Requirement already satisfied: rich<15.0.0,>=13.7.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (14.3.4)
+Requirement already satisfied: tenacity<10.0.0,>=8.2.3 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (9.1.4)
+Requirement already satisfied: typer<1.0.0,>=0.9.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (0.27.2)
+Requirement already satisfied: annotated-types>=0.6.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from pydantic==2.13.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 4)) (0.8.0)
+Requirement already satisfied: typing-inspection>=0.4.2 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from pydantic==2.13.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 4)) (0.4.4)
+Requirement already satisfied: fastuuid<1.0,>=0.14.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (0.14.0)
+Requirement already satisfied: httpx<1.0,>=0.28.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (0.28.1)
+Requirement already satisfied: python-dotenv<2.0,>=1.0.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (1.2.4)
+Requirement already satisfied: tiktoken<1.0,>=0.8.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (0.14.0)
+Requirement already satisfied: importlib-metadata<9.0,>=8.0.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (8.9.0)
+Requirement already satisfied: tokenizers<1.0,>=0.21.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (0.23.2)
+Requirement already satisfied: click<9.0,>=8.0.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (8.5.0)
+Requirement already satisfied: jsonschema<5.0,>=4.0.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (4.26.0)
+Requirement already satisfied: aiohappyeyeballs>=2.5.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from aiohttp<4.0.0,>=3.9.1->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (2.7.1)
+Requirement already satisfied: aiosignal>=1.4.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from aiohttp<4.0.0,>=3.9.1->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (1.4.0)
+Requirement already satisfied: attrs>=17.3.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from aiohttp<4.0.0,>=3.9.1->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (26.1.0)
+Requirement already satisfied: frozenlist>=1.1.1 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from aiohttp<4.0.0,>=3.9.1->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (1.8.0)
+Requirement already satisfied: multidict<7.0,>=4.5 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from aiohttp<4.0.0,>=3.9.1->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (6.9.1)
+Requirement already satisfied: propcache>=0.2.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from aiohttp<4.0.0,>=3.9.1->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (0.5.4)
+Requirement already satisfied: yarl<2.0,>=1.17.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from aiohttp<4.0.0,>=3.9.1->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (1.25.1)
+Requirement already satisfied: anyio in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from httpx<1.0,>=0.28.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (4.15.1)
+Requirement already satisfied: certifi in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from httpx<1.0,>=0.28.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (2026.7.22)
+Requirement already satisfied: httpcore==1.* in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from httpx<1.0,>=0.28.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (1.0.9)
+Requirement already satisfied: idna in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from httpx<1.0,>=0.28.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (3.20)
+Requirement already satisfied: h11>=0.16 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from httpcore==1.*->httpx<1.0,>=0.28.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (0.16.0)
+Requirement already satisfied: zipp>=3.20 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from importlib-metadata<9.0,>=8.0.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (4.1.1)
+Requirement already satisfied: MarkupSafe>=2.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from jinja2<4.0.0,>=3.1.4->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (3.0.4)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from jsonschema<5.0,>=4.0.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (2025.9.1)
+Requirement already satisfied: referencing>=0.28.4 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from jsonschema<5.0,>=4.0.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (0.37.0)
+Requirement already satisfied: rpds-py>=0.25.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from jsonschema<5.0,>=4.0.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (2026.9.1)
+Requirement already satisfied: distro<2,>=1.7.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from openai<3.0.0,>=2.0.0->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (1.9.0)
+Requirement already satisfied: sniffio in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from openai<3.0.0,>=2.0.0->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tqdm>4 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from openai<3.0.0,>=2.0.0->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (4.70.1)
+Requirement already satisfied: charset_normalizer<4,>=2 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from requests<3.0.0,>=2.32.3->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (3.5.2)
+Requirement already satisfied: urllib3<3,>=1.26 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from requests<3.0.0,>=2.32.3->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (2.8.0)
+Requirement already satisfied: markdown-it-py>=2.2.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from rich<15.0.0,>=13.7.0->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (4.2.0)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from rich<15.0.0,>=13.7.0->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (2.21.0)
+Requirement already satisfied: regex in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from tiktoken<1.0,>=0.8.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (2026.9.29)
+Requirement already satisfied: huggingface-hub<2.0,>=0.16.4 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from tokenizers<1.0,>=0.21.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (1.33.0)
+Requirement already satisfied: filelock>=3.10.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from huggingface-hub<2.0,>=0.16.4->tokenizers<1.0,>=0.21.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (4.0.11)
+Requirement already satisfied: fsspec>=2023.5.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from huggingface-hub<2.0,>=0.16.4->tokenizers<1.0,>=0.21.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (2026.9.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.6.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from huggingface-hub<2.0,>=0.16.4->tokenizers<1.0,>=0.21.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (1.6.0)
+Requirement already satisfied: packaging>=20.9 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from huggingface-hub<2.0,>=0.16.4->tokenizers<1.0,>=0.21.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (26.3)
+Requirement already satisfied: pyyaml>=5.1 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from huggingface-hub<2.0,>=0.16.4->tokenizers<1.0,>=0.21.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (6.0.3)
+Requirement already satisfied: shellingham>=1.3.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from typer<1.0.0,>=0.9.0->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (1.5.4)
+Requirement already satisfied: annotated-doc>=0.0.2 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from typer<1.0.0,>=0.9.0->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (0.0.5)
+Requirement already satisfied: mdurl~=0.1 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from markdown-it-py>=2.2.0->rich<15.0.0,>=13.7.0->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (0.1.2)
+
+============================================================
+ Preparing Java 8 for Crawljax and DANTE
+============================================================
+
+============================================================
+ Building legacy Crawljax
+============================================================
+Picked up JAVA_TOOL_OPTIONS: -Dwebdriver.chrome.driver=/home/mecit/bin/chromedriver
+
+============================================================
+ Building legacy DANTE
+============================================================
+Picked up JAVA_TOOL_OPTIONS: -Dwebdriver.chrome.driver=/home/mecit/bin/chromedriver
+
+============================================================
+ Reusing existing Crawljax exploration
+============================================================
+Crawl directory      : /home/mecit/workspace/Testception-github/dante/applications/splittypie/localhost/crawl-with-inputs
+result.json SHA-256  : 56302508ed0b4297aeb5dde2a238a5b3786c3d2c92a8104e2396dae972a6cfcf
+Crawl input SHA-256  : 1e0cc8fa9e55c35cbebbb14a1c2ddb2ab94d27050b3cb7132fa9c53ac808281c
+DOM snapshots        : 7
+Crawljax execution   : skipped
+
+============================================================
+ Running Recursive LLM test generation
+============================================================
+API call failed on attempt 1: litellm.APIError: APIError: OpenrouterException - {"error":{"message":"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.","code":402,"metadata":{"reason":"in_flight_budget_exhausted","limit_source":"openrouter_in_flight_budget","remedy_hint":"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.","headers":{"Retry-After":"120"},"provider_name":null}},"user_id":"user_3KdTCPKCKpCxIOhrbMJgwqJIo9S"}
+Max retries exceeded. Total attempts: 1, Last error: litellm.APIError: APIError: OpenrouterException - {"error":{"message":"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.","code":402,"metadata":{"reason":"in_flight_budget_exhausted","limit_source":"openrouter_in_flight_budget","remedy_hint":"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.","headers":{"Retry-After":"120"},"provider_name":null}},"user_id":"user_3KdTCPKCKpCxIOhrbMJgwqJIo9S"}
+API call failed on attempt 1: litellm.APIError: APIError: OpenrouterException - {"error":{"message":"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.","code":402,"metadata":{"reason":"in_flight_budget_exhausted","limit_source":"openrouter_in_flight_budget","remedy_hint":"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.","headers":{"Retry-After":"120"},"provider_name":null}},"user_id":"user_3KdTCPKCKpCxIOhrbMJgwqJIo9S"}
+Max retries exceeded. Total attempts: 1, Last error: litellm.APIError: APIError: OpenrouterException - {"error":{"message":"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.","code":402,"metadata":{"reason":"in_flight_budget_exhausted","limit_source":"openrouter_in_flight_budget","remedy_hint":"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.","headers":{"Retry-After":"120"},"provider_name":null}},"user_id":"user_3KdTCPKCKpCxIOhrbMJgwqJIo9S"}
+
+🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀 LLM-CENTRIC RLM TEST MOTORU BAŞLATILDI 🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀
+⌨️ Enter-after-input metadata: 0 field(s) | source=/home/mecit/workspace/Testception-github/dante/src/main/java/com/dante/subjects/config/SplittypieConfig.java
+✅ result.json haritası yüklendi: 3 yol tanımlandı. DOM states=7, redirected_missing_targets=0, unresolved_missing_targets=0
+🚦 index state'i geçişsiz; yine de index'ten başlanacak. fanOut=0 olduğunda sequential graph-gap recovery devreye girecek.
+🚀 Mentor başlangıç state'i: index.html
+♾️ Depth mode: UNLIMITED — traversal stops on graph/DOM exploration exhaustion.
+🧭 Initial unique unexplored result.json edges: 3
+
+[1. DERİNLİK] Mentor: 'index.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=17
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 TESTCEPTION_HISTORY_MODE=NOHISTORY | history_policy=adaptive_token_budget | context_limit=128000 | context_source=fallback | safety_tokens=2560
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=0.027 | mode=NOHISTORY | state=index | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm._turn_on_debug()'.
+
+⚠️ LLM çağrısı hata verdi: litellm.APIError: APIError: OpenrouterException - {"error":{"message":"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.","code":402,"metadata":{"reason":"in_flight_budget_exhausted","limit_source":"openrouter_in_flight_budget","remedy_hint":"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.","headers":{"Retry-After":"120"},"provider_name":null}},"user_id":"user_3KdTCPKCKpCxIOhrbMJgwqJIo9S"}. Fallback kullanılacak.
+🔙 Worker LLM backtrack istedi: No meaningful untried business interaction remains on this state, so I should backtrack.
+🌉 CRAWL GRAPH GAP RESUME: index.html --NAVIGATE(http://localhost:4200/)--> state1.html
+
+[2. DERİNLİK] Mentor: 'state1.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=2, explored_json=0, dom_discovery=15
+🧭 Exploration mode: GRAPH_FIRST | unexplored_result_edges=1
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 RQ2_HISTORY_SNAPSHOT | diag_elapsed=1.728 | mode=NOHISTORY | state=state1 | stored_turns=0 | retained_turns=0 | dropped_turns=0 | history_tokens=0 | estimated_input_tokens=0 | input_budget=0
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm._turn_on_debug()'.
+
+⚠️ LLM çağrısı hata verdi: litellm.APIError: APIError: OpenrouterException - {"error":{"message":"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.","code":402,"metadata":{"reason":"in_flight_budget_exhausted","limit_source":"openrouter_in_flight_budget","remedy_hint":"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.","headers":{"Retry-After":"120"},"provider_name":null}},"user_id":"user_3KdTCPKCKpCxIOhrbMJgwqJIo9S"}. Fallback kullanılacak.
+🧭 GRAPH_FIRST recorded-edge fallback eklendi: state=state1.html, text='New Event', next=state4.html
+🔙 Worker LLM backtrack istedi: No meaningful untried business interaction remains on this state, so I should backtrack.
+
+==================================================
+🏆 TOPLAM 1 LLM-TABANLI SENARYO ÜRETİLDİ!
+🧭 RESULT.JSON EDGE EXHAUSTION: explored=0/3, remaining=3
+⚠️ Bazı recorded edge'ler tüketilemedi. Bunlar DOM eşleşmesi/erişilebilirlik nedeniyle ayrıca incelenmeli.
+🧠 HISTORY_SUMMARY | mode=NOHISTORY | stored_turns=0 | states=0 | selection_calls=0
+==================================================
+
+☕☕☕☕☕☕☕☕☕☕ GENERATING DANTE-COMPATIBLE JAVA TEST CLASSES (SPLITTYPIE) ☕☕☕☕☕☕☕☕☕☕
+🧹 Exact prefix reduction: raw=1 removed=0 final=1
+✅ Normal test suite oluşturuldu: /home/mecit/workspace/Testception-github/dante/applications/splittypie/testsuite-splittypie/src/main/java/tests/GeneratedTestSuiteChecked.java
+✅ Coverage test suite oluşturuldu: /home/mecit/workspace/Testception-github/dante/applications/splittypie/testsuite-splittypie/src/main/java/tests/GeneratedTestSuiteCheckedCoverage.java
+✅ SUCCESS! LLM-centric Dante-compatible Java tests generated. Valid scenarios: 1
+LLM scenario generation time: 00:00:05
+
+============================================================
+ Preparing Selenium4 suite from RLM output
+============================================================
+Per-test backend reset: skipped non-Dimeshift project: /home/mecit/workspace/Testception-github/dante/applications/splittypie/testsuite-splittypie-selenium4
+Selenium4 suite prepared: /home/mecit/workspace/Testception-github/dante/applications/splittypie/testsuite-splittypie-selenium4/src/test/java/tests/GeneratedTestSuiteFiredTest.java
+Source suite strategy    : GeneratedTestSuiteChecked
+Properties.app_url fixed : 2
+Generated tests          : 1
+STEP_SKIPPED logs updated: 1
+Driver guards inserted   : 4
+Browser recycle default : every test (1)
+Step exception policy    : SKIP AND CONTINUE
+Generated Selenium4 tests: 1
+
+============================================================
+ Applying adaptive Selenium4 runtime
+============================================================
+Adaptive runtime installed : /home/mecit/workspace/Testception-github/dante/applications/splittypie/testsuite-splittypie-selenium4/src/test/java/tests/GeneratedTestSuiteFiredTest.java
+Literal sleeps converted   : 10
+Highlight guard installed  : 1
+Runtime control             : TESTCEPTION_WAIT_SCALE (default 1.0)
+Visual highlighting         : TESTCEPTION_VISUAL_HIGHLIGHT (default true)
+Wait scale : 0.20
+Highlight  : false
+Console    : progress
+
+============================================================
+ Preparing Java 17
+============================================================
+Picked up JAVA_TOOL_OPTIONS: -Dwebdriver.chrome.driver=/home/mecit/bin/chromedriver
+openjdk version "17.0.20.1" 2026-08-18
+OpenJDK Runtime Environment (build 17.0.20.1+1-1-26.04-Ubuntu)
+OpenJDK 64-Bit Server VM (build 17.0.20.1+1-1-26.04-Ubuntu, mixed mode, sharing)
+
+============================================================
+ Configuring application-aware coverage
+============================================================
+Postprocess : true (auto)
+
+============================================================
+ Compiling Selenium4 test suite
+============================================================
+Picked up JAVA_TOOL_OPTIONS: -Dwebdriver.chrome.driver=/home/mecit/bin/chromedriver
+Selenium4 compile: PASS
+App URL     : http://localhost:4200
+Coverage mode: sourcemap
+Main script : splittypie
+Sourcemap   : http://localhost:4200/assets/splittypie.map
+Source root : splittypie
+Reset       : /home/mecit/workspace/Testception-github/dante/applications/splittypie/testsuite-splittypie-selenium4/scripts/reset-testception-app.sh
+
+============================================================
+ Running Testception coverage experiment
+============================================================
+[--------------------------------]   0.00%  DANTE: 0/1  overall: 0/2  elapsed 00:00:12[################----------------]  50.00%  DANTE: 1/1  overall: 1/2  elapsed 00:00:13                                                                                      SELENIUM4_COVERAGE_SUITE: mode=DANTE | covered=102370 | total=272515 | percent=37.5649 | scripts=1 | output=/home/mecit/workspace/Testception-github/coverage-results/splittypie/selenium4-three-metrics/dante-compatible-run
+[################----------------]  50.00%  DANTE: 1/1  overall: 1/2  elapsed 00:00:13[################----------------]  50.00%  MODERN_RAW: 0/1  overall: 1/2  elapsed 00:00:23[################################] 100.00%  MODERN_RAW: 1/1  overall: 2/2  elapsed 00:00:25                                                                                           SELENIUM4_COVERAGE_SUITE: mode=MODERN_RAW | covered=2633851 | total=4752733 | percent=55.4176 | scripts=3 | output=/home/mecit/workspace/Testception-github/coverage-results/splittypie/selenium4-three-metrics/modern-raw-run
+[################################] 100.00%  MODERN_RAW: 1/1  overall: 2/2  elapsed 00:00:26                                                                                           THREE_COVERAGE_RESULTS
+DANTE-compatible : 28.5361%
+Modern application: 38.599588%
+Raw bundle       : 55.417609%
+Output           : /home/mecit/workspace/Testception-github/coverage-results/splittypie/selenium4-three-metrics
+
+Final reports:
+TESTCEPTION_PROGRESS_COMPLETE | observed_test_executions=2/2 | step_skipped=0 | elapsed=00:00:27
+
+============================================================
+ Testception completed successfully
+============================================================
+
+============================================================
+ TESTCEPTION TIMING SUMMARY
+============================================================
+LLM scenario generation : 00:00:05
+Generated test execution: 00:00:27
+Total runner time       : 00:00:43
+Wait scale              : 0.20
+Console mode            : progress
+============================================================
+
+# Three-Metric Coverage Summary
+
+| Metric | Result | Covered / total | Primary use |
+|---|---:|---:|---|
+| DANTE-compatible coverage | **28.5361%** | 77,765 / 272,514 character units | Academic comparison with DANTE |
+| Modern application coverage | **38.599588%** | 1,312 / 3,399 source-mapped lines | Technical effectiveness on application-owned code |
+| Raw bundle coverage | **55.417609%** | 2,633,851 / 4,752,733 generated bytes | Runtime/collector diagnostics |
+
+## Interpretation
+
+- **DANTE-compatible** intentionally reproduces DANTE's historical main.js, source-map-line, character-unit and function-range behavior. It is the comparison metric, not the preferred modern quality metric.
+- **Modern application coverage** excludes non-application source-map entries and reports original source-mapped line coverage. This is the primary technical result.
+- **Raw bundle coverage** includes every JavaScript bundle accepted by the collector. Framework and vendor size can dominate it, so it is diagnostic rather than a source-code quality result.
+
+## DANTE compatibility qualification
+
+SourceMapParser.java is now ported explicitly: source-name filtering, per-source inclusive min/max generated-line ranges, zero-based generated line values, and the supplied implementation's empty-exclusion behavior are represented. With an empty src_code_files_to_exclude value and emptyExclusionBehavior=java, no source file matches and DANTE falls back to all main.js lines because ScriptRangeCoverage treats an empty line-range set as unfiltered. Use ignore_empty only when reproducing a known patched historical runtime.
+Results: /home/mecit/workspace/Testception-github/coverage-results/splittypie/selenium4-three-metrics
+Log    : /home/mecit/workspace/Testception-github/logs/splittypie-full-three-coverage.log

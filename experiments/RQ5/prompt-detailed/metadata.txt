@@ -1,0 +1,17 @@
+variant=prompt-detailed
+started_at=2026-11-12T23:45:11+03:00
+apps=dimeshift petclinic phoenix retroboard splittypie
+llm_model=openrouter/openai/gpt-4o-mini
+history_mode=NOHISTORY
+reuse_crawl=1
+docker_cleanup_all_containers_before_each_app=1
+fast=true
+headless=1
+worker_sha256=6c7581e730c50632d16e335b501139b13a1e7f1319e20fcaf9531c0522271bba
+mentor_sha256=91038c4e3b737cea93e352b2522be48228bd42b986ea18faca0281bc9ef5c2fa
+temperature_source_lines:
+970:            "temperature": 0.2,
+git_commit=90da17b28d3a12c0806a80d4e692f391afce0243
+NOTE: Prompt and temperature were set manually BEFORE running this script.
+NOTE: This script never edits source code.
+NOTE: Backend/app state resets are the user's existing test-environment responsibility.

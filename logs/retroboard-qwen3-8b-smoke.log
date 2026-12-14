@@ -1,0 +1,485 @@
+
+============================================================
+ Checking system requirements
+============================================================
+Repository : /home/mecit/workspace/Testception-github
+Application: retroboard
+Strategy   : Fired
+Mode       : full
+Headless   : true
+
+============================================================
+ Checking LLM configuration
+============================================================
+LLM backend : Ollama (local)
+LLM model   : ollama/qwen3:8b
+Ollama API  : http://localhost:11434
+Thinking    : false
+
+============================================================
+ Preparing Python RLM environment
+============================================================
+Requirement already satisfied: beautifulsoup4==4.15.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from -r /home/mecit/workspace/Testception-github/requirements.txt (line 1)) (4.15.0)
+Requirement already satisfied: instructor==1.15.4 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from -r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (1.15.4)
+Requirement already satisfied: litellm==1.94.1 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from -r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (1.94.1)
+Requirement already satisfied: pydantic==2.13.4 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from -r /home/mecit/workspace/Testception-github/requirements.txt (line 4)) (2.13.4)
+Requirement already satisfied: soupsieve>=1.6.1 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from beautifulsoup4==4.15.0->-r /home/mecit/workspace/Testception-github/requirements.txt (line 1)) (2.10)
+Requirement already satisfied: typing-extensions>=4.0.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from beautifulsoup4==4.15.0->-r /home/mecit/workspace/Testception-github/requirements.txt (line 1)) (4.16.0)
+Requirement already satisfied: aiohttp<4.0.0,>=3.9.1 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (3.14.3)
+Requirement already satisfied: docstring-parser<1.0,>=0.16 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (0.18.0)
+Requirement already satisfied: jinja2<4.0.0,>=3.1.4 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (3.1.6)
+Requirement already satisfied: jiter<0.15,>=0.6.1 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (0.14.0)
+Requirement already satisfied: openai<3.0.0,>=2.0.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (2.54.0)
+Requirement already satisfied: pydantic-core<3.0.0,>=2.18.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (2.46.4)
+Requirement already satisfied: requests<3.0.0,>=2.32.3 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (2.34.2)
+Requirement already satisfied: rich<15.0.0,>=13.7.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (14.3.4)
+Requirement already satisfied: tenacity<10.0.0,>=8.2.3 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (9.1.4)
+Requirement already satisfied: typer<1.0.0,>=0.9.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (0.27.2)
+Requirement already satisfied: annotated-types>=0.6.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from pydantic==2.13.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 4)) (0.8.0)
+Requirement already satisfied: typing-inspection>=0.4.2 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from pydantic==2.13.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 4)) (0.4.4)
+Requirement already satisfied: fastuuid<1.0,>=0.14.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (0.14.0)
+Requirement already satisfied: httpx<1.0,>=0.28.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (0.28.1)
+Requirement already satisfied: python-dotenv<2.0,>=1.0.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (1.2.4)
+Requirement already satisfied: tiktoken<1.0,>=0.8.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (0.14.0)
+Requirement already satisfied: importlib-metadata<9.0,>=8.0.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (8.9.0)
+Requirement already satisfied: tokenizers<1.0,>=0.21.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (0.23.2)
+Requirement already satisfied: click<9.0,>=8.0.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (8.5.0)
+Requirement already satisfied: jsonschema<5.0,>=4.0.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (4.26.0)
+Requirement already satisfied: aiohappyeyeballs>=2.5.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from aiohttp<4.0.0,>=3.9.1->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (2.7.1)
+Requirement already satisfied: aiosignal>=1.4.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from aiohttp<4.0.0,>=3.9.1->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (1.4.0)
+Requirement already satisfied: attrs>=17.3.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from aiohttp<4.0.0,>=3.9.1->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (26.1.0)
+Requirement already satisfied: frozenlist>=1.1.1 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from aiohttp<4.0.0,>=3.9.1->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (1.8.0)
+Requirement already satisfied: multidict<7.0,>=4.5 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from aiohttp<4.0.0,>=3.9.1->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (6.9.1)
+Requirement already satisfied: propcache>=0.2.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from aiohttp<4.0.0,>=3.9.1->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (0.5.4)
+Requirement already satisfied: yarl<2.0,>=1.17.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from aiohttp<4.0.0,>=3.9.1->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (1.25.1)
+Requirement already satisfied: anyio in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from httpx<1.0,>=0.28.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (4.15.1)
+Requirement already satisfied: certifi in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from httpx<1.0,>=0.28.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (2026.7.22)
+Requirement already satisfied: httpcore==1.* in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from httpx<1.0,>=0.28.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (1.0.9)
+Requirement already satisfied: idna in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from httpx<1.0,>=0.28.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (3.20)
+Requirement already satisfied: h11>=0.16 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from httpcore==1.*->httpx<1.0,>=0.28.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (0.16.0)
+Requirement already satisfied: zipp>=3.20 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from importlib-metadata<9.0,>=8.0.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (4.1.1)
+Requirement already satisfied: MarkupSafe>=2.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from jinja2<4.0.0,>=3.1.4->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (3.0.4)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from jsonschema<5.0,>=4.0.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (2025.9.1)
+Requirement already satisfied: referencing>=0.28.4 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from jsonschema<5.0,>=4.0.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (0.37.0)
+Requirement already satisfied: rpds-py>=0.25.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from jsonschema<5.0,>=4.0.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (2026.9.1)
+Requirement already satisfied: distro<2,>=1.7.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from openai<3.0.0,>=2.0.0->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (1.9.0)
+Requirement already satisfied: sniffio in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from openai<3.0.0,>=2.0.0->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tqdm>4 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from openai<3.0.0,>=2.0.0->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (4.70.1)
+Requirement already satisfied: charset_normalizer<4,>=2 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from requests<3.0.0,>=2.32.3->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (3.5.2)
+Requirement already satisfied: urllib3<3,>=1.26 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from requests<3.0.0,>=2.32.3->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (2.8.0)
+Requirement already satisfied: markdown-it-py>=2.2.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from rich<15.0.0,>=13.7.0->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (4.2.0)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from rich<15.0.0,>=13.7.0->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (2.21.0)
+Requirement already satisfied: regex in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from tiktoken<1.0,>=0.8.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (2026.9.29)
+Requirement already satisfied: huggingface-hub<2.0,>=0.16.4 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from tokenizers<1.0,>=0.21.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (1.33.0)
+Requirement already satisfied: filelock>=3.10.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from huggingface-hub<2.0,>=0.16.4->tokenizers<1.0,>=0.21.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (4.0.11)
+Requirement already satisfied: fsspec>=2023.5.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from huggingface-hub<2.0,>=0.16.4->tokenizers<1.0,>=0.21.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (2026.9.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.6.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from huggingface-hub<2.0,>=0.16.4->tokenizers<1.0,>=0.21.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (1.6.0)
+Requirement already satisfied: packaging>=20.9 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from huggingface-hub<2.0,>=0.16.4->tokenizers<1.0,>=0.21.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (26.3)
+Requirement already satisfied: pyyaml>=5.1 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from huggingface-hub<2.0,>=0.16.4->tokenizers<1.0,>=0.21.0->litellm==1.94.1->-r /home/mecit/workspace/Testception-github/requirements.txt (line 3)) (6.0.3)
+Requirement already satisfied: shellingham>=1.3.0 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from typer<1.0.0,>=0.9.0->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (1.5.4)
+Requirement already satisfied: annotated-doc>=0.0.2 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from typer<1.0.0,>=0.9.0->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (0.0.5)
+Requirement already satisfied: mdurl~=0.1 in ./Testception/rlm_project/.venv-selenium4/lib/python3.14/site-packages (from markdown-it-py>=2.2.0->rich<15.0.0,>=13.7.0->instructor==1.15.4->-r /home/mecit/workspace/Testception-github/requirements.txt (line 2)) (0.1.2)
+
+============================================================
+ Preparing Java 8 for Crawljax and DANTE
+============================================================
+
+============================================================
+ Building legacy Crawljax
+============================================================
+
+============================================================
+ Building legacy DANTE
+============================================================
+
+============================================================
+ Cleaning previous Crawljax output
+============================================================
+
+============================================================
+ Running fresh Crawljax exploration
+============================================================
+Port app: 4000
+Production: yes
+Container name: retroboard-06-10-2026_07-28
+8bc9f351ce6918e553306116a918f024c18ef801ff9744f008371e2385e8d139
+Standard output log: /home/mecit/workspace/Testception-github/logs/logs_CrawlApp_retroboard.txt
+Standard error log: /home/mecit/workspace/Testception-github/logs/errors_CrawlApp_retroboard.txt
+PID of running java process: 341156
+Timeout: 10 m
+Sleep time: 30
+Java process with pid 341156 still active
+Sleep time: 60
+Java process with pid 341156 still active
+Sleep time: 90
+Java process with pid 341156 still active
+Sleep time: 120
+Java process with pid 341156 still active
+Sleep time: 150
+Java process with pid 341156 still active
+Sleep time: 180
+Java process with pid 341156 still active
+Sleep time: 210
+Java process with pid 341156 still active
+Sleep time: 240
+Java process with pid 341156 still active
+Sleep time: 270
+Java process with pid 341156 still active
+Sleep time: 300
+Java process with pid 341156 still active
+Sleep time: 330
+Java process with pid 341156 still active
+Sleep time: 360
+Java process with pid 341156 still active
+Sleep time: 390
+Java process with pid 341156 still active
+Sleep time: 420
+Java process with pid 341156 still active
+Sleep time: 450
+Java process with pid 341156 still active
+Sleep time: 480
+Java process with pid 341156 still active
+Sleep time: 510
+Java process with pid 341156 still active
+Sleep time: 540
+8bc9f351ce69
+8bc9f351ce69
+
+============================================================
+ Running Recursive LLM test generation
+============================================================
+API call failed on attempt 1: litellm.APIConnectionError: OllamaException - Server disconnected without sending a response.
+Max retries exceeded. Total attempts: 1, Last error: litellm.APIConnectionError: OllamaException - Server disconnected without sending a response.
+API call failed on attempt 1: litellm.APIConnectionError: OllamaException - [Errno 111] Connection refused
+Max retries exceeded. Total attempts: 1, Last error: litellm.APIConnectionError: OllamaException - [Errno 111] Connection refused
+API call failed on attempt 1: litellm.APIConnectionError: OllamaException - [Errno 111] Connection refused
+Max retries exceeded. Total attempts: 1, Last error: litellm.APIConnectionError: OllamaException - [Errno 111] Connection refused
+API call failed on attempt 1: litellm.APIConnectionError: OllamaException - [Errno 111] Connection refused
+Max retries exceeded. Total attempts: 1, Last error: litellm.APIConnectionError: OllamaException - [Errno 111] Connection refused
+API call failed on attempt 1: litellm.APIConnectionError: OllamaException - [Errno 111] Connection refused
+Max retries exceeded. Total attempts: 1, Last error: litellm.APIConnectionError: OllamaException - [Errno 111] Connection refused
+API call failed on attempt 1: litellm.APIConnectionError: OllamaException - [Errno 111] Connection refused
+Max retries exceeded. Total attempts: 1, Last error: litellm.APIConnectionError: OllamaException - [Errno 111] Connection refused
+API call failed on attempt 1: litellm.APIConnectionError: OllamaException - [Errno 111] Connection refused
+Max retries exceeded. Total attempts: 1, Last error: litellm.APIConnectionError: OllamaException - [Errno 111] Connection refused
+
+🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀 LLM-CENTRIC RLM TEST MOTORU BAŞLATILDI 🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀
+⌨️ Enter-after-input metadata: 3 field(s) | source=/home/mecit/workspace/Testception-github/dante/src/main/java/com/dante/subjects/config/RetroboardConfig.java
+✅ result.json haritası yüklendi: 18 yol tanımlandı. DOM states=18, redirected_missing_targets=0, unresolved_missing_targets=0
+🚦 index state'i doğrudan graph başlangıcı olarak kullanılacak.
+🚀 Mentor başlangıç state'i: index.html
+♾️ Depth mode: UNLIMITED — traversal stops on graph/DOM exploration exhaustion.
+🧭 Initial unique unexplored result.json edges: 18
+
+[1. DERİNLİK] Mentor: 'index.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=2, explored_json=0, dom_discovery=2
+🧭 Exploration mode: GRAPH_FIRST | unexplored_result_edges=2
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 LLM Senaryo: The initial screen requires language selection and user name input. The 'Let's start' button is the next meaningful action to proceed with the session creation.
+   ✅ LLM Adım: INPUT ->  | /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/INPUT[1] | value='user' | feature=input:/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/input[1]:user
+➡️ TEXT fallback edge bulundu: state=index, text=let's start, next=state18.html (original=state18.html, resolve=exact_dom), inputValues=1
+⏩ State-changing edge bulundu; kalan LLM aksiyonları atlanacak. index.html -> state18.html
+
+[2. DERİNLİK] Mentor: 'state18.html' inceleniyor...
+🧩 Recorded edge DOM skeleton'da yoktu; result.json'dan actionable element enjekte edildi: state=state18, text='Previous', xpath=//LABEL[@id = '1'], next=state20.html
+🧩 Synthetic recorded-edge elements injected: 1
+🧭 Hybrid graph guidance: untried_json=1, explored_json=0, dom_discovery=3
+🧭 Exploration mode: GRAPH_FIRST | unexplored_result_edges=1
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 LLM Senaryo: The 'Previous' transition is untried and marked as [RECORDED_UNTRIED], so it should be prioritized in GRAPH_FIRST mode. This action will navigate to the previous state for further exploration.
+➡️ JSON edge bulundu: state=state18, xpath=//label[@id='1'], next=state20.html (original=state20.html, resolve=exact_dom), inputValues=3
+⏩ State-changing edge bulundu; kalan LLM aksiyonları atlanacak. state18.html -> state20.html
+
+[3. DERİNLİK] Mentor: 'state20.html' inceleniyor...
+🧩 Recorded edge DOM skeleton'da yoktu; result.json'dan actionable element enjekte edildi: state=state20, text='Create', xpath=//LABEL[@id = '0'], next=state21.html
+🧩 Synthetic recorded-edge elements injected: 1
+🧭 Hybrid graph guidance: untried_json=1, explored_json=0, dom_discovery=8
+🧭 Exploration mode: GRAPH_FIRST | unexplored_result_edges=1
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 LLM Senaryo: The 'Create' transition is untried and marked as [RECORDED_UNTRIED], so it should be prioritized in GRAPH_FIRST mode. This action will navigate to the next state for further exploration.
+➡️ JSON edge bulundu: state=state20, xpath=//label[@id='0'], next=state21.html (original=state21.html, resolve=exact_dom), inputValues=0
+⏩ State-changing edge bulundu; kalan LLM aksiyonları atlanacak. state20.html -> state21.html
+
+[4. DERİNLİK] Mentor: 'state21.html' inceleniyor...
+🧩 Recorded edge DOM skeleton'da yoktu; result.json'dan actionable element enjekte edildi: state=state21, text='Advanced', xpath=//LABEL[@id = '2'], next=state22.html
+🧩 Synthetic recorded-edge elements injected: 1
+🧭 Hybrid graph guidance: untried_json=1, explored_json=0, dom_discovery=3
+🧭 Exploration mode: GRAPH_FIRST | unexplored_result_edges=1
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 LLM Senaryo: The 'Advanced' transition is untried and marked as [RECORDED_UNTRIED], so it should be prioritized in GRAPH_FIRST mode. This action will navigate to the next state for further exploration.
+➡️ JSON edge bulundu: state=state21, xpath=//label[@id='2'], next=state22.html (original=state22.html, resolve=exact_dom), inputValues=0
+⏩ State-changing edge bulundu; kalan LLM aksiyonları atlanacak. state21.html -> state22.html
+
+[5. DERİNLİK] Mentor: 'state22.html' inceleniyor...
+🧩 Recorded edge DOM skeleton'da yoktu; result.json'dan actionable element enjekte edildi: state=state22, text='EnglishEnglish', xpath=//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/SECTION[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1], next=state24.html
+🧩 Synthetic recorded-edge elements injected: 1
+🧭 Hybrid graph guidance: untried_json=1, explored_json=0, dom_discovery=4
+🧭 Exploration mode: GRAPH_FIRST | unexplored_result_edges=1
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 LLM Senaryo: The 'EnglishEnglish' transition is untried and marked as [RECORDED_UNTRIED], so it should be prioritized in GRAPH_FIRST mode. This action will navigate to the next state for further exploration.
+➡️ JSON edge bulundu: state=state22, xpath=//div[@id='content']/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/section[1]/div[1]/div[1]/div[2]/div[1], next=state24.html (original=state24.html, resolve=exact_dom), inputValues=0
+⏩ State-changing edge bulundu; kalan LLM aksiyonları atlanacak. state22.html -> state24.html
+
+[6. DERİNLİK] Mentor: 'state24.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=4
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 LLM Senaryo: The current state is in DOM_FALLBACK mode, and no recorded transitions remain. The next meaningful action is to select a DOM_DISCOVERY_CANDIDATE that represents a business action, such as creating a session or interacting with the board.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state24.html, text='Retrospected A good way of ranting in an Agile way', xpath=//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[6. DERİNLİK] Mentor: 'state24.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=4
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 LLM Senaryo: The current state is in DOM_FALLBACK mode, and the goal is to explore meaningful untried [DOM_DISCOVERY_CANDIDATE] elements. The 'Create Previous Advanced' section contains business controls that are prioritized over other UI elements. The 'Create' action is a meaningful business control that should be tested next.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state24.html, text='Create Previous Advanced Choose a language English English Choose a language English English \ue8ac Logout', xpath=/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[1]/DIV[2]/DIV[1]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[6. DERİNLİK] Mentor: 'state24.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=4
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 LLM Senaryo: The current state is in DOM_FALLBACK mode, and no recorded transitions remain. The next meaningful action is to interact with a DOM_DISCOVERY_CANDIDATE. The 'Create Previous Advanced Choose a language English English Choose a language English English  Logout' element is already tried, so we focus on the remaining DOM_DISCOVERY_CANDIDATES. The 'Choose a language English English Choose a language English English' element is a meaningful candidate for language selection, which is a business action.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state24.html, text='Choose a language English English Choose a language English English', xpath=//DIV[contains(normalize-space(.), 'Choose a language English English Choose a language English English')]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[6. DERİNLİK] Mentor: 'state24.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=4
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 LLM Senaryo: The current state is in DOM_FALLBACK mode, and no recorded transitions remain. The next meaningful action is to interact with a DOM_DISCOVERY_CANDIDATE that represents a business action. The 'Logout' button is a meaningful action that can be tested.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state24.html, text='\ue8ac Logout', xpath=//BUTTON[@id = 'crawljax-logout']
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[6. DERİNLİK] Mentor: 'state24.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=4
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 LLM Senaryo: The current state is in DOM_FALLBACK mode, and all known transitions have been explored. The next meaningful action is to select a DOM_DISCOVERY_CANDIDATE that represents a business action such as creating a session or interacting with the board.
+⚠️ DOM-only action daha önce leaf olarak denendi.
+⚠️ Uygulanabilir yeni LLM aksiyonu kalmadı.
+🌉 CRAWL GRAPH GAP RESUME: state24.html --NAVIGATE(http://localhost:4000/)--> state25.html
+
+[7. DERİNLİK] Mentor: 'state25.html' inceleniyor...
+🧩 Recorded edge DOM skeleton'da yoktu; result.json'dan actionable element enjekte edildi: state=state25, text="Let's start", xpath=//DIV[@id = 'content']/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1], next=state18.html
+🧩 Synthetic recorded-edge elements injected: 1
+🧭 Hybrid graph guidance: untried_json=2, explored_json=0, dom_discovery=2
+🧭 Exploration mode: GRAPH_FIRST | unexplored_result_edges=2
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+⚠️ Parse/validate başarısız (deneme 1): {'scenario_reason': "The 'Let's start' button is the next meaningful action to proceed with the session creation. It is marked as [RECORDED_UNTRIED] and should be prioritized in GRAPH_FIRST mode.", 'actions': [{'selected_id': 'el_3', 'robust_xpath': '/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]', 'action': 'click', 'input_value': ''}]}
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 LLM Senaryo: The 'Let's start' button is the next meaningful action to proceed with the session creation. It is marked as [RECORDED_UNTRIED] and should be prioritized in GRAPH_FIRST mode.
+➡️ JSON edge bulundu: state=state25, xpath=//div[@id='content']/div[1]/div[1]/div[1]/div[2]/div[1]/button[1], next=state18.html (original=state18.html, resolve=exact_dom), inputValues=1
+⏩ State-changing edge bulundu; kalan LLM aksiyonları atlanacak. state25.html -> state18.html
+
+[8. DERİNLİK] Mentor: 'state18.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=3
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 LLM Senaryo: The 'Create a new session' button is the next meaningful business action to proceed with session creation. It is marked as [DOM_DISCOVERY_CANDIDATE] and should be prioritized in DOM_FALLBACK mode.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state18.html, text='Create a new session', xpath=//BUTTON[contains(normalize-space(.), 'Create a new session')]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[8. DERİNLİK] Mentor: 'state18.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=3
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+🧠 LLM Senaryo: The current state is in DOM_FALLBACK mode, and no untried recorded transitions remain. The next meaningful action is to select a DOM_DISCOVERY_CANDIDATE that represents a business action, such as creating a new session or navigating to a new state.
+🧪 DOM-only LLM aksiyonu leaf olarak kaydedilecek: state=state18.html, text='Retrospected A good way of ranting in an Agile way', xpath=//A[contains(normalize-space(.), 'Retrospected A good way of ranting in an Agile way')]
+🏁 DOM-only aksiyon JSON state'i bilinmediği için bağımsız yaprak senaryo olarak kaydedildi.
+🔎 Aynı state üzerinde başka DOM-only business aksiyonları aranıyor...
+
+[8. DERİNLİK] Mentor: 'state18.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=3
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm._turn_on_debug()'.
+
+⚠️ LLM çağrısı hata verdi: litellm.APIConnectionError: OllamaException - Server disconnected without sending a response.. Fallback kullanılacak.
+🔙 Worker LLM backtrack istedi: No meaningful untried business interaction remains on this state, so I should backtrack.
+
+[7. DERİNLİK] Mentor: 'state25.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=1, explored_json=0, dom_discovery=2
+🧭 Exploration mode: GRAPH_FIRST | unexplored_result_edges=1
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm._turn_on_debug()'.
+
+⚠️ LLM çağrısı hata verdi: litellm.APIConnectionError: OllamaException - [Errno 111] Connection refused. Fallback kullanılacak.
+🧭 GRAPH_FIRST recorded-edge fallback eklendi: state=state25.html, text='Retrospected A good way of ranting in an Agile way', next=state2.html
+🔙 Worker LLM backtrack istedi: No meaningful untried business interaction remains on this state, so I should backtrack.
+
+[5. DERİNLİK] Mentor: 'state22.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=4
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm._turn_on_debug()'.
+
+⚠️ LLM çağrısı hata verdi: litellm.APIConnectionError: OllamaException - [Errno 111] Connection refused. Fallback kullanılacak.
+🔙 Worker LLM backtrack istedi: No meaningful untried business interaction remains on this state, so I should backtrack.
+
+[4. DERİNLİK] Mentor: 'state21.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=3
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm._turn_on_debug()'.
+
+⚠️ LLM çağrısı hata verdi: litellm.APIConnectionError: OllamaException - [Errno 111] Connection refused. Fallback kullanılacak.
+🔙 Worker LLM backtrack istedi: No meaningful untried business interaction remains on this state, so I should backtrack.
+
+[3. DERİNLİK] Mentor: 'state20.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=8
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm._turn_on_debug()'.
+
+⚠️ LLM çağrısı hata verdi: litellm.APIConnectionError: OllamaException - [Errno 111] Connection refused. Fallback kullanılacak.
+🔙 Worker LLM backtrack istedi: No meaningful untried business interaction remains on this state, so I should backtrack.
+
+[2. DERİNLİK] Mentor: 'state18.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=0, explored_json=0, dom_discovery=3
+🧭 Exploration mode: DOM_FALLBACK | unexplored_result_edges=0
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm._turn_on_debug()'.
+
+⚠️ LLM çağrısı hata verdi: litellm.APIConnectionError: OllamaException - [Errno 111] Connection refused. Fallback kullanılacak.
+🔙 Worker LLM backtrack istedi: No meaningful untried business interaction remains on this state, so I should backtrack.
+
+[1. DERİNLİK] Mentor: 'index.html' inceleniyor...
+🧭 Hybrid graph guidance: untried_json=1, explored_json=1, dom_discovery=2
+🧭 Exploration mode: GRAPH_FIRST | unexplored_result_edges=1
+🧠 Worker LLM (Instructor & Pydantic) sayfayı analiz ediyor...
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm._turn_on_debug()'.
+
+⚠️ LLM çağrısı hata verdi: litellm.APIConnectionError: OllamaException - [Errno 111] Connection refused. Fallback kullanılacak.
+🧭 GRAPH_FIRST recorded-edge fallback eklendi: state=index.html, text='Retrospected A good way of ranting in an Agile way', next=state2.html
+🔙 Worker LLM backtrack istedi: No meaningful untried business interaction remains on this state, so I should backtrack.
+
+==================================================
+🏆 TOPLAM 13 LLM-TABANLI SENARYO ÜRETİLDİ!
+🧭 RESULT.JSON EDGE EXHAUSTION: explored=6/18, remaining=12
+⚠️ Bazı recorded edge'ler tüketilemedi. Bunlar DOM eşleşmesi/erişilebilirlik nedeniyle ayrıca incelenmeli.
+==================================================
+
+☕☕☕☕☕☕☕☕☕☕ GENERATING DANTE-COMPATIBLE JAVA TEST CLASSES (RETROBOARD) ☕☕☕☕☕☕☕☕☕☕
+🧹 Exact prefix reduction: raw=13 removed=7 final=6
+✅ Normal test suite oluşturuldu: /home/mecit/workspace/Testception-github/dante/applications/retroboard/testsuite-retroboard/src/main/java/tests/GeneratedTestSuiteFired.java
+✅ Coverage test suite oluşturuldu: /home/mecit/workspace/Testception-github/dante/applications/retroboard/testsuite-retroboard/src/main/java/tests/GeneratedTestSuiteFiredCoverage.java
+✅ SUCCESS! LLM-centric Dante-compatible Java tests generated. Valid scenarios: 6
+LLM scenario generation time: 00:20:12
+
+============================================================
+ Preparing Selenium4 suite from RLM output
+============================================================
+Per-test backend reset: skipped non-Dimeshift project: /home/mecit/workspace/Testception-github/dante/applications/retroboard/testsuite-retroboard-selenium4
+Selenium4 suite prepared: /home/mecit/workspace/Testception-github/dante/applications/retroboard/testsuite-retroboard-selenium4/src/test/java/tests/GeneratedTestSuiteFiredTest.java
+Source suite strategy    : GeneratedTestSuiteFired
+Properties.app_url fixed : 7
+Generated tests          : 6
+STEP_SKIPPED logs updated: 46
+Driver guards inserted   : 4
+Browser recycle default : every test (1)
+Step exception policy    : SKIP AND CONTINUE
+Generated Selenium4 tests: 6
+
+============================================================
+ Applying adaptive Selenium4 runtime
+============================================================
+Adaptive runtime installed : /home/mecit/workspace/Testception-github/dante/applications/retroboard/testsuite-retroboard-selenium4/src/test/java/tests/GeneratedTestSuiteFiredTest.java
+Literal sleeps converted   : 66
+Highlight guard installed  : 1
+Runtime control             : TESTCEPTION_WAIT_SCALE (default 1.0)
+Visual highlighting         : TESTCEPTION_VISUAL_HIGHLIGHT (default true)
+Wait scale : 0.20
+Highlight  : false
+Console    : progress
+
+============================================================
+ Preparing Java 17
+============================================================
+openjdk version "17.0.20.1" 2026-08-18
+OpenJDK Runtime Environment (build 17.0.20.1+1-1-26.04-Ubuntu)
+OpenJDK 64-Bit Server VM (build 17.0.20.1+1-1-26.04-Ubuntu, mixed mode, sharing)
+
+============================================================
+ Configuring application-aware coverage
+============================================================
+Postprocess : true (auto)
+
+============================================================
+ Compiling Selenium4 test suite
+============================================================
+Selenium4 compile: PASS
+App URL     : http://localhost:4000
+Coverage mode: sourcemap
+Main script : app.0.10.0
+Sourcemap   : http://localhost:4000/assets/app.0.10.0.js.map
+Source root : app
+Reset       : /home/mecit/workspace/Testception-github/dante/applications/retroboard/testsuite-retroboard-selenium4/scripts/reset-testception-app.sh
+
+============================================================
+ Running Testception coverage experiment
+============================================================
+[--------------------------------]   0.00%  DANTE: 0/6  overall: 0/12  elapsed 00:00:11[###-----------------------------]   8.33%  DANTE: 1/6  overall: 1/12  elapsed 00:00:14[#####---------------------------]  16.67%  DANTE: 2/6  overall: 2/12  elapsed 00:00:17[########------------------------]  25.00%  DANTE: 3/6  overall: 3/12  elapsed 00:00:20[###########---------------------]  33.33%  DANTE: 4/6  overall: 4/12  elapsed 00:00:22[#############-------------------]  41.67%  DANTE: 5/6  overall: 5/12  elapsed 00:00:25[################----------------]  50.00%  DANTE: 6/6  overall: 6/12  elapsed 00:00:29                                                                                       SELENIUM4_COVERAGE_SUITE: mode=DANTE | covered=2075271 | total=3170747 | percent=65.4505 | scripts=1 | output=/home/mecit/workspace/Testception-github/coverage-results/retroboard/selenium4-three-metrics/dante-compatible-run
+[################----------------]  50.00%  DANTE: 6/6  overall: 6/12  elapsed 00:00:29[################----------------]  50.00%  MODERN_RAW: 0/6  overall: 6/12  elapsed 00:00:35[###################-------------]  58.33%  MODERN_RAW: 1/6  overall: 7/12  elapsed 00:00:38[#####################-----------]  66.67%  MODERN_RAW: 2/6  overall: 8/12  elapsed 00:00:41[########################--------]  75.00%  MODERN_RAW: 3/6  overall: 9/12  elapsed 00:00:44[###########################-----]  83.33%  MODERN_RAW: 4/6  overall: 10/12  elapsed 00:00:46[#############################---]  91.67%  MODERN_RAW: 5/6  overall: 11/12  elapsed 00:00:50[################################] 100.00%  MODERN_RAW: 6/6  overall: 12/12  elapsed 00:00:53                                                                                             SELENIUM4_COVERAGE_SUITE: mode=MODERN_RAW | covered=2058665 | total=3170747 | percent=64.9268 | scripts=1 | output=/home/mecit/workspace/Testception-github/coverage-results/retroboard/selenium4-three-metrics/modern-raw-run
+[################################] 100.00%  MODERN_RAW: 6/6  overall: 12/12  elapsed 00:00:53                                                                                             THREE_COVERAGE_RESULTS
+DANTE-compatible : 29.6609%
+Modern application: 88.721174%
+Raw bundle       : 64.926814%
+Output           : /home/mecit/workspace/Testception-github/coverage-results/retroboard/selenium4-three-metrics
+
+Final reports:
+TESTCEPTION_PROGRESS_COMPLETE | observed_test_executions=12/12 | step_skipped=56 | elapsed=00:00:54
+
+============================================================
+ Testception completed successfully
+============================================================
+
+============================================================
+ TESTCEPTION TIMING SUMMARY
+============================================================
+LLM scenario generation : 00:20:12
+Generated test execution: 00:00:54
+Total runner time       : 00:31:32
+Wait scale              : 0.20
+Console mode            : progress
+============================================================
+
+# Three-Metric Coverage Summary
+
+| Metric | Result | Covered / total | Primary use |
+|---|---:|---:|---|
+| DANTE-compatible coverage | **29.6609%** | 34,678 / 116,915 character units | Academic comparison with DANTE |
+| Modern application coverage | **88.721174%** | 2,116 / 2,385 source-mapped lines | Technical effectiveness on application-owned code |
+| Raw bundle coverage | **64.926814%** | 2,058,665 / 3,170,747 generated bytes | Runtime/collector diagnostics |
+
+## Interpretation
+
+- **DANTE-compatible** intentionally reproduces DANTE's historical main.js, source-map-line, character-unit and function-range behavior. It is the comparison metric, not the preferred modern quality metric.
+- **Modern application coverage** excludes non-application source-map entries and reports original source-mapped line coverage. This is the primary technical result.
+- **Raw bundle coverage** includes every JavaScript bundle accepted by the collector. Framework and vendor size can dominate it, so it is diagnostic rather than a source-code quality result.
+
+## DANTE compatibility qualification
+
+SourceMapParser.java is now ported explicitly: source-name filtering, per-source inclusive min/max generated-line ranges, zero-based generated line values, and the supplied implementation's empty-exclusion behavior are represented. With an empty src_code_files_to_exclude value and emptyExclusionBehavior=java, no source file matches and DANTE falls back to all main.js lines because ScriptRangeCoverage treats an empty line-range set as unfiltered. Use ignore_empty only when reproducing a known patched historical runtime.
+Results: /home/mecit/workspace/Testception-github/coverage-results/retroboard/selenium4-three-metrics
+Log    : /home/mecit/workspace/Testception-github/logs/retroboard-full-three-coverage.log

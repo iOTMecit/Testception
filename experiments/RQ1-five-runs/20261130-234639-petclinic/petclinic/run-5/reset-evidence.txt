@@ -1,0 +1,20 @@
+reset_started_at=2026-11-30T17:09:32+03:00
+reset_scope=petclinic_containers_only
+note=Container removal is NOT proof that an external or named-volume DB was reset.
+containers_before:
+id=ebecee8b1302 name=petclinic-manual-client image=dockercontainervm/petclinic-angular2:empty-db
+container=/petclinic-manual-client image_id=sha256:03c6f5666fdd0b20a81d81fd3592e886efd9ef4b4f38f5e42a61f4524c7bbc29 mounts=
+id=b20cdd6b73db name=petclinic-manual-server image=dockercontainervm/petclinic-angular2:empty-db
+container=/petclinic-manual-server image_id=sha256:03c6f5666fdd0b20a81d81fd3592e886efd9ef4b4f38f5e42a61f4524c7bbc29 mounts=
+id=a90ebee43b18 name=petclinic-selenium4-client image=dockercontainervm/petclinic-angular2:empty-db
+container=/petclinic-selenium4-client image_id=sha256:03c6f5666fdd0b20a81d81fd3592e886efd9ef4b4f38f5e42a61f4524c7bbc29 mounts=
+id=314081e173d9 name=petclinic-selenium4-server image=dockercontainervm/petclinic-angular2:empty-db
+container=/petclinic-selenium4-server image_id=sha256:03c6f5666fdd0b20a81d81fd3592e886efd9ef4b4f38f5e42a61f4524c7bbc29 mounts=
+docker rm -fv: ebecee8b1302 b20cdd6b73db a90ebee43b18 314081e173d9
+ebecee8b1302
+b20cdd6b73db
+a90ebee43b18
+314081e173d9
+container_cleanup_status=PASS
+database_reset_verification=UNVERIFIED
+reset_completed_at=2026-11-30T17:09:32+03:00
